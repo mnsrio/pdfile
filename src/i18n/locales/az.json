@@ -200,6 +200,10 @@
     "epubToPdf": {
       "title": "EPUB → PDF",
       "desc": "EPUB kitablarını çap üçün PDF-ə çevirin."
+    },
+    "workflow": {
+      "title": "İş axını",
+      "desc": "Bir neçə aləti ardıcıl tətbiq edin: məs. birləşdirilmiş faylları nömrələyin, su nişanı qoyun, sıxın və şifrələyin."
     }
   },
   "common": {
@@ -860,5 +864,39 @@
     "action": "PDF yarat və yüklə",
     "clear": "Hamısını sil",
     "untitled": "sənəd"
+  },
+  "workflow": {
+    "steps": "Addımlar",
+    "empty": "Aşağıdan addım əlavə edin: hər addım əvvəlkinin nəticəsi üzərində işləyir.",
+    "add": "Əlavə et",
+    "up": "Yuxarı",
+    "down": "Aşağı",
+    "remove": "Addımı sil",
+    "ops": {
+      "rotate": "Döndər",
+      "pageNumbers": "Səhifə nömrələri",
+      "watermark": "Su nişanı",
+      "nup": "Vərəqdə bir neçə səhifə",
+      "flatten": "Düzləşdir (formlar, şərhlər)",
+      "metadata": "Metaməlumatı sil",
+      "compress": "Sıx",
+      "protect": "Parolla qoru"
+    },
+    "angle": "Bucaq",
+    "level": "Səviyyə",
+    "levels": {
+      "low": "Az",
+      "medium": "Orta",
+      "high": "Güclü"
+    },
+    "template": "Mətn",
+    "templateHint": "{n} — səhifə, {total} — cəmi",
+    "watermarkText": "Su nişanının mətni",
+    "watermarkPlaceholder": "məs. NÜSXƏ",
+    "password": "Parol",
+    "protectLast": "Parolla qoruma həmişə sonda tətbiq olunur.",
+    "saved": "Addımlar bu brauzerdə yadda qalır (parol saxlanmır).",
+    "action": "İş axınını işə sal",
+    "done": "{{files}} fayla {{steps}} addım tətbiq olundu."
   }
 }

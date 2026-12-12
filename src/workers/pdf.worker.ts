@@ -8,6 +8,7 @@ import { extractPdfImages } from '@/lib/pdf/extract-images'
 import { addPageNumbers, addStampTexts, addWatermark, cropPages, rotateEach } from '@/lib/pdf/stamp'
 import { compressPdf as compress, compressToTarget as toTarget, type CompressLevel } from '@/lib/pdf/compress'
 import { flattenPdf } from '@/lib/pdf/flatten'
+import { runWorkflow as workflow, type Step } from '@/lib/pdf/workflow'
 import { overlayTextLayers } from '@/lib/pdf/ocr-overlay'
 import { protectPdf, unlockPdf } from '@/lib/pdf/security'
 import { applyRedactions } from '@/lib/pdf/redact'
@@ -33,8 +34,11 @@ const compressToTarget = (bytes: Uint8Array, target: number, progress?: (f: numb
 const decodeHeic = (bytes: Uint8Array) =>
   heic(bytes, new URL(`${import.meta.env.BASE_URL}vendor/libheif/libheif-bundle.mjs`, self.location.href).href)
 
+const runWorkflow = (bytes: Uint8Array, steps: Step[], fontBytes: Uint8Array, progress?: (f: number) => void) =>
+  workflow(bytes, steps, fontBytes, encodeJpeg, progress)
+
 const api = {
-  decodeHeic, compressPdf, compressToTarget, flattenPdf, mergePdfs, alternatePdfs, nupPdf, readMetadata, writeMetadata, scanPrivacy, cleanPrivacy, analyzeSize, splitPdf, splitBySize, splitHalves, extractPages, removePages, organizePdf, imagesToPdf, extractPdfImages,
+  runWorkflow, decodeHeic, compressPdf, compressToTarget, flattenPdf, mergePdfs, alternatePdfs, nupPdf, readMetadata, writeMetadata, scanPrivacy, cleanPrivacy, analyzeSize, splitPdf, splitBySize, splitHalves, extractPages, removePages, organizePdf, imagesToPdf, extractPdfImages,
   rotateEach, addPageNumbers, addStampTexts, addWatermark, cropPages, overlayTextLayers, protectPdf, unlockPdf, applyRedactions, applyEdits, editText, repairPdf, rasterPdf, readFields, fillForm, createFields, layoutPdf, slidesPdf }
 export type PdfWorkerApi = typeof api
 

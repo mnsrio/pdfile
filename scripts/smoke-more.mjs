@@ -363,4 +363,20 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   r = await finish()
   const back = await pdfText(r.bytes)
   check(back.length === 2 && back[1].includes('page 2'), `epub→pdf: chapters from new pages (${JSON.stringify(back)})`)
+
+  // Workflow: page numbers, then a watermark, on two files
+  await page.goto(`${BASE}/workflow`)
+  await page.evaluate(() => localStorage.removeItem('pdfile-workflow'))
+  await page.reload()
+  await page.locator('input[type=file]').setInputFiles([await makePdf('wf1', 2), await makePdf('wf2', 1)])
+  await page.getByLabel('Əlavə et').selectOption('pageNumbers')
+  await page.getByRole('button', { name: 'Əlavə et', exact: true }).click()
+  await page.getByLabel('Əlavə et').selectOption('watermark')
+  await page.getByRole('button', { name: 'Əlavə et', exact: true }).click()
+  await page.getByLabel('Su nişanının mətni').fill('NÜSXƏ')
+  await page.getByRole('button', { name: 'İş axınını işə sal' }).click()
+  r = await finish()
+  const wfZip = await JSZip.loadAsync(r.bytes)
+  const wf1 = (await pdfText(await wfZip.file('wf1-processed.pdf').async('uint8array'))).join(' | ')
+  check(Object.keys(wfZip.files).length === 2 && /NÜSXƏ/.test(wf1) && /\b2\b/.test(wf1.split(' | ')[1]), `workflow: numbers and watermark on every file (${wf1})`)
 }

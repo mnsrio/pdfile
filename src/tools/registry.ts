@@ -2,7 +2,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import {
   Combine, Scissors, Trash2, FileOutput, LayoutGrid, Camera, Minimize2, ScanText, Image,
   FileImage, Images, FileText, RotateCw, ListOrdered, Stamp, Crop, PenLine, FormInput,
-  Unlock, Lock, Signature, EyeOff, GitCompare, Wrench, Archive, FileType2, Sheet, Presentation, FileCode, FileSpreadsheet, FileType, MonitorPlay, Shuffle, Grid2x2, Tag, ShieldCheck, ChartPie, Layers, ScanSearch, TextCursorInput, NotebookText, FilePlus2, BookOpen, type LucideIcon,
+  Unlock, Lock, Signature, EyeOff, GitCompare, Wrench, Archive, FileType2, Sheet, Presentation, FileCode, FileSpreadsheet, FileType, MonitorPlay, Shuffle, Grid2x2, Tag, ShieldCheck, ChartPie, Layers, ScanSearch, TextCursorInput, NotebookText, FilePlus2, BookOpen, Workflow, type LucideIcon,
 } from 'lucide-react'
 
 export type ToolGroup = 'organize' | 'optimize' | 'toPdf' | 'fromPdf' | 'edit' | 'security'
@@ -28,6 +28,7 @@ export const tools: ToolDef[] = [
   { id: 'organize', path: 'organize', group: 'organize', icon: LayoutGrid, component: lazy(() => import('./organize/OrganizeTool')) },
   { id: 'scan', path: 'scan', group: 'organize', icon: Camera, component: lazy(() => import('./scan/ScanTool')) },
   { id: 'compress', path: 'compress', group: 'optimize', icon: Minimize2, component: lazy(() => import('./compress/CompressTool')) },
+  { id: 'workflow', path: 'workflow', group: 'optimize', icon: Workflow, component: lazy(() => import('./workflow/WorkflowTool')) },
   { id: 'ocr', path: 'ocr', group: 'optimize', icon: ScanText, component: lazy(() => import('./ocr/OcrTool')) },
   { id: 'repair', path: 'repair', group: 'optimize', icon: Wrench, component: lazy(() => import('./repair/RepairTool')) },
   { id: 'pdfa', path: 'pdf-to-pdfa', group: 'optimize', icon: Archive, component: lazy(() => import('./pdfa/PdfaTool')) },

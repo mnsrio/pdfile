@@ -200,6 +200,10 @@
     "epubToPdf": {
       "title": "EPUB → PDF",
       "desc": "Turn EPUB books into PDF for printing."
+    },
+    "workflow": {
+      "title": "Workflow",
+      "desc": "Run several tools in a row: e.g. number pages, add a watermark, compress and encrypt."
     }
   },
   "common": {
@@ -860,5 +864,39 @@
     "action": "Create PDF and download",
     "clear": "Clear all",
     "untitled": "document"
+  },
+  "workflow": {
+    "steps": "Steps",
+    "empty": "Add steps below: each step works on the result of the one before.",
+    "add": "Add",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove step",
+    "ops": {
+      "rotate": "Rotate",
+      "pageNumbers": "Page numbers",
+      "watermark": "Watermark",
+      "nup": "Pages per sheet",
+      "flatten": "Flatten (forms, comments)",
+      "metadata": "Remove metadata",
+      "compress": "Compress",
+      "protect": "Protect with password"
+    },
+    "angle": "Angle",
+    "level": "Level",
+    "levels": {
+      "low": "Light",
+      "medium": "Medium",
+      "high": "Strong"
+    },
+    "template": "Text",
+    "templateHint": "{n} = page, {total} = total",
+    "watermarkText": "Watermark text",
+    "watermarkPlaceholder": "e.g. COPY",
+    "password": "Password",
+    "protectLast": "Password protection always runs last.",
+    "saved": "Steps are remembered in this browser (passwords are not).",
+    "action": "Run workflow",
+    "done": "{{steps}} steps applied to {{files}} files."
   }
 }
