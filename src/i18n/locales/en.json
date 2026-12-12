@@ -184,6 +184,22 @@
     "createPdf": {
       "title": "Create PDF",
       "desc": "Type your text, add headings, lists and pictures, and download it as a PDF."
+    },
+    "pdfToHtml": {
+      "title": "PDF to HTML",
+      "desc": "Turn PDF text into a single HTML file that opens in any browser."
+    },
+    "pdfToEpub": {
+      "title": "PDF to EPUB",
+      "desc": "Turn a PDF into an EPUB book that reads well on phones and e-readers."
+    },
+    "pdfToCsv": {
+      "title": "PDF to CSV",
+      "desc": "Copy the tables in a PDF into a CSV file."
+    },
+    "epubToPdf": {
+      "title": "EPUB → PDF",
+      "desc": "Turn EPUB books into PDF for printing."
     }
   },
   "common": {
@@ -235,7 +251,9 @@
     "oldOffice": "“{{name}}” cannot be read in this format (RTF, OpenDocument, or Word 95 and older). Save it as .docx/.xlsx/.pptx and try again.",
     "officeEncrypted": "“{{name}}” is password-protected. Remove the password in Word, Excel or PowerPoint and try again.",
     "officeInvalid": "“{{name}}” cannot be read: the file is damaged or is not a Word, Excel or PowerPoint file.",
-    "heic": "“{{name}}” is a HEIC/HEIF photo but it could not be opened (the file may be damaged). Send it from the phone as “Most Compatible” (JPEG)."
+    "heic": "“{{name}}” is a HEIC/HEIF photo but it could not be opened (the file may be damaged). Send it from the phone as “Most Compatible” (JPEG).",
+    "epubDrm": "“{{name}}” is protected with DRM: no converter can open such books.",
+    "epubInvalid": "“{{name}}” can't be read: the file is damaged or not an EPUB book."
   },
   "warnings": {
     "large": "This file is very large ({{size}}, {{pages}} pages). Processing may be slow and your device may run out of memory."
@@ -644,12 +662,18 @@
     "about": {
       "docx": "Text comes across as headings, paragraphs and lists. Complex layouts (columns, tables) are simplified; pages without text are added as pictures.",
       "xlsx": "Text is copied row by row, columns follow where the text sits; numbers are stored as numbers.",
-      "pptx": "Each page is placed on a slide as a picture, and its text goes into the slide notes."
+      "pptx": "Each page is placed on a slide as a picture, and its text goes into the slide notes.",
+      "html": "Text is written to one HTML file as headings, paragraphs and lists; pages without text are put in the file as pictures.",
+      "epub": "Each page becomes a section of the book and the table of contents comes from the headings; the text reflows to fit the screen.",
+      "csv": "Text is copied line by line, columns come from where the text sits; a blank row separates pages. The file is UTF-8 for Excel."
     },
     "action": {
       "docx": "Convert to Word",
       "xlsx": "Convert to Excel",
-      "pptx": "Convert to PowerPoint"
+      "pptx": "Convert to PowerPoint",
+      "html": "Convert to HTML",
+      "epub": "Convert to EPUB",
+      "csv": "Convert to CSV"
     },
     "scanPages": "{{count}} page(s) had no text (scans) — they were added as pictures. Run OCR first to get text.",
     "noText": "The PDF has no text layer (a scan) — the sheet is empty. Run OCR first.",
@@ -664,7 +688,8 @@
       "xlsx": "Visible sheets keep column widths, cell colours, fonts and alignment; pictures and charts (column, line, area, pie, scatter) are drawn as vectors. In old .xls files charts and pictures are left out.",
       "pptx": "Text, shapes (with rotation and flips), pictures, tables, charts, SmartArt, shadows and transparency are drawn; gradients are filled with their average colour. In old .ppt files charts and embedded objects are left out.",
       "html": "The page text and structure become a PDF document. External images, styles and scripts are not loaded — only images embedded in the file (data:).",
-      "text": "Plain text keeps its paragraphs; Markdown keeps headings, lists, tables and code; CSV becomes a table (wide tables get a landscape page)."
+      "text": "Plain text keeps its paragraphs; Markdown keeps headings, lists, tables and code; CSV becomes a table (wide tables get a landscape page).",
+      "epub": "The book's chapters are laid out on A4 in order, each from a new page; pictures are kept. DRM-protected books can't be opened."
     }
   },
   "alternate": {

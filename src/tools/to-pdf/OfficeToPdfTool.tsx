@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import * as Comlink from 'comlink'
-import { FileCode, FileSpreadsheet, FileText, NotebookText, Presentation, X } from 'lucide-react'
+import { BookOpen, FileCode, FileSpreadsheet, FileText, NotebookText, Presentation, X } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
@@ -15,9 +15,9 @@ import { facesUsed } from '@/lib/flow/faces'
 import { runInWorker } from '@/lib/worker-client'
 import { formatBytes } from '@/lib/utils'
 
-const TOOL = { docx: 'wordToPdf', xlsx: 'excelToPdf', pptx: 'pptToPdf', html: 'htmlToPdf', text: 'textToPdf' } as const
-const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode, text: NotebookText }
-const loaders = { docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html'), text: docLoader('text') }
+const TOOL = { docx: 'wordToPdf', xlsx: 'excelToPdf', pptx: 'pptToPdf', html: 'htmlToPdf', text: 'textToPdf', epub: 'epubToPdf' } as const
+const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode, text: NotebookText, epub: BookOpen }
+const loaders = { docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html'), text: docLoader('text'), epub: docLoader('epub') }
 const pdfName = (name: string) => name.replace(/\.[^.]+$/, '') + '.pdf'
 
 /** "Auto" keeps the document's own page; otherwise turn it to the chosen orientation. */
@@ -50,8 +50,9 @@ async function toFlow(kind: Exclude<DocKind, 'pptx'>, bytes: Uint8Array, orienta
     return { flow: withOrientation(r.flow, orientation), skipped: r.skipped }
   }
   const { htmlToFlow } = await import('@/lib/flow/html')
-  let html = decodeHtml(bytes)
+  let html = kind === 'epub' ? '' : decodeHtml(bytes)
   let wide = false
+  if (kind === 'epub') html = (await (await import('@/lib/office/read-epub')).readEpub(bytes, new DOMParser())).html
   if (kind === 'text') {
     const { textToHtml, textKindOf, parseCsv } = await import('@/lib/text/to-html')
     const tk = textKindOf(name)

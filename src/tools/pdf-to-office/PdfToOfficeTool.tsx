@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { FileSpreadsheet, FileText, Presentation } from 'lucide-react'
+import { BookOpen, FileCode, FileSpreadsheet, FileText, Presentation, Sheet } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
 import { FileCard } from '@/components/tool/FileCard'
 import { Button } from '@/components/ui/button'
@@ -21,9 +21,11 @@ import type { TextItem } from '@/lib/text/layout'
 import { LanguagePicker } from '@/tools/ocr/LanguagePicker'
 import { outputName } from '@/lib/download'
 
-export type OfficeFormat = 'docx' | 'xlsx' | 'pptx'
-const TOOL = { docx: 'pdfToWord', xlsx: 'pdfToExcel', pptx: 'pdfToPpt' } as const
-const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation }
+export type OfficeFormat = 'docx' | 'xlsx' | 'pptx' | 'html' | 'epub' | 'csv'
+const TOOL = { docx: 'pdfToWord', xlsx: 'pdfToExcel', pptx: 'pdfToPpt', html: 'pdfToHtml', epub: 'pdfToEpub', csv: 'pdfToCsv' } as const
+const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode, epub: BookOpen, csv: Sheet }
+/** Formats built from the page text as headings/paragraphs (scans come as pictures). */
+const FLOWING = new Set<OfficeFormat>(['docx', 'html', 'epub'])
 const hasText = (lines: Line[]) => lines.some((l) => /[\p{L}\p{N}]/u.test(l.text))
 const OCR_DPI = 300
 
@@ -53,7 +55,7 @@ async function ocrScans(pdf: Parameters<typeof rasterizePage>[0], items: TextIte
 }
 
 export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const files = useToolFiles({ multiple: false })
   const job = useJob()
   const pdf = files.files[0]
@@ -73,8 +75,7 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
       const name = pdf.file.name.replace(/\.pdf$/i, '') + '.' + format
       let data: Uint8Array
       let note: string | undefined
-      if (format === 'docx') {
-        const { writeDocx } = await import('@/lib/office/docx')
+      if (FLOWING.has(format)) {
         const blocks = pagesToBlocks(lines)
         const pages = []
         for (let i = 0; i < pdf.pageCount; i++) {
@@ -85,8 +86,15 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
           progress(0.3 + (0.6 * (i + 1)) / pdf.pageCount)
           await yieldToUI()
         }
-        data = await writeDocx(pages, title)
+        const lang = i18n.language
+        const label = (n: number) => t('common.page', { n })
+        if (format === 'html') data = (await import('@/lib/office/ebook')).writeHtml(pages, title, lang, label)
+        else if (format === 'epub') data = await (await import('@/lib/office/ebook')).writeEpub(pages, title, lang, label)
+        else data = await (await import('@/lib/office/docx')).writeDocx(pages, title)
         if (textPages < pdf.pageCount) note = t('pdfToOffice.scanPages', { count: pdf.pageCount - textPages })
+      } else if (format === 'csv') {
+        data = (await import('@/lib/office/ebook')).writeCsv(items.map(itemsToGrid))
+        if (!textPages) note = t('pdfToOffice.noText')
       } else if (format === 'xlsx') {
         const { writeXlsx } = await import('@/lib/office/xlsx')
         const grids = items.map(itemsToGrid)
@@ -120,7 +128,7 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
       workspace={pdf && <div className="max-w-56"><FileCard pdf={pdf} /></div>}
       options={
         <>
-          {format === 'docx' && (
+          {FLOWING.has(format) && (
             <div className="flex items-center justify-between gap-3">
               <Label htmlFor="pics">{t('pdfToOffice.pictures')}</Label>
               <Switch id="pics" checked={pictures} onCheckedChange={setPictures} />

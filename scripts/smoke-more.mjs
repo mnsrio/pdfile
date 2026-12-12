@@ -342,4 +342,25 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   r = await finish()
   const made2 = (await pdfText(r.bytes)).join(' ')
   check(r.name === 'Məktub.pdf' && /Hörmətli Aynur/.test(made2), `create pdf: typed text in the PDF (${r.name}: ${made2.slice(0, 60)})`)
+
+  // PDF → HTML / EPUB / CSV, then the EPUB back to PDF
+  const kitab = await makePdf('kitab', 2)
+  const fromPdf = {}
+  for (const [path, button, ext] of [['pdf-to-html', 'HTML-ə çevir', 'html'], ['pdf-to-epub', 'EPUB-a çevir', 'epub'], ['pdf-to-csv', 'CSV-yə çevir', 'csv']]) {
+    await page.goto(`${BASE}/${path}`)
+    await page.locator('input[type=file]').setInputFiles([kitab])
+    await page.getByRole('button', { name: button }).click()
+    r = await finish()
+    fromPdf[ext] = r
+  }
+  const epubZip = await JSZip.loadAsync(fromPdf.epub.bytes)
+  check(fromPdf.html.name === 'kitab.html' && fromPdf.html.bytes.toString('utf8').includes('page 2'), 'pdf→html: one HTML file with the text')
+  check(fromPdf.epub.name === 'kitab.epub' && (await epubZip.file('OEBPS/page2.xhtml').async('string')).includes('page 2'), 'pdf→epub: EPUB with a chapter per page')
+  check(fromPdf.csv.name === 'kitab.csv' && fromPdf.csv.bytes.toString('utf8').includes('page 1'), 'pdf→csv: CSV with the text')
+  await page.goto(`${BASE}/epub-to-pdf`)
+  await page.locator('input[type=file]').setInputFiles([{ name: 'kitab.epub', mimeType: 'application/epub+zip', buffer: fromPdf.epub.bytes }])
+  await page.getByRole('button', { name: 'PDF-ə çevir' }).click()
+  r = await finish()
+  const back = await pdfText(r.bytes)
+  check(back.length === 2 && back[1].includes('page 2'), `epub→pdf: chapters from new pages (${JSON.stringify(back)})`)
 }

@@ -184,6 +184,22 @@
     "createPdf": {
       "title": "PDF yarat",
       "desc": "Mətni yazın, başlıq, siyahı və şəkil əlavə edin, PDF kimi yükləyin."
+    },
+    "pdfToHtml": {
+      "title": "PDF-dən HTML-ə",
+      "desc": "PDF mətnini brauzerdə oxunan tək HTML faylına çevirin."
+    },
+    "pdfToEpub": {
+      "title": "PDF-dən EPUB-a",
+      "desc": "PDF-i telefonda və elektron oxucuda rahat oxunan EPUB kitabına çevirin."
+    },
+    "pdfToCsv": {
+      "title": "PDF-dən CSV-yə",
+      "desc": "PDF-dəki cədvəlləri CSV faylına köçürün."
+    },
+    "epubToPdf": {
+      "title": "EPUB → PDF",
+      "desc": "EPUB kitablarını çap üçün PDF-ə çevirin."
     }
   },
   "common": {
@@ -235,7 +251,9 @@
     "oldOffice": "«{{name}}» bu formatda oxuna bilmir (RTF, OpenDocument və ya Word 95 və daha köhnə). Onu .docx/.xlsx/.pptx kimi saxlayıb yenidən yoxlayın.",
     "officeEncrypted": "«{{name}}» parolla qorunur. Parolu Word, Excel və ya PowerPoint-də götürüb yenidən yoxlayın.",
     "officeInvalid": "«{{name}}» oxuna bilmir: fayl zədələnib və ya Word, Excel, PowerPoint faylı deyil.",
-    "heic": "«{{name}}» HEIC/HEIF fotodur, amma onu açmaq alınmadı (fayl zədəli ola bilər). Telefonda onu «Ən uyğun» (JPEG) formatında göndərin."
+    "heic": "«{{name}}» HEIC/HEIF fotodur, amma onu açmaq alınmadı (fayl zədəli ola bilər). Telefonda onu «Ən uyğun» (JPEG) formatında göndərin.",
+    "epubDrm": "«{{name}}» DRM ilə qorunur: belə kitabları heç bir çevirici aça bilmir.",
+    "epubInvalid": "«{{name}}» oxuna bilmir: fayl zədələnib və ya EPUB kitabı deyil."
   },
   "warnings": {
     "large": "Fayl çox böyükdür ({{size}}, {{pages}} səhifə). Emal yavaş ola bilər və cihazın yaddaşı çatmaya bilər."
@@ -644,12 +662,18 @@
     "about": {
       "docx": "Mətn başlıqlar, abzaslar və siyahılar kimi köçürülür. Mürəkkəb tərtibat (sütunlar, cədvəllər) sadələşdirilir; mətni olmayan səhifələr şəkil kimi əlavə olunur.",
       "xlsx": "Mətn sətir-sətir köçürülür, sütunlar mətnin yerinə görə təyin olunur; rəqəmlər rəqəm kimi yazılır.",
-      "pptx": "Hər səhifə slayda şəkil kimi yerləşdirilir, səhifənin mətni slaydın qeydlərinə yazılır."
+      "pptx": "Hər səhifə slayda şəkil kimi yerləşdirilir, səhifənin mətni slaydın qeydlərinə yazılır.",
+      "html": "Mətn başlıqlar, abzaslar və siyahılar kimi bir HTML faylına yazılır; mətni olmayan səhifələr şəkil kimi faylın içinə qoyulur.",
+      "epub": "Hər səhifə kitabın bir bölməsi olur, mündəricat başlıqlardan qurulur; mətn ekranın ölçüsünə görə axır.",
+      "csv": "Mətn sətir-sətir köçürülür, sütunlar mətnin yerinə görə təyin olunur; səhifələr arasında boş sətir qalır. Fayl Excel üçün UTF-8 ilə saxlanılır."
     },
     "action": {
       "docx": "Word-ə çevir",
       "xlsx": "Excel-ə çevir",
-      "pptx": "PowerPoint-ə çevir"
+      "pptx": "PowerPoint-ə çevir",
+      "html": "HTML-ə çevir",
+      "epub": "EPUB-a çevir",
+      "csv": "CSV-yə çevir"
     },
     "scanPages": "{{count}} səhifədə mətn yox idi (skan) — onlar şəkil kimi əlavə olundu. Mətn üçün əvvəlcə OCR edin.",
     "noText": "PDF-də mətn qatı yoxdur (skan) — cədvəl boş çıxdı. Əvvəlcə OCR edin.",
@@ -664,7 +688,8 @@
       "xlsx": "Görünən vərəqlər sütun enləri, xana rəngləri, şriftlər və düzləndirmə ilə çıxır; şəkillər və diaqramlar (sütun, xətt, sahə, dairə, nöqtə) vektor kimi çəkilir. Köhnə .xls fayllarında diaqram və şəkillər buraxılır.",
       "pptx": "Mətn, fiqurlar (fırlanma və əks etdirmə ilə), şəkillər, cədvəllər, diaqramlar, SmartArt, kölgə və şəffaflıq çəkilir; qradiyentlər orta rəngdə verilir. Köhnə .ppt fayllarında diaqramlar və daxili obyektlər buraxılır.",
       "html": "Səhifənin mətni və quruluşu PDF sənədinə çevrilir. Xarici şəkillər, stillər və skriptlər yüklənmir — yalnız faylın içindəki (data:) şəkillər.",
-      "text": "Düz mətnin abzasları qalır; Markdown başlıqlar, siyahılar, cədvəllər və kodla çevrilir; CSV cədvəl olur (çox sütunlu cədvəl üfüqi səhifəyə düşür)."
+      "text": "Düz mətnin abzasları qalır; Markdown başlıqlar, siyahılar, cədvəllər və kodla çevrilir; CSV cədvəl olur (çox sütunlu cədvəl üfüqi səhifəyə düşür).",
+      "epub": "Kitabın fəsilləri ardıcıl, hər biri yeni səhifədən başlayaraq A4-ə yerləşdirilir; şəkillər qalır. DRM ilə qorunan kitablar açılmır."
     }
   },
   "alternate": {
