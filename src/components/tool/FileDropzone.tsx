@@ -4,7 +4,7 @@ import { FilePlus2, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-export type Accept = 'pdf' | 'image' | 'docx' | 'xlsx' | 'pptx' | 'html'
+export type Accept = 'pdf' | 'image' | 'docx' | 'xlsx' | 'pptx' | 'html' | 'text'
 const ACCEPT: Record<Accept, Record<string, string[]>> = {
   pdf: { 'application/pdf': ['.pdf'] },
   image: {
@@ -18,8 +18,9 @@ const ACCEPT: Record<Accept, Record<string, string[]>> = {
   xlsx: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx', '.xlsm'], 'application/vnd.ms-excel': ['.xls'], 'application/vnd.oasis.opendocument.spreadsheet': ['.ods'] },
   pptx: { 'application/vnd.openxmlformats-officedocument.presentationml.presentation': ['.pptx', '.pptm'], 'application/vnd.ms-powerpoint': ['.ppt', '.pps'], 'application/vnd.oasis.opendocument.presentation': ['.odp'] },
   html: { 'text/html': ['.html', '.htm'] },
+  text: { 'text/plain': ['.txt', '.text'], 'text/markdown': ['.md', '.markdown'], 'text/csv': ['.csv'], 'text/tab-separated-values': ['.tsv'] },
 }
-const LABEL: Record<Accept, string> = { pdf: '', image: '', docx: 'Word (.docx, .doc)', xlsx: 'Excel (.xlsx, .xls)', pptx: 'PowerPoint (.pptx, .ppt)', html: 'HTML (.html)' }
+const LABEL: Record<Accept, string> = { pdf: '', image: '', docx: 'Word (.docx, .doc)', xlsx: 'Excel (.xlsx, .xls)', pptx: 'PowerPoint (.pptx, .ppt)', html: 'HTML (.html)', text: 'TXT, Markdown (.md), CSV' }
 
 interface Props {
   accept?: Accept

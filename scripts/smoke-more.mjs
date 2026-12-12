@@ -313,4 +313,33 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   const made = form.getFields().map((f) => `${f.constructor.name}:${f.getName()}`)
   check(made.length === 3 && made[0] === 'PDFTextField:Ad Soyad' && made[1].startsWith('PDFCheckBox') && form.getDropdown(made[2].split(':')[1]).getOptions().join() === 'Bakı,Gəncə',
     `create form: text, checkbox and dropdown fields (${made.join(', ')})`)
+
+  // Text → PDF: Markdown and CSV
+  await page.goto(`${BASE}/text-to-pdf`)
+  await page.locator('input[type=file]').setInputFiles([
+    { name: 'qeyd.md', mimeType: 'text/markdown', buffer: Buffer.from('# Hesabat\n\n**Gəncə** şəhəri\n\n- bir\n- iki\n') },
+    { name: 'siyahi.csv', mimeType: 'text/csv', buffer: Buffer.from('ad;şəhər\nAynur;Şəki\n') },
+  ])
+  await page.getByRole('button', { name: 'PDF-ə çevir' }).click()
+  r = await finish()
+  const textZip = await JSZip.loadAsync(r.bytes)
+  const mdText = (await pdfText(await textZip.file('qeyd.pdf').async('uint8array'))).join(' ')
+  const csvText = (await pdfText(await textZip.file('siyahi.pdf').async('uint8array'))).join(' ')
+  check(/Hesabat/.test(mdText) && /Gəncə/.test(mdText) && !mdText.includes('**') && /Aynur/.test(csvText) && /Şəki/.test(csvText), `text→pdf: Markdown and CSV converted (${mdText.slice(0, 50)} | ${csvText.slice(0, 40)})`)
+
+  // Create PDF: type a heading and a line, download
+  await page.goto(`${BASE}/create-pdf`)
+  await page.evaluate(() => localStorage.removeItem('pdfile-create-draft'))
+  await page.reload()
+  const ed = page.getByRole('textbox', { name: 'Sənədin mətni' })
+  await ed.click()
+  await page.keyboard.type('Məktub')
+  await page.getByRole('button', { name: 'Başlıq', exact: true }).click()
+  await page.keyboard.press('End')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('Hörmətli Aynur xanım')
+  await page.getByRole('button', { name: 'PDF yarat və yüklə' }).click()
+  r = await finish()
+  const made2 = (await pdfText(r.bytes)).join(' ')
+  check(r.name === 'Məktub.pdf' && /Hörmətli Aynur/.test(made2), `create pdf: typed text in the PDF (${r.name}: ${made2.slice(0, 60)})`)
 }

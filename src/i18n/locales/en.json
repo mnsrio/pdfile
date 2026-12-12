@@ -176,6 +176,14 @@
     "formCreate": {
       "title": "Create form",
       "desc": "Add fillable fields to a PDF: text, checkbox, dropdown list."
+    },
+    "textToPdf": {
+      "title": "Text → PDF",
+      "desc": "Turn TXT, Markdown and CSV files into a tidy PDF."
+    },
+    "createPdf": {
+      "title": "Create PDF",
+      "desc": "Type your text, add headings, lists and pictures, and download it as a PDF."
     }
   },
   "common": {
@@ -655,7 +663,8 @@
       "docx": "Text, lists, tables, pictures, text boxes, headers and footers, page numbers, columns and page size are kept. Fonts are replaced by the Noto font of the same kind (serif/sans/mono). In old .doc files pictures and text boxes are left out.",
       "xlsx": "Visible sheets keep column widths, cell colours, fonts and alignment; pictures and charts (column, line, area, pie, scatter) are drawn as vectors. In old .xls files charts and pictures are left out.",
       "pptx": "Text, shapes (with rotation and flips), pictures, tables, charts, SmartArt, shadows and transparency are drawn; gradients are filled with their average colour. In old .ppt files charts and embedded objects are left out.",
-      "html": "The page text and structure become a PDF document. External images, styles and scripts are not loaded — only images embedded in the file (data:)."
+      "html": "The page text and structure become a PDF document. External images, styles and scripts are not loaded — only images embedded in the file (data:).",
+      "text": "Plain text keeps its paragraphs; Markdown keeps headings, lists, tables and code; CSV becomes a table (wide tables get a landscape page)."
     }
   },
   "alternate": {
@@ -808,5 +817,23 @@
     "count": "Fields: {{count}}",
     "action": "Create form and download",
     "done": "{{count}} fields added: the file can be filled in any PDF reader."
+  },
+  "createPdf": {
+    "toolbar": "Formatting",
+    "editor": "Document text",
+    "h1": "Heading",
+    "h2": "Subheading",
+    "para": "Normal text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bullets": "Bulleted list",
+    "numbers": "Numbered list",
+    "image": "Add picture",
+    "placeholder": "Type here or paste text…",
+    "about": "The draft is kept only in this browser. Text is laid out on A4 pages in Noto fonts; the first heading becomes the file name.",
+    "action": "Create PDF and download",
+    "clear": "Clear all",
+    "untitled": "document"
   }
 }

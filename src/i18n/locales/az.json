@@ -176,6 +176,14 @@
     "formCreate": {
       "title": "Form yarat",
       "desc": "PDF-ə doldurulan sahələr əlavə edin: mətn, işarə qutusu, açılan siyahı."
+    },
+    "textToPdf": {
+      "title": "Mətn → PDF",
+      "desc": "TXT, Markdown və CSV fayllarını səliqəli PDF-ə çevirin."
+    },
+    "createPdf": {
+      "title": "PDF yarat",
+      "desc": "Mətni yazın, başlıq, siyahı və şəkil əlavə edin, PDF kimi yükləyin."
     }
   },
   "common": {
@@ -655,7 +663,8 @@
       "docx": "Mətn, siyahılar, cədvəllər, şəkillər, mətn qutuları, kolontitullar, səhifə nömrələri, sütunlar və səhifə ölçüsü köçürülür. Şriftlər eyni növ (serif/sans/mono) Noto şrifti ilə əvəz olunur. Köhnə .doc fayllarında şəkillər və mətn qutuları buraxılır.",
       "xlsx": "Görünən vərəqlər sütun enləri, xana rəngləri, şriftlər və düzləndirmə ilə çıxır; şəkillər və diaqramlar (sütun, xətt, sahə, dairə, nöqtə) vektor kimi çəkilir. Köhnə .xls fayllarında diaqram və şəkillər buraxılır.",
       "pptx": "Mətn, fiqurlar (fırlanma və əks etdirmə ilə), şəkillər, cədvəllər, diaqramlar, SmartArt, kölgə və şəffaflıq çəkilir; qradiyentlər orta rəngdə verilir. Köhnə .ppt fayllarında diaqramlar və daxili obyektlər buraxılır.",
-      "html": "Səhifənin mətni və quruluşu PDF sənədinə çevrilir. Xarici şəkillər, stillər və skriptlər yüklənmir — yalnız faylın içindəki (data:) şəkillər."
+      "html": "Səhifənin mətni və quruluşu PDF sənədinə çevrilir. Xarici şəkillər, stillər və skriptlər yüklənmir — yalnız faylın içindəki (data:) şəkillər.",
+      "text": "Düz mətnin abzasları qalır; Markdown başlıqlar, siyahılar, cədvəllər və kodla çevrilir; CSV cədvəl olur (çox sütunlu cədvəl üfüqi səhifəyə düşür)."
     }
   },
   "alternate": {
@@ -808,5 +817,23 @@
     "count": "Sahələr: {{count}}",
     "action": "Formu yarat və yüklə",
     "done": "{{count}} sahə əlavə olundu: faylı istənilən PDF oxuyucusunda doldurmaq olar."
+  },
+  "createPdf": {
+    "toolbar": "Format",
+    "editor": "Sənədin mətni",
+    "h1": "Başlıq",
+    "h2": "Alt başlıq",
+    "para": "Adi mətn",
+    "bold": "Qalın",
+    "italic": "Kursiv",
+    "underline": "Altıxətli",
+    "bullets": "Nöqtəli siyahı",
+    "numbers": "Nömrəli siyahı",
+    "image": "Şəkil əlavə et",
+    "placeholder": "Buraya yazın və ya mətni yapışdırın…",
+    "about": "Qaralama yalnız bu brauzerdə saxlanılır. Mətn Noto şrifti ilə A4 səhifəyə yerləşdirilir; birinci başlıq faylın adı olur.",
+    "action": "PDF yarat və yüklə",
+    "clear": "Hamısını sil",
+    "untitled": "sənəd"
   }
 }

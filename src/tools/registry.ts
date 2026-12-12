@@ -2,7 +2,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import {
   Combine, Scissors, Trash2, FileOutput, LayoutGrid, Camera, Minimize2, ScanText, Image,
   FileImage, Images, FileText, RotateCw, ListOrdered, Stamp, Crop, PenLine, FormInput,
-  Unlock, Lock, Signature, EyeOff, GitCompare, Wrench, Archive, FileType2, Sheet, Presentation, FileCode, FileSpreadsheet, FileType, MonitorPlay, Shuffle, Grid2x2, Tag, ShieldCheck, ChartPie, Layers, ScanSearch, TextCursorInput, type LucideIcon,
+  Unlock, Lock, Signature, EyeOff, GitCompare, Wrench, Archive, FileType2, Sheet, Presentation, FileCode, FileSpreadsheet, FileType, MonitorPlay, Shuffle, Grid2x2, Tag, ShieldCheck, ChartPie, Layers, ScanSearch, TextCursorInput, NotebookText, FilePlus2, type LucideIcon,
 } from 'lucide-react'
 
 export type ToolGroup = 'organize' | 'optimize' | 'toPdf' | 'fromPdf' | 'edit' | 'security'
@@ -36,6 +36,8 @@ export const tools: ToolDef[] = [
   { id: 'wordToPdf', path: 'word-to-pdf', group: 'toPdf', icon: FileType, component: lazy(() => import('./to-pdf/WordToPdfTool')) },
   { id: 'excelToPdf', path: 'excel-to-pdf', group: 'toPdf', icon: FileSpreadsheet, component: lazy(() => import('./to-pdf/ExcelToPdfTool')) },
   { id: 'pptToPdf', path: 'powerpoint-to-pdf', group: 'toPdf', icon: MonitorPlay, component: lazy(() => import('./to-pdf/PptToPdfTool')) },
+  { id: 'createPdf', path: 'create-pdf', group: 'toPdf', icon: FilePlus2, component: lazy(() => import('./create-pdf/CreatePdfTool')) },
+  { id: 'textToPdf', path: 'text-to-pdf', group: 'toPdf', icon: NotebookText, component: lazy(() => import('./to-pdf/TextToPdfTool')) },
   { id: 'htmlToPdf', path: 'html-to-pdf', group: 'toPdf', icon: FileCode, component: lazy(() => import('./to-pdf/HtmlToPdfTool')) },
   { id: 'pdfToImage', path: 'pdf-to-image', group: 'fromPdf', icon: FileImage, component: lazy(() => import('./pdf-to-image/PdfToImageTool')) },
   { id: 'extractImages', path: 'extract-images', group: 'fromPdf', icon: Images, component: lazy(() => import('./extract-images/ExtractImagesTool')) },
