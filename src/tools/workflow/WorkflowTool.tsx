@@ -113,7 +113,7 @@ export default function WorkflowTool() {
             ))}
           </ol>
           <div className="flex gap-2">
-            <select aria-label={t('workflow.add')} className="h-9 flex-1 rounded-md border bg-background px-2 text-sm" value={adding} onChange={(e) => setAdding(e.target.value as StepOp)}>
+            <select aria-label={t('workflow.add')} className="h-9 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm" value={adding} onChange={(e) => setAdding(e.target.value as StepOp)}>
               {OPS.map((op) => <option key={op} value={op}>{t(`workflow.ops.${op}`)}</option>)}
             </select>
             <Button variant="outline" onClick={() => setSteps((l) => [...l, DEFAULTS[adding]])}><Plus /> {t('workflow.add')}</Button>

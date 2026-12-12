@@ -34,6 +34,23 @@ export const findSensitive = (pdf: LoadedPdf, kinds: PatternKind[], progress?: P
 export const textRuns = (pdf: LoadedPdf, progress?: Progress) =>
   scan(pdf, (str) => (str.trim() ? [{ span: [0, str.length] }] : []), progress)
 
+let measureCtx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null | undefined
+
+/**
+ * Where character `i` starts, as a fraction of the run's width. Measured in a sans-serif
+ * font (closer to real glyph widths than counting characters); falls back to counting.
+ */
+function fracAt(str: string, i: number): number {
+  if (i <= 0) return 0
+  if (i >= str.length) return 1
+  if (measureCtx === undefined) {
+    try { measureCtx = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(1, 1).getContext('2d') : document.createElement('canvas').getContext('2d') } catch { measureCtx = null }
+    if (measureCtx) measureCtx.font = '100px Helvetica, Arial, sans-serif'
+  }
+  const full = measureCtx?.measureText(str).width
+  return measureCtx && full ? measureCtx.measureText(str.slice(0, i)).width / full : i / str.length
+}
+
 async function scan(pdf: LoadedPdf, match: (str: string) => { span: Span; kind?: PatternKind }[], progress?: Progress): Promise<TextHit[]> {
   const doc = await openDoc(pdf.id, pdf.bytes)
   const hits: TextHit[] = []
@@ -44,13 +61,13 @@ async function scan(pdf: LoadedPdf, match: (str: string) => { span: Span; kind?:
     for (const raw of tc.items) {
       const it = raw as { str?: string; transform: number[]; width: number; height: number }
       if (!it.str) continue
-      const n = it.str.length
       const [a, b, , , e, f] = it.transform
       const len = Math.hypot(a, b) || 1
       const ux = a / len, uy = b / len // text direction
       const size = Math.hypot(it.transform[2], it.transform[3]) || it.height || 10
       for (const { span: [from, to], kind } of match(it.str)) {
-        const t0 = (from / n) * it.width, t1 = (to / n) * it.width
+        // Pad by a third of the font size: a box that misses a sliver of a letter leaks it.
+        const t0 = Math.max(0, fracAt(it.str, from) * it.width - size / 3), t1 = Math.min(it.width, fracAt(it.str, to) * it.width + size / 3)
         // Corners of the run segment, from a bit below the baseline to the ascent.
         const corners = [[t0, -0.25 * size], [t1, -0.25 * size], [t0, 0.95 * size], [t1, 0.95 * size]].map(([u, v]) =>
           vp.convertToViewportPoint(e + u * ux - v * uy, f + u * uy + v * ux))

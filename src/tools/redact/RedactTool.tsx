@@ -148,7 +148,7 @@ export default function RedactTool() {
           </form>
           <div className="space-y-2 text-sm">
             <p>{t('redact.areas', { count: areas.length, pages: pages.length })}</p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" disabled={!selected} onClick={() => { setAreas((s) => s.filter((a) => a.id !== selected)); setSelected(null) }}>
                 <Trash2 /> {t('redact.removeArea')}
               </Button>
