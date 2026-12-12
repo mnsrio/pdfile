@@ -15,7 +15,7 @@ import { applyEdits } from '@/lib/pdf/annotate'
 import { editText } from '@/lib/pdf/text-edit'
 import { repairPdf } from '@/lib/pdf/repair'
 import { rasterPdf } from '@/lib/pdf/raster-pdf'
-import { fillForm, readFields } from '@/lib/pdf/forms'
+import { createFields, fillForm, readFields } from '@/lib/pdf/forms'
 import { layoutPdf } from '@/lib/flow/layout'
 import { slidesPdf } from '@/lib/flow/slides'
 import { encodeJpeg } from './encode-jpeg'
@@ -35,7 +35,7 @@ const decodeHeic = (bytes: Uint8Array) =>
 
 const api = {
   decodeHeic, compressPdf, compressToTarget, flattenPdf, mergePdfs, alternatePdfs, nupPdf, readMetadata, writeMetadata, scanPrivacy, cleanPrivacy, analyzeSize, splitPdf, splitBySize, splitHalves, extractPages, removePages, organizePdf, imagesToPdf, extractPdfImages,
-  rotateEach, addPageNumbers, addStampTexts, addWatermark, cropPages, overlayTextLayers, protectPdf, unlockPdf, applyRedactions, applyEdits, editText, repairPdf, rasterPdf, readFields, fillForm, layoutPdf, slidesPdf }
+  rotateEach, addPageNumbers, addStampTexts, addWatermark, cropPages, overlayTextLayers, protectPdf, unlockPdf, applyRedactions, applyEdits, editText, repairPdf, rasterPdf, readFields, fillForm, createFields, layoutPdf, slidesPdf }
 export type PdfWorkerApi = typeof api
 
 Comlink.expose(api)

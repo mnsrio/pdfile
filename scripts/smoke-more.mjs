@@ -287,4 +287,30 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   r = await finish(120000)
   const docXml = await (await JSZip.loadAsync(r.bytes)).file('word/document.xml').async('string')
   check(/Azərbaycan/.test(docXml) && /Gəncə/.test(docXml), 'pdf→word: scanned page text recognised with OCR')
+
+  // Create form: draw a text field, a checkbox and a dropdown
+  const blank = await makePdf('blank', 1) // 400 × 500 pt
+  await page.goto(`${BASE}/create-form`)
+  await page.locator('input[type=file]').setInputFiles([blank])
+  const formImg = page.locator('img[draggable=false]').first()
+  await formImg.waitFor()
+  const fb = await formImg.boundingBox()
+  const fs = fb.width / 400
+  const drawBox = async (x0, y0, x1, y1) => {
+    await page.mouse.move(fb.x + x0 * fs, fb.y + y0 * fs); await page.mouse.down()
+    await page.mouse.move(fb.x + x1 * fs, fb.y + y1 * fs, { steps: 5 }); await page.mouse.up()
+  }
+  await drawBox(40, 60, 260, 90)
+  await page.getByLabel('Sahənin adı').fill('Ad Soyad')
+  await page.getByRole('radio', { name: 'İşarə qutusu' }).check({ force: true })
+  await drawBox(40, 120, 60, 140)
+  await page.getByRole('radio', { name: 'Siyahı' }).check({ force: true })
+  await drawBox(40, 170, 200, 195)
+  await page.getByLabel('Seçimlər (vergüllə)').fill('Bakı, Gəncə')
+  await page.getByRole('button', { name: 'Formu yarat və yüklə' }).click()
+  r = await finish()
+  const form = (await PDFDocument.load(r.bytes)).getForm()
+  const made = form.getFields().map((f) => `${f.constructor.name}:${f.getName()}`)
+  check(made.length === 3 && made[0] === 'PDFTextField:Ad Soyad' && made[1].startsWith('PDFCheckBox') && form.getDropdown(made[2].split(':')[1]).getOptions().join() === 'Bakı,Gəncə',
+    `create form: text, checkbox and dropdown fields (${made.join(', ')})`)
 }

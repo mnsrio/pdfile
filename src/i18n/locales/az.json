@@ -172,6 +172,10 @@
     "redactionCheck": {
       "title": "Gizlətmə yoxlaması",
       "desc": "Qara qutuların altında qalmış mətni tapın: \"gizlədilmiş\" məlumat həqiqətən silinibmi?"
+    },
+    "formCreate": {
+      "title": "Form yarat",
+      "desc": "PDF-ə doldurulan sahələr əlavə edin: mətn, işarə qutusu, açılan siyahı."
     }
   },
   "common": {
@@ -786,5 +790,23 @@
     "fixNote": "Düzəliş həmin səhifələri şəklə çevirir: gizli mətn silinir, görünüş eyni qalır, amma o səhifələrdə mətni seçmək olmayacaq.",
     "action": "Gizli mətni sil və yüklə",
     "fixed": "{{count}} səhifədə gizli mətn silindi."
+  },
+  "formCreate": {
+    "drawHint": "Sahə növünü seçin, sonra səhifədə yerini çəkin və ya klikləyin.",
+    "newField": "Yeni sahə",
+    "kind": {
+      "text": "Mətn",
+      "checkbox": "İşarə qutusu",
+      "dropdown": "Siyahı"
+    },
+    "name": "Sahənin adı",
+    "options": "Seçimlər (vergüllə)",
+    "optionsPlaceholder": "Bakı, Gəncə, Şəki",
+    "multiline": "Çox sətirli",
+    "remove": "Sahəni sil",
+    "selectHint": "Adını və seçimlərini dəyişmək üçün sahəyə klikləyin.",
+    "count": "Sahələr: {{count}}",
+    "action": "Formu yarat və yüklə",
+    "done": "{{count}} sahə əlavə olundu: faylı istənilən PDF oxuyucusunda doldurmaq olar."
   }
 }

@@ -172,6 +172,10 @@
     "redactionCheck": {
       "title": "Redaction check",
       "desc": "Find text left under black boxes: is the \"redacted\" data really gone?"
+    },
+    "formCreate": {
+      "title": "Create form",
+      "desc": "Add fillable fields to a PDF: text, checkbox, dropdown list."
     }
   },
   "common": {
@@ -786,5 +790,23 @@
     "fixNote": "The fix turns those pages into images: the hidden text is removed and the page looks the same, but its text can no longer be selected.",
     "action": "Remove hidden text and download",
     "fixed": "Hidden text removed from {{count}} pages."
+  },
+  "formCreate": {
+    "drawHint": "Choose a field type, then draw or click its place on the page.",
+    "newField": "New field",
+    "kind": {
+      "text": "Text",
+      "checkbox": "Checkbox",
+      "dropdown": "Dropdown"
+    },
+    "name": "Field name",
+    "options": "Choices (comma-separated)",
+    "optionsPlaceholder": "London, Paris, Rome",
+    "multiline": "Multi-line",
+    "remove": "Remove field",
+    "selectHint": "Click a field to change its name and choices.",
+    "count": "Fields: {{count}}",
+    "action": "Create form and download",
+    "done": "{{count}} fields added: the file can be filled in any PDF reader."
   }
 }
