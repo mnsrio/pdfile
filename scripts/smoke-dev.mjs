@@ -48,8 +48,8 @@ try {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), action()])
     return { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) }
   }
-  const finish = async () => {
-    await page.getByRole('heading', { name: 'Hazırdır!' }).waitFor({ timeout: 20000 })
+  const finish = async (timeout = 20000) => {
+    await page.getByRole('heading', { name: 'Hazırdır!' }).waitFor({ timeout })
     return download(() => page.getByRole('button', { name: /^Yüklə$|ZIP/ }).click())
   }
   await moreChecks({ page, check, finish, download, makePdf, pdfText, pageCount, dir, BASE })

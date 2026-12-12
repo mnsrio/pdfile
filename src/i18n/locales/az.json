@@ -640,7 +640,9 @@
       "pptx": "PowerPoint-ə çevir"
     },
     "scanPages": "{{count}} səhifədə mətn yox idi (skan) — onlar şəkil kimi əlavə olundu. Mətn üçün əvvəlcə OCR edin.",
-    "noText": "PDF-də mətn qatı yoxdur (skan) — cədvəl boş çıxdı. Əvvəlcə OCR edin."
+    "noText": "PDF-də mətn qatı yoxdur (skan) — cədvəl boş çıxdı. Əvvəlcə OCR edin.",
+    "ocr": "Skan səhifələrdə mətni tanı (OCR)",
+    "ocrDone": "{{count}} skan səhifənin mətni OCR ilə tanındı: yazıları yoxlayın."
   },
   "officeToPdf": {
     "action": "PDF-ə çevir",

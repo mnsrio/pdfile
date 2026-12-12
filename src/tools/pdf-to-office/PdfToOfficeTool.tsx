@@ -13,12 +13,44 @@ import { extractItems } from '@/lib/text/extract'
 import { itemsToLines, pagesToBlocks, type Line } from '@/lib/text/layout'
 import { itemsToGrid } from '@/lib/text/table'
 import { rasterizePage } from '@/lib/raster'
+import { renderPageCanvas } from '@/lib/render'
+import { pageSize } from '@/lib/pdfjs'
+import { createOcr, type OcrLang } from '@/lib/ocr'
+import { ocrLinesToItems, type OcrLine } from '@/lib/text/ocr-items'
+import type { TextItem } from '@/lib/text/layout'
+import { LanguagePicker } from '@/tools/ocr/LanguagePicker'
 import { outputName } from '@/lib/download'
 
 export type OfficeFormat = 'docx' | 'xlsx' | 'pptx'
 const TOOL = { docx: 'pdfToWord', xlsx: 'pdfToExcel', pptx: 'pdfToPpt' } as const
 const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation }
 const hasText = (lines: Line[]) => lines.some((l) => /[\p{L}\p{N}]/u.test(l.text))
+const OCR_DPI = 300
+
+/** Recognise the text of scanned pages in place, as positioned items. Returns how many pages were read. */
+async function ocrScans(pdf: Parameters<typeof rasterizePage>[0], items: TextItem[][], langs: OcrLang[], progress: (f: number) => void, signal: AbortSignal) {
+  const todo = items.map((it, i) => (hasText(itemsToLines(it)) ? -1 : i)).filter((i) => i >= 0)
+  if (!todo.length) return 0
+  let step = 0
+  const worker = await createOcr(langs, OCR_DPI, (status, p) => { if (status === 'recognizing text') progress((step + p) / todo.length) })
+  const stop = () => void worker.terminate()
+  signal.addEventListener('abort', stop)
+  try {
+    for (step = 0; step < todo.length; step++) {
+      throwIfAborted(signal)
+      const i = todo[step]
+      const { canvas } = await renderPageCanvas(pdf, i, OCR_DPI)
+      const r = await worker.recognize(canvas, {}, { blocks: true })
+      canvas.width = canvas.height = 0
+      const lines: OcrLine[] = (r.data.blocks ?? []).flatMap((b) => b.paragraphs.flatMap((p) => p.lines))
+      items[i] = ocrLinesToItems(lines, (await pageSize(pdf.id, pdf.bytes, i)).height, OCR_DPI)
+    }
+    return todo.length
+  } finally {
+    signal.removeEventListener('abort', stop)
+    void worker.terminate().catch(() => {})
+  }
+}
 
 export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
   const { t } = useTranslation()
@@ -27,11 +59,14 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
   const pdf = files.files[0]
   const [pictures, setPictures] = useState(false)
   const [sheets, setSheets] = useState<'page' | 'one'>('page')
+  const [ocr, setOcr] = useState(true)
+  const [langs, setLangs] = useState<OcrLang[]>(['aze', 'eng'])
   const Icon = ICON[format]
 
   const convert = () =>
     job.run(outputName(pdf.file.name, 'converted', format), async (signal, progress) => {
-      const items = await extractItems(pdf, (f) => progress(f * 0.3), signal)
+      const items = await extractItems(pdf, (f) => progress(f * 0.05), signal)
+      const read = ocr && langs.length ? await ocrScans(pdf, items, langs, (f) => progress(0.05 + f * 0.25), signal) : 0
       const lines = items.map(itemsToLines)
       const textPages = lines.filter(hasText).length
       const title = pdf.file.name.replace(/\.pdf$/i, '')
@@ -72,6 +107,7 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
         }
         data = await writePptx(slides, title)
       }
+      if (read) note = [t('pdfToOffice.ocrDone', { count: read }), note].filter(Boolean).join(' ')
       return { results: [{ name, data }], note }
     })
 
@@ -94,6 +130,11 @@ export function PdfToOfficeTool({ format }: { format: OfficeFormat }) {
             <Segmented label={t('pdfToOffice.sheets')} value={sheets} onChange={setSheets}
               options={[{ value: 'page', label: t('pdfToOffice.sheetPerPage') }, { value: 'one', label: t('pdfToOffice.oneSheet') }]} />
           )}
+          <div className="flex items-center justify-between gap-3">
+            <Label htmlFor="ocr">{t('pdfToOffice.ocr')}</Label>
+            <Switch id="ocr" checked={ocr} onCheckedChange={setOcr} />
+          </div>
+          {ocr && <div className="rounded-xl border p-3"><LanguagePicker langs={langs} onChange={setLangs} /></div>}
           <p className="text-xs text-muted-foreground">{t(`pdfToOffice.about.${format}`)}</p>
           <Button size="lg" className="w-full" onClick={() => void convert()}><Icon /> {t(`pdfToOffice.action.${format}`)}</Button>
         </>

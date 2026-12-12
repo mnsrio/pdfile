@@ -276,4 +276,15 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   r = await finish()
   const fixed = await pdfText(r.bytes)
   check(!fixed.join(' ').includes('SECRET') && fixed[1].includes('Second page'), `redaction check: hidden text removed (${JSON.stringify(fixed)})`)
+
+  // PDF → Word on a scan: OCR fills in the text
+  const scan = await PDFDocument.create()
+  const scanImg = await scan.embedPng(new Uint8Array(readFileSync('src/test/fixtures/ocr-az.png')))
+  scan.addPage([scanImg.width * 0.72, scanImg.height * 0.72]).drawImage(scanImg, { x: 0, y: 0, width: scanImg.width * 0.72, height: scanImg.height * 0.72 })
+  await page.goto(`${BASE}/pdf-to-word`)
+  await page.locator('input[type=file]').setInputFiles([{ name: 'skan.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await scan.save()) }])
+  await page.getByRole('button', { name: 'Word-ə çevir' }).click()
+  r = await finish(120000)
+  const docXml = await (await JSZip.loadAsync(r.bytes)).file('word/document.xml').async('string')
+  check(/Azərbaycan/.test(docXml) && /Gəncə/.test(docXml), 'pdf→word: scanned page text recognised with OCR')
 }

@@ -640,7 +640,9 @@
       "pptx": "Convert to PowerPoint"
     },
     "scanPages": "{{count}} page(s) had no text (scans) — they were added as pictures. Run OCR first to get text.",
-    "noText": "The PDF has no text layer (a scan) — the sheet is empty. Run OCR first."
+    "noText": "The PDF has no text layer (a scan) — the sheet is empty. Run OCR first.",
+    "ocr": "Recognise text on scanned pages (OCR)",
+    "ocrDone": "Text on {{count}} scanned pages was recognised with OCR: check it for mistakes."
   },
   "officeToPdf": {
     "action": "Convert to PDF",
