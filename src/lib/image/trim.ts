@@ -25,15 +25,41 @@ export async function trimToPng(canvas: HTMLCanvasElement, pad = 4): Promise<{ b
   return { bytes: new Uint8Array(await blob.arrayBuffer()), width: out.width, height: out.height, url: URL.createObjectURL(blob) }
 }
 
-/** Make near-white pixels transparent (scanned/photographed signatures on paper). */
-export function removeWhite(canvas: HTMLCanvasElement, threshold = 200) {
+const CELL = 24
+
+/**
+ * Turn the paper of a photographed or scanned signature transparent, in place (RGBA).
+ * The paper's brightness is measured per cell (its bright pixels) and interpolated, so
+ * shadows, grey paper and uneven light are removed too; ink keeps its colour, and edges fade.
+ */
+export function paperToAlpha(d: Uint8ClampedArray, w: number, h: number) {
+  const lum = new Float32Array(w * h)
+  for (let i = 0; i < w * h; i++) lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]
+  const cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL)
+  const paper = new Float32Array(cw * ch)
+  for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
+    const vals: number[] = []
+    for (let y = cy * CELL; y < Math.min(h, (cy + 1) * CELL); y++) for (let x = cx * CELL; x < Math.min(w, (cx + 1) * CELL); x++) vals.push(lum[y * w + x])
+    vals.sort((a, b) => a - b)
+    paper[cy * cw + cx] = vals[Math.floor(vals.length * 0.9)] // signature strokes rarely cover 90 % of a cell
+  }
+  const at = (x: number, y: number) => paper[Math.min(ch - 1, Math.max(0, y)) * cw + Math.min(cw - 1, Math.max(0, x))]
+  for (let y = 0; y < h; y++) {
+    const fy = y / CELL - 0.5, y0 = Math.floor(fy), ty = fy - y0
+    for (let x = 0; x < w; x++) {
+      const fx = x / CELL - 0.5, x0 = Math.floor(fx), tx = fx - x0
+      const bg = (at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx) * (1 - ty) + (at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx) * ty
+      const dark = bg > 0 ? (bg - lum[y * w + x]) / bg : 1
+      const a = Math.min(1, Math.max(0, (dark - 0.1) / 0.25))
+      d[(y * w + x) * 4 + 3] = Math.round(d[(y * w + x) * 4 + 3] * a)
+    }
+  }
+}
+
+/** Make the paper behind a scanned/photographed signature transparent. */
+export function removeWhite(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height)
-  const d = img.data
-  for (let i = 0; i < d.length; i += 4) {
-    const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]
-    // Fade between threshold and white so edges stay smooth.
-    if (l >= threshold) d[i + 3] = Math.round(d[i + 3] * Math.max(0, (255 - l) / (255 - threshold)))
-  }
+  paperToAlpha(img.data, img.width, img.height)
   ctx.putImageData(img, 0, 0)
 }
