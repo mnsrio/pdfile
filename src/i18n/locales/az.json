@@ -9,12 +9,14 @@
     "notFound": "Səhifə tapılmadı"
   },
   "groups": {
-    "organize": "PDF-i təşkil et",
-    "optimize": "Optimallaşdır",
-    "toPdf": "PDF-ə çevir",
+    "organize": "Səhifələri düzənlə",
+    "optimize": "Optimallaşdır və bərpa et",
+    "toPdf": "Yarat və PDF-ə çevir",
     "fromPdf": "PDF-dən çevir",
     "edit": "Redaktə et",
-    "security": "Təhlükəsizlik"
+    "forms": "Formlar və imza",
+    "security": "Təhlükəsizlik və məxfilik",
+    "analyze": "Təhlil və avtomatlaşdırma"
   },
   "tools": {
     "merge": {

@@ -9,12 +9,14 @@
     "notFound": "Page not found"
   },
   "groups": {
-    "organize": "Organize PDF",
-    "optimize": "Optimize",
-    "toPdf": "Convert to PDF",
+    "organize": "Organize pages",
+    "optimize": "Optimize & repair",
+    "toPdf": "Create & convert to PDF",
     "fromPdf": "Convert from PDF",
     "edit": "Edit",
-    "security": "Security"
+    "forms": "Forms & signing",
+    "security": "Security & privacy",
+    "analyze": "Analyze & automate"
   },
   "tools": {
     "merge": {
