@@ -1,16 +1,18 @@
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 interface Props<T extends string> {
   value: T
   onChange: (v: T) => void
-  options: { value: T; label: string }[]
+  options: { value: T; label: ReactNode }[]
   label?: string
+  className?: string
 }
 
 /** Radio-group styled as segmented buttons (keyboard-accessible native radios). */
-export function Segmented<T extends string>({ value, onChange, options, label }: Props<T>) {
+export function Segmented<T extends string>({ value, onChange, options, label, className }: Props<T>) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1">
+    <div role="radiogroup" aria-label={label} className={cn('inline-flex flex-wrap gap-1 rounded-lg bg-muted p-1', className)}>
       {options.map((o) => (
         <label
           key={o.value}

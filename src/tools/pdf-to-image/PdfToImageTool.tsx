@@ -92,8 +92,12 @@ export default function PdfToImageTool() {
           )}
           <div className="space-y-2">
             <Label>{t('pdfToImage.dpi')}</Label>
-            <Segmented<Dpi> label={t('pdfToImage.dpi')} value={dpi} onChange={setDpi}
-              options={[{ value: '72', label: t('pdfToImage.dpiLow') }, { value: '150', label: t('pdfToImage.dpiMid') }, { value: '300', label: t('pdfToImage.dpiHigh') }]} />
+            {/* Three equal columns, number over its use ("72 — screen"), so it never wraps to a second row. */}
+            <Segmented<Dpi> label={t('pdfToImage.dpi')} value={dpi} onChange={setDpi} className="grid w-full grid-cols-3 text-center"
+              options={([['72', 'dpiLow'], ['150', 'dpiMid'], ['300', 'dpiHigh']] as const).map(([value, key]) => {
+                const [n, use] = t(`pdfToImage.${key}`).split(' — ')
+                return { value, label: <><span className="block">{n}</span><span className="block text-xs font-normal">{use}</span></> }
+              })} />
           </div>
           {format === 'jpg' && (
             <div className="space-y-2">

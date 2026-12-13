@@ -10,12 +10,13 @@ import { useJob } from '@/hooks/useJob'
 import { runInWorker } from '@/lib/worker-client'
 import { outputName } from '@/lib/download'
 import { formatBytes } from '@/lib/utils'
-import type { CleanOpts, PrivacyReport } from '@/lib/pdf/inspect'
+import { parsePdfDate, type CleanOpts, type PrivacyReport } from '@/lib/pdf/inspect'
 
 type Key = keyof CleanOpts | 'revisions' | 'forms'
 
 export default function PrivacyTool() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const showValue = (v: string) => (v.startsWith('D:') ? parsePdfDate(v) : undefined)?.toLocaleString(i18n.language, { dateStyle: 'medium', timeStyle: 'short' }) ?? v
   const files = useToolFiles({ multiple: false })
   const job = useJob()
   const pdf = files.files[0]
@@ -38,7 +39,7 @@ export default function PrivacyTool() {
 
   const rows: { key: Key; found: boolean; detail?: string; cleanable?: keyof CleanOpts }[] = report ? [
     { key: 'metadata', found: report.metadata.length > 0 || report.xmp, cleanable: 'metadata',
-      detail: [...report.metadata.map((m) => `${m.key}: ${m.value}`), ...(report.xmp ? ['XMP'] : [])].join(' · ') },
+      detail: [...report.metadata.map((m) => `${m.key}: ${showValue(m.value)}`), ...(report.xmp ? ['XMP'] : [])].join(' · ') },
     { key: 'javascript', found: report.javascript > 0, cleanable: 'javascript', detail: report.javascript ? t('privacy.count', { count: report.javascript }) : undefined },
     { key: 'attachments', found: report.attachments.length > 0, cleanable: 'attachments', detail: report.attachments.map((a) => `${a.name} (${formatBytes(a.size)})`).join(', ') },
     { key: 'revisions', found: report.revisions > 1, detail: report.revisions > 1 ? t('privacy.revisionsDetail', { count: report.revisions }) : undefined },
@@ -66,17 +67,20 @@ export default function PrivacyTool() {
                   {r.found
                     ? <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden />
                     : <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-green-600" aria-hidden />}
+                  {/* Phones: the "Remove" checkbox goes under the text instead of squeezing it. */}
+                  <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{t(`privacy.items.${r.key}`)}: <span className="font-normal">{r.found ? t('privacy.found') : t('privacy.none')}</span></p>
                     {r.found && r.detail && <p className="break-words text-sm text-muted-foreground">{r.detail}</p>}
                     {r.found && <p className="text-xs text-muted-foreground">{t(`privacy.why.${r.key}`)}</p>}
                   </div>
                   {r.found && r.cleanable && (
-                    <label className="flex min-h-7 shrink-0 cursor-pointer items-center gap-2 text-sm">
+                    <label className="flex min-h-7 shrink-0 cursor-pointer items-center gap-2 self-start text-sm">
                       <input type="checkbox" checked={opts[r.cleanable]} onChange={(e) => setOpts({ ...opts, [r.cleanable!]: e.target.checked })} />
                       {t('privacy.remove')}
                     </label>
                   )}
+                  </div>
                 </li>
               ))}
             </ul>
