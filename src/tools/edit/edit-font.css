@@ -1,0 +1,13 @@
+/* The same Noto Sans that is embedded in the PDF, so the preview matches the result. */
+@font-face {
+  font-family: 'Noto Sans PDF';
+  src: url('@/assets/fonts/NotoSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans PDF';
+  src: url('@/assets/fonts/NotoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}

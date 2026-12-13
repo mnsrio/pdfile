@@ -1,0 +1,904 @@
+{
+  "app": {
+    "tagline": "Every PDF tool in one place — free and fully private",
+    "privacy": "Your files never leave your device. Everything runs in your browser.",
+    "footer": "pdfile — open source, MIT licence. No server, no sign-up.",
+    "language": "Language",
+    "toggleTheme": "Toggle theme",
+    "home": "Home",
+    "notFound": "Page not found"
+  },
+  "groups": {
+    "organize": "Organize pages",
+    "optimize": "Optimize & repair",
+    "toPdf": "Create & convert to PDF",
+    "fromPdf": "Convert from PDF",
+    "edit": "Edit",
+    "forms": "Forms & signing",
+    "security": "Security & privacy",
+    "analyze": "Analyze & automate"
+  },
+  "tools": {
+    "merge": {
+      "title": "Merge PDF",
+      "desc": "Combine several PDFs into one file in the order you want."
+    },
+    "split": {
+      "title": "Split PDF",
+      "desc": "Split a PDF by ranges, every N pages, bookmarks, size or text, or cut book scans in half."
+    },
+    "removePages": {
+      "title": "Remove pages",
+      "desc": "Select and delete the pages you don't need."
+    },
+    "extractPages": {
+      "title": "Extract pages",
+      "desc": "Create a new PDF from the pages you select."
+    },
+    "organize": {
+      "title": "Organize PDF",
+      "desc": "Drag to reorder, rotate, delete pages and add blank ones."
+    },
+    "scan": {
+      "title": "Scan to PDF",
+      "desc": "Capture documents with your phone camera and make a PDF."
+    },
+    "compress": {
+      "title": "Compress PDF",
+      "desc": "Reduce the size of a PDF: pick a level or type a target size (e.g. 1 MB)."
+    },
+    "ocr": {
+      "title": "OCR PDF",
+      "desc": "Make scanned PDFs searchable (az, en, ru)."
+    },
+    "imageToPdf": {
+      "title": "Image to PDF",
+      "desc": "Convert JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC and JFIF images to PDF."
+    },
+    "pdfToImage": {
+      "title": "PDF to JPG/PNG/TIFF",
+      "desc": "Turn every page into a high-quality image or a multi-page TIFF."
+    },
+    "extractImages": {
+      "title": "Extract images",
+      "desc": "Download the original images inside a PDF."
+    },
+    "pdfToText": {
+      "title": "PDF to text",
+      "desc": "Extract text as TXT or Markdown."
+    },
+    "rotate": {
+      "title": "Rotate PDF",
+      "desc": "Rotate all or selected pages."
+    },
+    "pageNumbers": {
+      "title": "Page numbers",
+      "desc": "Add page numbers, a header and footer, or Bates numbers."
+    },
+    "watermark": {
+      "title": "Watermark",
+      "desc": "Stamp text or an image over your PDF."
+    },
+    "crop": {
+      "title": "Crop PDF",
+      "desc": "Trim the margins of pages."
+    },
+    "edit": {
+      "title": "Edit PDF",
+      "desc": "Change existing text; add text, images, shapes and highlights."
+    },
+    "forms": {
+      "title": "PDF forms",
+      "desc": "Fill in form fields and optionally flatten them."
+    },
+    "unlock": {
+      "title": "Unlock PDF",
+      "desc": "Remove the password from a PDF you know the password of."
+    },
+    "protect": {
+      "title": "Protect PDF",
+      "desc": "Protect a PDF with AES-256 encryption."
+    },
+    "sign": {
+      "title": "Sign PDF",
+      "desc": "Draw, type or upload your signature."
+    },
+    "redact": {
+      "title": "Redact PDF",
+      "desc": "Permanently remove sensitive information."
+    },
+    "compare": {
+      "title": "Compare PDF",
+      "desc": "See text and visual differences between two PDFs."
+    },
+    "repair": {
+      "title": "Repair PDF",
+      "desc": "Fix a damaged PDF that won't open."
+    },
+    "pdfa": {
+      "title": "PDF to PDF/A",
+      "desc": "Make a PDF/A-2b file for long-term archiving."
+    },
+    "pdfToWord": {
+      "title": "PDF to Word",
+      "desc": "Turn PDF text into an editable DOCX file."
+    },
+    "pdfToExcel": {
+      "title": "PDF to Excel",
+      "desc": "Move tables from a PDF into XLSX columns."
+    },
+    "pdfToPpt": {
+      "title": "PDF to PowerPoint",
+      "desc": "Turn every page into a PPTX slide."
+    },
+    "wordToPdf": {
+      "title": "Word → PDF",
+      "desc": "Convert Word documents (DOCX, DOC) to PDF: headers, footers, columns, tables and pictures are kept."
+    },
+    "excelToPdf": {
+      "title": "Excel → PDF",
+      "desc": "Convert Excel workbooks (XLSX, XLS) to PDF, with colours, pictures and charts."
+    },
+    "pptToPdf": {
+      "title": "PowerPoint → PDF",
+      "desc": "Convert PowerPoint presentations (PPTX, PPT) to PDF: one page per slide."
+    },
+    "htmlToPdf": {
+      "title": "HTML → PDF",
+      "desc": "Turn a saved HTML page into a readable PDF document."
+    },
+    "alternate": {
+      "title": "Alternate & mix",
+      "desc": "Combine two PDFs by alternating their pages: for fronts and backs scanned separately."
+    },
+    "nup": {
+      "title": "Pages per sheet",
+      "desc": "Put 2, 4, 6, 9 or 16 pages on each sheet and save paper."
+    },
+    "metadata": {
+      "title": "Edit metadata",
+      "desc": "Change the title, author, subject, keywords and dates, or remove them all."
+    },
+    "privacy": {
+      "title": "Privacy check",
+      "desc": "Find hidden data in a PDF: author, scripts, attachments, older versions. Clean it and download."
+    },
+    "sizeAnalyzer": {
+      "title": "Size analyzer",
+      "desc": "Why is the file so big? See how much is images, fonts and hidden data."
+    },
+    "flatten": {
+      "title": "Flatten PDF",
+      "desc": "Fix form fields and comments into the page and remove JavaScript: the file can no longer be changed."
+    },
+    "redactionCheck": {
+      "title": "Redaction check",
+      "desc": "Find text left under black boxes: is the \"redacted\" data really gone?"
+    },
+    "formCreate": {
+      "title": "Create form",
+      "desc": "Add fillable fields to a PDF: text, checkbox, dropdown list."
+    },
+    "textToPdf": {
+      "title": "Text → PDF",
+      "desc": "Turn TXT, Markdown and CSV files into a tidy PDF."
+    },
+    "createPdf": {
+      "title": "Create PDF",
+      "desc": "Type your text, add headings, lists and pictures, and download it as a PDF."
+    },
+    "pdfToHtml": {
+      "title": "PDF to HTML",
+      "desc": "Turn PDF text into a single HTML file that opens in any browser."
+    },
+    "pdfToEpub": {
+      "title": "PDF to EPUB",
+      "desc": "Turn a PDF into an EPUB book that reads well on phones and e-readers."
+    },
+    "pdfToCsv": {
+      "title": "PDF to CSV",
+      "desc": "Copy the tables in a PDF into a CSV file."
+    },
+    "epubToPdf": {
+      "title": "EPUB → PDF",
+      "desc": "Turn EPUB books into PDF for printing."
+    },
+    "workflow": {
+      "title": "Workflow",
+      "desc": "Run several tools in a row: e.g. number pages, add a watermark, compress and encrypt."
+    }
+  },
+  "common": {
+    "comingSoon": "Coming soon",
+    "selectPdf": "Select PDF file",
+    "selectPdfs": "Select PDF files",
+    "orDrop": "or drop files here",
+    "dropNow": "Drop the files",
+    "addFiles": "Add files",
+    "changeFile": "Change file",
+    "cancel": "Cancel",
+    "processing": "Processing…",
+    "loading": "Loading…",
+    "done": "Done!",
+    "download": "Download",
+    "downloadZip": "Download all as ZIP",
+    "startOver": "Start over",
+    "remove": "Remove",
+    "pages": "Pages: {{count}}",
+    "page": "Page {{n}}",
+    "selected": "Selected: {{count}}",
+    "selectAll": "Select all",
+    "clearSelection": "Clear selection",
+    "dragHint": "Drag to change the order",
+    "rangePlaceholder": "e.g. 1-3, 5, 8-10",
+    "resultFiles": "Result: {{count}} file(s)",
+    "selectImages": "Select images",
+    "copy": "Copy",
+    "copied": "Copied",
+    "allPages": "All pages",
+    "somePages": "Selected pages",
+    "pagesToProcess": "Pages",
+    "color": "Colour",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "selectFiles": "Select {{type}} files"
+  },
+  "errors": {
+    "encrypted": "“{{name}}” is password-protected. Use the Unlock tool first.",
+    "invalid": "“{{name}}” is not a valid PDF or is damaged.",
+    "empty": "“{{name}}” is empty.",
+    "generic": "Something went wrong: {{message}}",
+    "notPdf": "“{{name}}” is not a PDF file.",
+    "notImage": "“{{name}}” is not a supported image (JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC).",
+    "image": "“{{name}}” could not be read as an image.",
+    "password": "Wrong password. Please try again.",
+    "notEncrypted": "“{{name}}” is not encrypted — nothing to unlock.",
+    "wrongType": "“{{name}}” is not the right file type for this tool.",
+    "oldOffice": "“{{name}}” cannot be read in this format (RTF, OpenDocument, or Word 95 and older). Save it as .docx/.xlsx/.pptx and try again.",
+    "officeEncrypted": "“{{name}}” is password-protected. Remove the password in Word, Excel or PowerPoint and try again.",
+    "officeInvalid": "“{{name}}” cannot be read: the file is damaged or is not a Word, Excel or PowerPoint file.",
+    "heic": "“{{name}}” is a HEIC/HEIF photo but it could not be opened (the file may be damaged). Send it from the phone as “Most Compatible” (JPEG).",
+    "epubDrm": "“{{name}}” is protected with DRM: no converter can open such books.",
+    "epubInvalid": "“{{name}}” can't be read: the file is damaged or not an EPUB book."
+  },
+  "warnings": {
+    "large": "This file is very large ({{size}}, {{pages}} pages). Processing may be slow and your device may run out of memory."
+  },
+  "merge": {
+    "action": "Merge PDFs",
+    "minFiles": "Select at least 2 files to merge."
+  },
+  "split": {
+    "action": "Split PDF",
+    "mode": "Split mode",
+    "modeRanges": "Ranges",
+    "modeEvery": "Every N pages",
+    "modeSingle": "Every page",
+    "rangesLabel": "Ranges (each becomes a file)",
+    "everyLabel": "Pages per file",
+    "preview": "{{count}} file(s) will be created",
+    "errors": {
+      "syntax": "Invalid format. Example: 1-3, 5, 8-10",
+      "outOfBounds": "Page numbers must be between 1 and {{max}}.",
+      "reversed": "A range cannot start after it ends (e.g. 5-3).",
+      "empty": "Enter at least one range."
+    },
+    "modeBookmarks": "By bookmarks",
+    "modeSize": "By size",
+    "modeText": "By text",
+    "modeHalf": "In half",
+    "bookmarkLevel": "Bookmark level",
+    "bookmarkHint": "Each section becomes a file named after the section.",
+    "noBookmarks": "This PDF has no bookmarks (outline).",
+    "sizeLabel": "Maximum size of each part (MB)",
+    "sizeHint": "Pages stay in order; every part is smaller than this size.",
+    "sizeAlreadySmall": "The file is already smaller than this; you will get one part.",
+    "sizeDone": "{{count}} part(s) created, all smaller than the limit.",
+    "sizeTooBig": "These pages are each larger than {{size}} MB on their own and were saved as separate files: {{pages}}.",
+    "textLabel": "Text to look for",
+    "textPlaceholder": "e.g. Invoice No.",
+    "textHint": "A new file starts on every page where the text appears. Case is ignored.",
+    "textNotFound": "The text was not found on any page (run OCR first on scanned pages).",
+    "halfDirection": "Cut into",
+    "halfVertical": "Left and right",
+    "halfHorizontal": "Top and bottom",
+    "halfRtl": "Right to left (right half first)",
+    "halfHint": "Every page becomes two: the result will have {{count}} pages."
+  },
+  "removePages": {
+    "action": "Remove selected pages",
+    "hint": "Select the pages you want to remove.",
+    "allSelected": "You can't remove every page — at least one must remain."
+  },
+  "extractPages": {
+    "action": "Extract selected pages",
+    "hint": "Select the pages for the new PDF.",
+    "separate": "Save each page as a separate file"
+  },
+  "pageSelect": {
+    "typeRanges": "Or type ranges",
+    "noneSelected": "No pages selected."
+  },
+  "organize": {
+    "action": "Apply changes",
+    "rotate": "Rotate",
+    "delete": "Delete",
+    "insertBlank": "Insert blank page",
+    "blank": "Blank page",
+    "lastPage": "At least one page must remain.",
+    "reset": "Reset"
+  },
+  "imageToPdf": {
+    "action": "Convert to PDF",
+    "pageSize": "Page size",
+    "fit": "Same as image",
+    "orientation": "Orientation",
+    "auto": "Auto",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "margin": "Margin",
+    "marginNone": "None",
+    "marginSmall": "Small",
+    "marginLarge": "Large"
+  },
+  "scan": {
+    "openCamera": "Open camera",
+    "pickPhotos": "Take or choose photos",
+    "capture": "Capture",
+    "closeCamera": "Close camera",
+    "noCamera": "Camera unavailable. You can still choose photos as files.",
+    "filter": "Filter",
+    "filterOriginal": "Original",
+    "filterGray": "Grayscale",
+    "filterBw": "Black & white",
+    "action": "Create PDF",
+    "shots": "Captured: {{count}}",
+    "hint": "Shoot the document flat in good light. You can reorder or delete shots afterwards."
+  },
+  "pdfToImage": {
+    "action": "Convert to images",
+    "format": "Format",
+    "dpi": "Resolution (DPI)",
+    "dpiLow": "72 — screen",
+    "dpiMid": "150 — standard",
+    "dpiHigh": "300 — print",
+    "quality": "JPG quality: {{q}}%",
+    "reduced": "Some pages were too large and were rendered at a lower resolution.",
+    "tiffColor": "TIFF colour",
+    "tiffRgb": "Colour",
+    "tiffGrey": "Greyscale",
+    "tiffHint": "All pages go into one multi-page TIFF file (Deflate compression)."
+  },
+  "extractImages": {
+    "action": "Extract images",
+    "info": "Original embedded images are extracted as-is (JPG stays JPG, others become PNG).",
+    "none": "No extractable images were found in this PDF.",
+    "skipped": "{{count}} image(s) in unsupported formats were skipped.",
+    "found": "{{count}} image(s) found."
+  },
+  "pdfToText": {
+    "action": "Extract text",
+    "format": "Format",
+    "txt": "Plain text (.txt)",
+    "md": "Markdown (.md)",
+    "noText": "This PDF has no text layer (it is a scan). Use the OCR tool to get its text.",
+    "useOcr": "Go to OCR",
+    "preview": "Preview"
+  },
+  "positions": {
+    "top-left": "Top left",
+    "top-center": "Top centre",
+    "top-right": "Top right",
+    "bottom-left": "Bottom left",
+    "bottom-center": "Bottom centre",
+    "bottom-right": "Bottom right"
+  },
+  "rotate": {
+    "hint": "Hover a page to rotate it, or rotate all at once.",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "allLeft": "All left",
+    "allRight": "All right",
+    "action": "Rotate PDF"
+  },
+  "pageNumbers": {
+    "position": "Position",
+    "start": "First number",
+    "fontSize": "Font size",
+    "format": "Format",
+    "custom": "Custom",
+    "word": "Page",
+    "templateHint": "{n} — page number, {total} — total",
+    "margin": "Distance from edge (pt)",
+    "action": "Add page numbers",
+    "mode": "What to add",
+    "modeNumbers": "Numbers",
+    "modeHeaderFooter": "Header / footer",
+    "modeBates": "Bates",
+    "headerHint": "The top three boxes are the header, the bottom three the footer. Variables: {page} — page, {total} — page count, {date} — today's date, {file} — file name.",
+    "prefix": "Prefix",
+    "suffix": "Suffix",
+    "digits": "Digits (zero-padded)",
+    "batesExample": "First number: {{example}}",
+    "batesHint": "With several files, numbering continues from one file to the next (in the order of the file list).",
+    "batesRange": "Bates numbers: {{from}} – {{to}}",
+    "previewFile": "File to preview",
+    "actionHeader": "Add header and footer",
+    "actionBates": "Add Bates numbers"
+  },
+  "watermark": {
+    "type": "Watermark type",
+    "text": "Text",
+    "image": "Image",
+    "default": "CONFIDENTIAL",
+    "pickImage": "Choose image",
+    "imageSize": "Image width: {{pct}}% of page",
+    "opacity": "Opacity: {{pct}}%",
+    "angle": "Angle: {{deg}}°",
+    "layout": "Layout",
+    "center": "Centre",
+    "tile": "Tiled",
+    "action": "Add watermark"
+  },
+  "crop": {
+    "hint": "Enter how much to trim from each side. The preview shows what remains.",
+    "top": "Top",
+    "right": "Right",
+    "bottom": "Bottom",
+    "left": "Left",
+    "action": "Crop PDF"
+  },
+  "compress": {
+    "level": "Compression level",
+    "low": "Light",
+    "lowDesc": "No quality loss — only the file structure is optimised.",
+    "medium": "Recommended",
+    "mediumDesc": "Images reduced to 150 DPI. Good quality, smaller file.",
+    "high": "Strong",
+    "highDesc": "Images at 100 DPI, lower quality. Smallest file.",
+    "action": "Compress PDF",
+    "result": "{{before}} → {{after}} ({{pct}}% smaller)",
+    "already": "The file is already optimal — it could not be made smaller, so the original was kept.",
+    "target": "Target size",
+    "targetDesc": "Images are compressed step by step until the file is smaller than the size you give.",
+    "targetSize": "Target size",
+    "targetCustom": "Or your own size (KB)",
+    "targetReached": "Target met: every file is under {{target}}.",
+    "targetMissed": "“{{name}}” could not be brought down to {{target}}: the smallest result is {{size}}. Most of the file is text, fonts or images that can't be compressed further."
+  },
+  "ocr": {
+    "languages": "Document language",
+    "aze": "Azerbaijani (Latin)",
+    "aze_cyrl": "Azerbaijani (Cyrillic)",
+    "eng": "English",
+    "rus": "Russian",
+    "offline": "available offline",
+    "download": "Download for offline",
+    "downloading": "Downloading language data…",
+    "output": "Output",
+    "outPdf": "Searchable PDF",
+    "outTxt": "Text (.txt)",
+    "skipText": "Skip pages that already have text",
+    "action": "Run OCR",
+    "noLang": "Choose at least one language.",
+    "page": "Recognising page {{n}} of {{total}}…",
+    "done": "{{count}} page(s) recognised.",
+    "nothing": "Every page already has text — no OCR needed.",
+    "hint": "Recognition runs on your device and may take a few seconds per page.",
+    "saveFailed": "Could not store the language files. Browser storage may be full.",
+    "moreLangs": "More languages",
+    "tur": "Turkish",
+    "chi_sim": "Chinese (Simplified)",
+    "hin": "Hindi",
+    "spa": "Spanish",
+    "fra": "French",
+    "ara": "Arabic",
+    "ben": "Bengali",
+    "por": "Portuguese",
+    "urd": "Urdu",
+    "ind": "Indonesian",
+    "deu": "German",
+    "jpn": "Japanese"
+  },
+  "unlock": {
+    "password": "Password",
+    "show": "Show password",
+    "locked": "Password required to open",
+    "restricted": "No open password, only restrictions (printing, copying, etc.). They will be removed.",
+    "note": "You can only unlock files whose password you know. The password never leaves your computer.",
+    "action": "Remove password"
+  },
+  "protect": {
+    "password": "Password",
+    "confirm": "Repeat password",
+    "mismatch": "Passwords do not match.",
+    "weak": "Short password — at least 8 characters recommended.",
+    "permissions": "What people who open it may do",
+    "print": "Print",
+    "copy": "Copy text",
+    "modify": "Edit",
+    "annotate": "Comment and fill forms",
+    "permHint": "Not every app honours restrictions — rely on the password for sensitive data.",
+    "warning": "If you forget the password the file cannot be opened. We cannot recover it.",
+    "action": "Protect PDF"
+  },
+  "redact": {
+    "drawHint": "Drag a rectangle over each area you want to hide.",
+    "search": "Find text",
+    "searchPlaceholder": "e.g. name, phone, ID",
+    "markAll": "Mark all",
+    "found": "{{count}} matches found and marked.",
+    "notFound": "Nothing found (search does not work on scanned pages).",
+    "areas": "Marked areas: {{count}} (on {{pages}} pages)",
+    "area": "Area to hide, page {{n}}",
+    "removeArea": "Remove selected area",
+    "clearAll": "Clear all",
+    "clean": "Also remove metadata, bookmarks, comments and attachments",
+    "rasterNote": "Marked pages are turned into images so the text underneath is truly removed. Text on those pages will no longer be selectable.",
+    "action": "Redact and download",
+    "done": "{{count}} areas permanently removed on {{pages}} pages.",
+    "ocrOffer": "Make the pages searchable again with OCR",
+    "auto": "Find sensitive data automatically",
+    "autoAction": "Find and mark",
+    "autoFound": "Found and marked — {{list}}. Check them before redacting.",
+    "kind": {
+      "email": "E-mail",
+      "phone": "Phone",
+      "card": "Card number",
+      "fin": "FIN (ID code)",
+      "iban": "IBAN"
+    }
+  },
+  "sign": {
+    "create": "Create signature",
+    "draw": "Draw",
+    "type": "Type",
+    "upload": "Image",
+    "pad": "Signature pad — sign with mouse or finger",
+    "name": "Your name",
+    "sample": "Signature",
+    "chooseImage": "Choose a picture of your signature",
+    "removeWhite": "Make white background transparent",
+    "clear": "Clear",
+    "use": "Use this signature",
+    "yours": "Your signature",
+    "addToPage": "Add to page {{n}}",
+    "new": "New",
+    "placed": "Signature, page {{n}}",
+    "count": "Placed: {{count}}",
+    "legal": "This is a picture of a signature — not a legal electronic signature.",
+    "action": "Sign and download"
+  },
+  "compare": {
+    "needTwo": "Choose two PDFs to compare.",
+    "onlyTwo": "Only the first two files will be compared.",
+    "original": "Original",
+    "changedDoc": "New version",
+    "action": "Compare",
+    "summary": "{{pages}} of {{total}} pages differ visually. Text: +{{added}} / −{{removed}} words.",
+    "same": "No differences found — the documents are identical.",
+    "view": "View",
+    "overlay": "Differences",
+    "side": "Side by side",
+    "legendRemoved": "removed or changed",
+    "legendAdded": "added",
+    "changed": "{{pct}}% changed",
+    "noChange": "No changes",
+    "onlyA": "Only in the original",
+    "onlyB": "Only in the new version",
+    "noPage": "No such page",
+    "pages": "Pages",
+    "textDiff": "Text differences",
+    "words": "+{{added}} words added, −{{removed}} removed",
+    "noText": "The documents have no text layer — compared visually only.",
+    "pageMoves": "Pages: {{added}} added, {{removed}} removed.",
+    "pair": "Original p. {{a}} ↔ new p. {{b}}",
+    "pairA": "Original p. {{a}} (removed)",
+    "pairB": "New p. {{b}} (added)"
+  },
+  "edit": {
+    "tools": "Tools",
+    "mode": {
+      "select": "Select",
+      "text": "Text",
+      "image": "Image",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "line": "Line",
+      "highlight": "Highlight",
+      "whiteout": "White-out",
+      "retext": "Edit text"
+    },
+    "selectHint": "Select an element to drag it; resize from its corner. Delete removes it.",
+    "drawHint": "Drag on the page to draw.",
+    "text": "Text",
+    "size": "Size",
+    "stroke": "Stroke colour",
+    "fill": "Fill",
+    "width": "Thickness",
+    "direction": "Direction",
+    "count": "Added: {{count}}. Select an element to change it.",
+    "empty": "Pick a tool above and draw on the page.",
+    "whiteoutWarn": "White-out only covers text — the text underneath stays in the file and can be copied.",
+    "trueDelete": "Truly delete the text underneath",
+    "action": "Save and download",
+    "wrap": "Wrap lines automatically",
+    "wrapHint": "Drag the box corner to change its width.",
+    "retextHint": "Click any text in the PDF to change it.",
+    "original": "Original",
+    "newText": "New text",
+    "revert": "Revert",
+    "deleteText": "Delete text",
+    "retextFont": "The new text is written in the same place with the PDF’s own font, size and colour. If the font lacks a letter, the closest font is used.",
+    "noTextOnPage": "This page has no selectable text (it may be a scan — run OCR first).",
+    "retextCovered": "{{count}} text part(s) were not found in the page content: the old text was covered with white (it remains underneath).",
+    "retextSimilarFont": "For {{count}} text part(s) the PDF’s own font lacked the needed letters: the closest font (serif, sans or mono, same weight and slant) was used."
+  },
+  "forms": {
+    "none": "This PDF has no fillable fields. Use “Edit PDF” to type text onto it.",
+    "useEdit": "Edit PDF",
+    "other": "Other fields",
+    "readOnly": "read-only",
+    "count": "Fields: {{count}}",
+    "flatten": "Flatten (make uneditable)",
+    "flattenHint": "After flattening the values become part of the page and the fields are removed.",
+    "action": "Fill and download"
+  },
+  "repair": {
+    "about": "The file is rebuilt: the broken table is reconstructed and unreadable parts are dropped. The original is not changed.",
+    "action": "Repair",
+    "unreadable": "Won't open",
+    "healthy": "No problems found; the file was rewritten ({{pages}} pages).",
+    "fixed": "{{count}} problem(s) fixed ({{pages}} pages).",
+    "rebuilt": "The file was rebuilt object by object ({{pages}} pages). Please check the result.",
+    "rendered": "The structure couldn't be repaired, but the pages could be read: {{pages}} pages were recreated as pictures with hidden text."
+  },
+  "pdfa": {
+    "quality": "Quality",
+    "how": "Each page is stored as a picture with its text as a hidden layer (search and copy work). Links, forms and comments are not kept. The file is written to PDF/A-2b requirements.",
+    "action": "Convert to PDF/A",
+    "done": "The PDF/A-2b file is ready, and its text is searchable.",
+    "noText": "PDF/A-2b is ready, but the file had no text layer (a scan). Run OCR first to make it searchable."
+  },
+  "pdfToOffice": {
+    "pictures": "Also add page pictures",
+    "sheets": "Sheets",
+    "sheetPerPage": "A sheet per page",
+    "oneSheet": "All on one sheet",
+    "about": {
+      "docx": "Text comes across as headings, paragraphs and lists. Complex layouts (columns, tables) are simplified; pages without text are added as pictures.",
+      "xlsx": "Text is copied row by row, columns follow where the text sits; numbers are stored as numbers.",
+      "pptx": "Each page is placed on a slide as a picture, and its text goes into the slide notes.",
+      "html": "Text is written to one HTML file as headings, paragraphs and lists; pages without text are put in the file as pictures.",
+      "epub": "Each page becomes a section of the book and the table of contents comes from the headings; the text reflows to fit the screen.",
+      "csv": "Text is copied line by line, columns come from where the text sits; a blank row separates pages. The file is UTF-8 for Excel."
+    },
+    "action": {
+      "docx": "Convert to Word",
+      "xlsx": "Convert to Excel",
+      "pptx": "Convert to PowerPoint",
+      "html": "Convert to HTML",
+      "epub": "Convert to EPUB",
+      "csv": "Convert to CSV"
+    },
+    "scanPages": "{{count}} page(s) had no text (scans) — they were added as pictures. Run OCR first to get text.",
+    "noText": "The PDF has no text layer (a scan) — the sheet is empty. Run OCR first.",
+    "ocr": "Recognise text on scanned pages (OCR)",
+    "ocrDone": "Text on {{count}} scanned pages was recognised with OCR: check it for mistakes."
+  },
+  "officeToPdf": {
+    "action": "Convert to PDF",
+    "skipped": "{{count}} item(s) (a chart, picture, video or embedded object in an old-format file) could not be drawn and were left out.",
+    "about": {
+      "docx": "Text, lists, tables, pictures, text boxes, headers and footers, page numbers, columns and page size are kept. Fonts are replaced by the Noto font of the same kind (serif/sans/mono). In old .doc files pictures and text boxes are left out.",
+      "xlsx": "Visible sheets keep column widths, cell colours, fonts and alignment; pictures and charts (column, line, area, pie, scatter) are drawn as vectors. In old .xls files charts and pictures are left out.",
+      "pptx": "Text, shapes (with rotation and flips), pictures, tables, charts, SmartArt, shadows and transparency are drawn; gradients are filled with their average colour. In old .ppt files charts and embedded objects are left out.",
+      "html": "The page text and structure become a PDF document. External images, styles and scripts are not loaded — only images embedded in the file (data:).",
+      "text": "Plain text keeps its paragraphs; Markdown keeps headings, lists, tables and code; CSV becomes a table (wide tables get a landscape page).",
+      "epub": "The book's chapters are laid out on A4 in order, each from a new page; pictures are kept. DRM-protected books can't be opened."
+    }
+  },
+  "alternate": {
+    "orderHint": "The first file (fronts) comes first. Drag to change the order.",
+    "needTwo": "Choose two PDFs.",
+    "onlyTwo": "Only two files can be mixed. Remove the extra file.",
+    "preview": "Order: “{{first}}” p. 1, “{{second}}” p. {{order}}",
+    "reverse": "Reverse the second file",
+    "reverseHint": "Turn this on if the backs were scanned last to first (the stack was flipped).",
+    "action": "Mix"
+  },
+  "nup": {
+    "perSheet": "Pages per sheet",
+    "paper": "Paper size",
+    "paperSource": "Same as the pages",
+    "orientation": "Orientation",
+    "auto": "Automatic",
+    "portrait": "Portrait",
+    "landscape": "Landscape",
+    "margin": "Margin (mm)",
+    "gap": "Gap between pages (mm)",
+    "order": "Order",
+    "orderRows": "Row by row",
+    "orderColumns": "Column by column",
+    "border": "Border around each page",
+    "preview": "{{count}} sheet(s)",
+    "action": "Arrange on sheets"
+  },
+  "metadata": {
+    "title": "Title",
+    "author": "Author",
+    "subject": "Subject",
+    "keywords": "Keywords",
+    "creator": "Creator app",
+    "producer": "PDF producer",
+    "created": "Created",
+    "modified": "Modified",
+    "hint": "Empty fields are removed from the file. The same values are written to the document properties (Info) and XMP.",
+    "hasXmp": "The file has XMP metadata.",
+    "noXmp": "The file has no XMP metadata.",
+    "custom": "Extra fields are kept: {{keys}}",
+    "save": "Save",
+    "removeAll": "Remove all",
+    "removeAllHint": "Removes every field, the XMP packet and hidden metadata on pages.",
+    "removedNote": "All metadata was removed."
+  },
+  "privacy": {
+    "findings": "Check results",
+    "found": "found",
+    "none": "none",
+    "remove": "Remove",
+    "count": "{{count}}",
+    "revisionsDetail": "The file holds {{count}} saved versions",
+    "summary": "{{count}} risk(s) found",
+    "clean": "Nothing risky found.",
+    "versionsNote": "The cleaned file is rewritten: older versions and deleted content do not stay in it.",
+    "action": "Clean and download",
+    "items": {
+      "metadata": "Metadata (author, app, dates)",
+      "javascript": "JavaScript",
+      "attachments": "Attached files",
+      "revisions": "Older versions",
+      "comments": "Comments and notes",
+      "links": "External links",
+      "layers": "Hidden layers",
+      "thumbnails": "Thumbnail images",
+      "forms": "Form fields"
+    },
+    "why": {
+      "metadata": "Shows who made it, with which app and when.",
+      "javascript": "Can run code when the file is opened.",
+      "attachments": "Other documents are hidden inside the file.",
+      "revisions": "Earlier edits may be recoverable.",
+      "comments": "Internal notes may not be meant for sharing.",
+      "links": "Opening a link can send data to another site.",
+      "layers": "Invisible layers may hold content.",
+      "thumbnails": "An old look of the page may remain in a thumbnail.",
+      "forms": "Fields hold entered values (fix them with the Flatten tool)."
+    }
+  },
+  "sizeAnalyzer": {
+    "where": "{{size}}, {{pages}} page(s): where the bytes go",
+    "biggestImages": "Largest images",
+    "pages": "Pages",
+    "pixels": "Pixels",
+    "format": "Format",
+    "size": "Size",
+    "lossless": "lossless (like PNG)",
+    "fonts": "Fonts",
+    "mostly": "Most of the file is {{what}} (~{{pct}}%).",
+    "open": "Open",
+    "noTips": "The file is well optimised.",
+    "cat": {
+      "images": "Images",
+      "fonts": "Fonts",
+      "content": "Page content",
+      "forms": "Reused blocks",
+      "attachments": "Attachments",
+      "metadata": "Metadata",
+      "other": "Structure and other"
+    },
+    "tips": {
+      "images": "Images are most of the file: the Compress tool can shrink them.",
+      "lossless": "Some images are stored losslessly: converting them to JPEG would cut the size a lot.",
+      "fonts": "Fonts take a lot of room: full fonts may be embedded.",
+      "attachments": "There are files attached inside: remove them if not needed.",
+      "revisions": "Older versions remain in the file: cleaning them reduces the size.",
+      "metadata": "Metadata is larger than expected."
+    }
+  },
+  "flatten": {
+    "forms": "Form fields",
+    "formsHint": "Filled-in values become part of the page; the fields are removed.",
+    "annotations": "Comments and markup",
+    "annotationsHint": "Notes, highlights and stamps are drawn onto the page. Links are kept.",
+    "javascript": "JavaScript",
+    "javascriptHint": "Removes every script that runs when the file opens or a button is pressed.",
+    "action": "Flatten",
+    "result": "Flattened: {{fields}} form field(s), {{annots}} comment(s)."
+  },
+  "redactionCheck": {
+    "scanning": "Checking pages…",
+    "clean": "No hidden text found: everything in the file's text is visible.",
+    "findings": "Hidden text",
+    "page": "Page {{n}}",
+    "cover": {
+      "dark": "Under a black box",
+      "light": "Under a white cover"
+    },
+    "summary": "{{count}} pieces of text are not visible but still in the file ({{pages}} pages). Anyone can read them by copying or searching.",
+    "how": "Each page is drawn and the places with text are checked: if the file has text there but nothing shows, something covers it.",
+    "fixNote": "The fix turns those pages into images: the hidden text is removed and the page looks the same, but its text can no longer be selected.",
+    "action": "Remove hidden text and download",
+    "fixed": "Hidden text removed from {{count}} pages."
+  },
+  "formCreate": {
+    "drawHint": "Choose a field type, then draw or click its place on the page.",
+    "newField": "New field",
+    "kind": {
+      "text": "Text",
+      "checkbox": "Checkbox",
+      "dropdown": "Dropdown"
+    },
+    "name": "Field name",
+    "options": "Choices (comma-separated)",
+    "optionsPlaceholder": "London, Paris, Rome",
+    "multiline": "Multi-line",
+    "remove": "Remove field",
+    "selectHint": "Click a field to change its name and choices.",
+    "count": "Fields: {{count}}",
+    "action": "Create form and download",
+    "done": "{{count}} fields added: the file can be filled in any PDF reader."
+  },
+  "createPdf": {
+    "toolbar": "Formatting",
+    "editor": "Document text",
+    "h1": "Heading",
+    "h2": "Subheading",
+    "para": "Normal text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "bullets": "Bulleted list",
+    "numbers": "Numbered list",
+    "image": "Add picture",
+    "placeholder": "Type here or paste text…",
+    "about": "The draft is kept only in this browser. Text is laid out on A4 pages in Noto fonts; the first heading becomes the file name.",
+    "action": "Create PDF and download",
+    "clear": "Clear all",
+    "untitled": "document"
+  },
+  "workflow": {
+    "steps": "Steps",
+    "empty": "Add steps below: each step works on the result of the one before.",
+    "add": "Add",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove step",
+    "ops": {
+      "rotate": "Rotate",
+      "pageNumbers": "Page numbers",
+      "watermark": "Watermark",
+      "nup": "Pages per sheet",
+      "flatten": "Flatten (forms, comments)",
+      "metadata": "Remove metadata",
+      "compress": "Compress",
+      "protect": "Protect with password"
+    },
+    "angle": "Angle",
+    "level": "Level",
+    "levels": {
+      "low": "Light",
+      "medium": "Medium",
+      "high": "Strong"
+    },
+    "template": "Text",
+    "templateHint": "{n} = page, {total} = total",
+    "watermarkText": "Watermark text",
+    "watermarkPlaceholder": "e.g. COPY",
+    "password": "Password",
+    "protectLast": "Password protection always runs last.",
+    "saved": "Steps are remembered in this browser (passwords are not).",
+    "action": "Run workflow",
+    "done": "{{steps}} steps applied to {{files}} files."
+  }
+}
