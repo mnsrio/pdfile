@@ -15,4 +15,5 @@ istifadəçinin kompüterindən çıxmır.
   yoxlaması, form yaratmaq, iş axını və s.; cəmi 47 alət). İcra qeydi:
   `docs/superpowers/plans/2026-12-10-phases3-7-record.md`. HEIC üçün libheif (LGPL)
   istisnadır: ayrıca, lazım olanda yüklənən fayldır. Yoxlama: `npm test`,
-  `npm run build`, `npm run smoke` (tez: `node scripts/smoke-dev.mjs`).
+  `npm run build`, `npm run smoke` (tez: `node scripts/smoke-dev.mjs`). README (ingiliscə) şəkil və
+  GIF-ləri: build-dən sonra `node scripts/screenshots.mjs` → `docs/images/`.

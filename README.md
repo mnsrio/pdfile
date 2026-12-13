@@ -1,56 +1,535 @@
 # pdfile
 
-Brauzerdə işləyən pulsuz PDF alətləri — fayllar kompüterinizdən çıxmır.
-Free in-browser PDF tools — your files never leave your device.
+**47 free PDF tools that run entirely in your browser. Your files never leave your device.**
 
-## Alətlər (32)
+[**Open pdfile →**](https://mnsrio.github.io/pdfile/)
 
-| Qrup | Alətlər |
+![pdfile home page](docs/images/home.webp)
+
+- **Private.** Nothing is uploaded. Every tool works on your own computer or phone. The site has no server, no account and no tracking.
+- **Works offline.** After your first visit you can install pdfile as an app (PWA), and it keeps working without the internet.
+- **Free, no limits.** No sign-up, no watermarks, no daily quota.
+- **Three languages.** The interface is in Azerbaijani, English and Russian.
+
+## Contents
+
+- [Getting started](#getting-started)
+- [Organize pages](#organize-pages): Merge, Split, Alternate & mix, Pages per sheet, Remove pages, Extract pages, Organize
+- [Optimize & repair](#optimize--repair): Compress, OCR, Repair, PDF/A
+- [Create & convert to PDF](#create--convert-to-pdf): Image, Scan, Create PDF, Text/Markdown/CSV, HTML, Word, Excel, PowerPoint, EPUB
+- [Convert from PDF](#convert-from-pdf): JPG/PNG/TIFF, Extract images, Word, Excel, PowerPoint, HTML, EPUB, CSV, Text
+- [Edit](#edit): Edit PDF, Rotate, Crop, Page numbers, Watermark, Flatten
+- [Forms & signing](#forms--signing): Fill forms, Create form, Sign
+- [Security & privacy](#security--privacy): Protect, Unlock, Redact, Redaction check, Privacy check, Metadata
+- [Analyze & automate](#analyze--automate): Compare, Size analyzer, Workflow
+- [How it works](#how-it-works) · [Development](#development) · [License](#license)
+
+## Getting started
+
+Every tool follows the same four steps:
+
+1. **Open a tool** from the home page. Tools are grouped by what they do.
+2. **Add your files.** Click the button or drop files onto the page. Most tools take several files at once.
+3. **Choose options** in the panel on the right. A preview shows the pages.
+4. **Click the red button.** When it says **Done!**, click **Download**. Several result files come as one ZIP.
+
+Tips:
+
+- **Install as an app.** In Chrome or Edge, click the install icon in the address bar. On a phone, use *Add to Home Screen*.
+- **Change the language** with the language menu in the top bar. Switch between light and dark mode with the moon icon.
+- **Long jobs can be cancelled.** Heavy work runs in the background, so the page stays responsive and **Cancel** stops it at once.
+- **Large files.** pdfile warns you when a file may be too big for your device's memory, which matters most on phones.
+
+---
+
+## Organize pages
+
+### Merge PDF
+
+Combine several PDFs into one file.
+
+![Merge PDF](docs/images/merge.gif)
+
+1. Add two or more PDFs.
+2. Drag the cards into the order you want.
+3. Click **Merge PDFs**.
+
+### Split PDF
+
+Cut one PDF into several files.
+
+![Split PDF](docs/images/split.webp)
+
+1. Add a PDF and choose a **Split mode**:
+   - **Ranges**: type ranges such as `1-3, 5, 8-10`. Each range becomes a file.
+   - **Every N pages**, or **Every page**.
+   - **By bookmarks**: one file per chapter, named after the bookmark.
+   - **By size**: files no bigger than the size you set.
+   - **By text**: a new file starts on each page that contains your text, for example "Invoice".
+   - **In half**: cuts two-page book scans into single pages.
+2. The panel shows how many files will be made. Click **Split PDF**.
+
+### Alternate & mix
+
+You scanned the fronts of the pages into one PDF and the backs into another. This tool merges them in the right order: front 1, back 1, front 2, back 2 …
+
+![Alternate & mix](docs/images/alternate-mix.webp)
+
+1. Add the fronts file first, then the backs file.
+2. Turn on **Reverse the second file** if the backs were scanned last page first.
+3. Click **Mix**.
+
+### Pages per sheet
+
+Print 2, 4, 6, 9 or 16 pages on each sheet to save paper.
+
+![Pages per sheet](docs/images/pages-per-sheet.webp)
+
+1. Choose **Pages per sheet**, the paper size and the orientation.
+2. Set the margin, the gap between pages, the order (row by row or column by column) and an optional border.
+3. Click **Arrange on sheets**.
+
+### Remove pages
+
+![Remove pages](docs/images/remove-pages.webp)
+
+1. Click the pages you want to delete, or type ranges such as `5-6`.
+2. Click **Remove selected pages**. You cannot remove every page.
+
+### Extract pages
+
+![Extract pages](docs/images/extract-pages.webp)
+
+1. Click the pages you want to keep, or type ranges.
+2. Turn on **Save each page as a separate file** if you want one file per page.
+3. Click **Extract selected pages**.
+
+### Organize PDF
+
+Reorder, rotate and delete pages, and add blank pages, all in one view.
+
+![Organize PDF](docs/images/organize.webp)
+
+1. Drag the pages into the order you want. Each page has buttons to rotate it, delete it, or insert a blank page after it.
+2. **Reset** undoes all changes. Click **Apply changes** to download.
+
+---
+
+## Optimize & repair
+
+### Compress PDF
+
+![Compress PDF](docs/images/compress.webp)
+
+1. Choose a level:
+   - **Light**: no loss of quality, only the file structure is optimized.
+   - **Recommended**: images are reduced to 150 DPI.
+   - **Strong**: images are reduced to 100 DPI.
+   - **Target size**: type a size, for example `1 MB`. Images are compressed step by step until the file fits.
+2. Click **Compress PDF**. The result screen shows how much smaller the file is.
+
+### OCR PDF
+
+Make scanned pages searchable and copyable. A hidden text layer is added under the page image.
+
+![OCR PDF](docs/images/ocr.webp)
+
+1. Add a scanned PDF and tick the languages of the document. Azerbaijani (Latin and Cyrillic), English, Russian and Turkish are listed first. **More languages** adds 11 others, including Chinese, Spanish, Arabic, Hindi and German.
+2. Choose the output: a **Searchable PDF** or plain **Text (.txt)**.
+3. **Skip pages that already have text** saves time on mixed documents.
+4. Click **Run OCR**.
+
+Language data is loaded from pdfile itself, not from a third party. **Download for offline** keeps it on your device.
+
+### Repair PDF
+
+Rebuilds a damaged PDF that will not open: the broken file table is reconstructed and unreadable parts are dropped. Add the file and click **Repair**. The original is not changed.
+
+![Repair PDF](docs/images/repair.webp)
+
+### PDF to PDF/A
+
+Makes a PDF/A-2b file for long-term archiving.
+
+![PDF to PDF/A](docs/images/pdf-to-pdfa.webp)
+
+1. Choose the resolution: 150, 200 or 300 DPI.
+2. Click **Convert to PDF/A**.
+
+Each page is stored as an image with its text as a hidden layer, so search and copy still work. Links, forms and comments are not kept.
+
+---
+
+## Create & convert to PDF
+
+In this group the screenshots show the tool on the left and the real PDF it produced on the right.
+
+### Image to PDF
+
+Supports JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC (iPhone photos) and JFIF.
+
+![Image to PDF](docs/images/image-to-pdf.webp)
+
+1. Add images and drag them into order.
+2. Choose the page size (**Same as image**, A4 or Letter), the orientation and the margin.
+3. Click **Convert to PDF**.
+
+### Scan to PDF
+
+Turn paper documents into a PDF with your phone's camera.
+
+![Scan to PDF](docs/images/scan.webp)
+
+1. Click **Open camera** and capture each page, or use **Take or choose photos**.
+2. Pick a **Filter**: Original, Grayscale or Black & white for crisp text.
+3. Reorder or delete shots, then click **Create PDF**.
+
+### Create PDF
+
+Write a document from scratch.
+
+![Create PDF](docs/images/create-pdf.webp)
+
+1. Type or paste your text. Use the toolbar for headings, bold, italic, underline, lists and pictures.
+2. Choose portrait or landscape.
+3. Click **Create PDF and download**. The first heading becomes the file name.
+
+The draft is saved in your browser, so you can close the tab and come back.
+
+### Text → PDF
+
+Turns TXT, Markdown and CSV files into a tidy PDF.
+
+![Text to PDF](docs/images/text-to-pdf.webp)
+
+Markdown keeps headings, lists, tables and code. CSV becomes a table, and a wide CSV gets a landscape page. Add files and click **Convert to PDF**.
+
+### HTML → PDF
+
+Turns a saved web page (`.html`) into a readable PDF.
+
+![HTML to PDF](docs/images/html-to-pdf.webp)
+
+For privacy, external images, styles and scripts are not loaded. Only images embedded in the file are used.
+
+### Word → PDF
+
+Converts DOCX and DOC. Headers, footers, page numbers, columns, tables, lists, pictures and text boxes are kept.
+
+![Word to PDF](docs/images/word-to-pdf.webp)
+
+Fonts are replaced by the closest Noto font of the same kind (serif, sans or mono). In old `.doc` files, pictures and text boxes are left out. Choose **Auto**, **Portrait** or **Landscape**, then click **Convert to PDF**.
+
+### Excel → PDF
+
+Converts XLSX and XLS. Visible sheets keep their column widths, cell colours, fonts and alignment. Pictures and charts (column, line, area, pie, scatter) are drawn as vectors.
+
+![Excel to PDF](docs/images/excel-to-pdf.webp)
+
+In old `.xls` files, charts and pictures are left out.
+
+### PowerPoint → PDF
+
+Converts PPTX and PPT, one page per slide. Text, shapes, pictures, tables, charts, SmartArt, shadows and transparency are drawn. In old `.ppt` files, charts and embedded objects are left out.
+
+![PowerPoint to PDF](docs/images/powerpoint-to-pdf.webp)
+
+### EPUB → PDF
+
+Turns an EPUB book into a PDF for printing.
+
+![EPUB to PDF](docs/images/epub-to-pdf.webp)
+
+Chapters are laid out on A4 in order, each starting on a new page, and pictures are kept. Books with DRM protection cannot be opened.
+
+---
+
+## Convert from PDF
+
+The Word, Excel, PowerPoint, HTML, EPUB and CSV tools can **recognize text on scanned pages** (OCR). Leave the switch on and pick the document's languages.
+
+### PDF to JPG / PNG / TIFF
+
+![PDF to image](docs/images/pdf-to-image.webp)
+
+1. Choose the format: **JPG**, **PNG** or **TIFF**. TIFF makes one multi-page file.
+2. Choose the resolution: 72 DPI for screen, 150 standard or 300 for print. For JPG, also set the quality.
+3. Convert all pages or only the ones you select.
+
+### Extract images
+
+Downloads the original images inside a PDF at full quality. JPEG images stay JPEG, others are saved as PNG.
+
+![Extract images](docs/images/extract-images.webp)
+
+### PDF to Word
+
+Creates an editable DOCX. Text comes across as headings, paragraphs and lists.
+
+![PDF to Word](docs/images/pdf-to-word.webp)
+
+Complex layouts are simplified. Turn on **Also add page pictures** to keep a picture of each page as well.
+
+### PDF to Excel
+
+Moves tables from a PDF into XLSX columns. Choose **A sheet per page** or **All on one sheet**. Text that looks like a number is stored as a number.
+
+![PDF to Excel](docs/images/pdf-to-excel.webp)
+
+### PDF to PowerPoint
+
+Turns every page into a PPTX slide. Each page is placed on the slide as a picture, and its text goes into the slide notes.
+
+![PDF to PowerPoint](docs/images/pdf-to-powerpoint.webp)
+
+### PDF to HTML
+
+Writes one HTML file with headings, paragraphs and lists. It opens in any browser.
+
+![PDF to HTML](docs/images/pdf-to-html.webp)
+
+### PDF to EPUB
+
+Makes an EPUB book that reads well on phones and e-readers. Each page becomes a section, and the table of contents comes from the headings.
+
+![PDF to EPUB](docs/images/pdf-to-epub.webp)
+
+### PDF to CSV
+
+Copies the tables in a PDF into a CSV file (UTF-8, opens in Excel). A blank row separates pages.
+
+![PDF to CSV](docs/images/pdf-to-csv.webp)
+
+### PDF to text
+
+Extracts all text as **Markdown** (with headings and lists) or **Plain text**.
+
+![PDF to text](docs/images/pdf-to-text.webp)
+
+---
+
+## Edit
+
+### Edit PDF
+
+Change existing text, and add text, images, shapes and highlights.
+
+![Edit PDF](docs/images/edit.webp)
+
+1. Pick a tool in the toolbar:
+   - **Edit text**: click a line of existing text and retype it. The PDF's own font is used, or the closest Noto font.
+   - **Text** and **Image**: add new text or a picture.
+   - **Rectangle**, **Ellipse**, **Line** and **Highlight**: draw on the page.
+   - **White-out**: cover something with white.
+2. Drag on the page to draw. With **Select**, you can move an element, resize it from its corner, or delete it with the Delete key.
+3. Click **Save and download**.
+
+### Rotate PDF
+
+Rotate all pages with **All left** or **All right**, or hover over a single page to rotate it. Then click **Rotate PDF**.
+
+![Rotate PDF](docs/images/rotate.webp)
+
+### Crop PDF
+
+Trim page margins.
+
+![Crop PDF](docs/images/crop.webp)
+
+Enter how many millimetres to cut from each side. The dashed frame in the preview shows what remains. Apply it to all pages or to selected ones.
+
+### Page numbers
+
+Add page numbers, a header and footer, or Bates numbers.
+
+![Page numbers](docs/images/page-numbers.webp)
+
+1. Choose what to add: **Numbers**, **Header / footer** or **Bates**.
+2. For numbers, pick the position, the first number, the format (for example `Page {n} of {total}`), the font size, the colour and the distance from the edge. For a header and footer, type into the three top and three bottom boxes. You can use `{page}`, `{total}`, `{date}` and `{file}`.
+3. Click **Add page numbers**.
+
+Bates numbers have a prefix, a suffix and zero-padded digits (for example `CASE-000001`). With several files, the numbering continues from one file to the next.
+
+### Watermark
+
+Stamp text or an image over the pages.
+
+![Watermark](docs/images/watermark.webp)
+
+Set the text (or choose an image), the font size, colour, opacity and angle. Choose a single **Centre** stamp or a **Tiled** pattern, then click **Add watermark**.
+
+### Flatten PDF
+
+Makes form fields and comments part of the page and removes JavaScript, so the file can no longer be changed. Each of these three can be switched on or off.
+
+![Flatten PDF](docs/images/flatten.webp)
+
+---
+
+## Forms & signing
+
+### PDF forms
+
+Fill in a PDF form in the browser.
+
+![PDF forms](docs/images/forms.webp)
+
+Type into text fields, tick checkboxes and pick from dropdowns. Turn on **Flatten** to make the values permanent. Then click **Fill and download**.
+
+### Create form
+
+Turn any PDF into a fillable form.
+
+![Create form](docs/images/create-form.webp)
+
+1. Choose a field type: **Text**, **Checkbox** or **Dropdown**.
+2. Draw the field on the page, or click to place it.
+3. Click a field to change its name, or its choices for a dropdown. Text fields can be multi-line. Then click **Create form and download**. The fields work in any PDF reader.
+
+### Sign PDF
+
+Place your signature on any page.
+
+![Sign PDF](docs/images/sign.gif)
+
+1. Create a signature: **Draw** it with the mouse or your finger, **Type** your name in a handwriting font, or upload an **Image** of it. For an image, **Make white background transparent** removes the paper, even in uneven light.
+2. Click **Use this signature**, then drag it into place and resize it. Go to other pages and add it again if needed.
+3. Click **Sign and download**.
+
+This is a picture of a signature, not a legal electronic (certificate) signature.
+
+---
+
+## Security & privacy
+
+### Protect PDF
+
+Encrypts a PDF with AES-256. Nobody can open it without the password.
+
+![Protect PDF](docs/images/protect.webp)
+
+1. Type the password twice.
+2. Optionally choose what people who open it may do: print, copy text, edit, or comment and fill forms.
+3. Click **Protect PDF**.
+
+If you forget the password, the file cannot be opened. Nobody can recover it.
+
+### Unlock PDF
+
+Removes the password from a PDF whose password **you know**. Files that only have restrictions (no printing, no copying) are unlocked without a password.
+
+![Unlock PDF](docs/images/unlock.webp)
+
+### Redact PDF
+
+Permanently removes sensitive information.
+
+![Redact PDF](docs/images/redact.gif)
+
+1. **Find sensitive data automatically**: tick e-mail addresses, phone numbers, card numbers (Luhn-checked), IBANs (checksum-checked) and Azerbaijani ID (FIN) codes, then click **Find and mark**.
+2. You can also search for any text with **Find text**, or drag a rectangle over each area by hand.
+3. Check the marked areas and click **Redact and download**.
+
+Marked pages are turned into images, and the original content is deleted from the file, so the hidden text is truly gone. It is not just covered with a black box. **Also remove metadata, bookmarks, comments and attachments** is on by default. On the result screen, you can make the pages searchable again with OCR.
+
+### Redaction check
+
+Someone sent you a "redacted" PDF. Is the data really gone? This tool finds text that is still in the file under black or white boxes.
+
+![Redaction check](docs/images/redaction-check.webp)
+
+If hidden text is found, **Remove hidden text and download** deletes it properly.
+
+### Privacy check
+
+Finds hidden data: author and app names, dates, JavaScript, attached files, older versions of the document, comments, external links, hidden layers and thumbnail images.
+
+![Privacy check](docs/images/privacy-check.webp)
+
+Tick what to remove and click **Clean and download**. The cleaned file is rewritten from scratch, so older versions and deleted content do not survive.
+
+### Edit metadata
+
+Change the title, author, subject, keywords, app names and dates. **Remove all** clears every field, the XMP packet and hidden metadata on pages.
+
+![Edit metadata](docs/images/metadata.webp)
+
+---
+
+## Analyze & automate
+
+### Compare PDF
+
+See what changed between two versions of a document.
+
+![Compare PDF](docs/images/compare.gif)
+
+1. Add the original first, then the new version, and click **Compare**.
+2. The summary shows how many pages differ and how many words were added or removed. Changed words are highlighted in the text.
+3. Browse page by page in **Differences** view (red means removed or changed, green means added) or **Side by side**.
+4. **Download** saves a PDF report with the differences.
+
+Inserted or deleted pages are detected, so one new page does not mark every later page as changed.
+
+### Size analyzer
+
+Why is the file so big? See how much space images, page content, fonts and structure take, and which images are the largest.
+
+![Size analyzer](docs/images/size-analyzer.webp)
+
+A tip tells you which tool will help most. For example, if images take most of the space, use **Compress**.
+
+### Workflow
+
+Run several tools in a row on one or many files, for example: number the pages, add a watermark, compress and encrypt.
+
+![Workflow](docs/images/workflow.gif)
+
+1. Add your files.
+2. Pick a step in the **Add** list and click **Add**. The available steps are: rotate, page numbers, watermark, pages per sheet, flatten, remove metadata, compress, and protect with a password. Reorder steps with the arrows. Each step works on the result of the one before.
+3. Click **Run workflow**. Each file is processed, and several results come as a ZIP.
+
+Your steps are remembered in the browser for next time. Passwords are not.
+
+---
+
+## How it works
+
+pdfile is a static website (Vite + React + TypeScript) hosted on GitHub Pages. All processing happens in your browser:
+
+| Part | Used for |
 |---|---|
-| Təşkil | Birləşdir, Böl, Səhifələri sil, Səhifələri çıxar, Təşkil et, Skan → PDF |
-| Optimallaşdırma | Sıx (3 səviyyə), OCR (az, en, ru, tr + dünyanın ən çox işlənən 10 dili), PDF bərpası, PDF → PDF/A-2b |
-| PDF-ə | Şəkil → PDF, Word → PDF, Excel → PDF, PowerPoint → PDF, HTML → PDF |
-| PDF-dən | PDF → JPG/PNG, Şəkilləri çıxar, PDF → Word/Excel/PowerPoint, PDF → Mətn/Markdown |
-| Redaktə | Fırlat, Səhifə nömrəsi, Su nişanı, Kəs, PDF-i redaktə et (mövcud mətni düzəltmək daxil), PDF formları |
-| Təhlükəsizlik | Şifrəni aç, Şifrə qoy (AES-256), İmzala, Gizlət, Müqayisə et |
+| [pdf-lib](https://github.com/Hopding/pdf-lib) | Building and changing PDFs: merge, split, edit, forms, page numbers, … |
+| [pdf.js](https://github.com/mozilla/pdf.js) | Page previews, text extraction and rendering |
+| [qpdf](https://github.com/qpdf/qpdf) (WebAssembly) | Compression, AES-256 encryption, repair and clean rewrites |
+| [Tesseract.js](https://github.com/naptha/tesseract.js) | OCR. Language data is served by pdfile itself |
+| Own readers and writers | DOCX, XLSX, PPTX, DOC, XLS, PPT, EPUB and HTML in and out, with a small page-layout engine |
+| [libheif](https://github.com/strukturag/libheif) | HEIC photos. Loaded only when needed |
 
-Hamısı brauzerdə işləyir; sayt bir dəfə açıldıqdan sonra offline da işləyir (PWA).
-Planlar və icra qeydi: `docs/superpowers/plans/`.
+Heavy work runs in a Web Worker, so the page never freezes, and **Cancel** stops the worker. A strict Content-Security-Policy allows the site to load only its own files, and a service worker makes it work offline.
 
-## İşə salmaq
+## Development
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173/pdfile/
-npm test           # unit testlər (Vitest)
-npm run build      # dist/
-npm run smoke      # build üzərində brauzer testi (Playwright)
+npm test           # unit tests (Vitest)
+npm run build      # production build in dist/
+npm run smoke      # end-to-end browser test of the build (Playwright)
 ```
 
-## Necə qurulub
+The project is organized like this:
 
-- `src/lib/pdf/` — PDF əməliyyatları (pdf-lib), saf funksiyalar, Node-da test olunur.
-- `src/workers/pdf.worker.ts` — həmin funksiyalar Web Worker-də (Comlink); "Ləğv et" worker-i dayandırır.
-- `src/lib/pdfjs.ts` — miniatürlər (pdf.js, worker saytın özündən yüklənir).
-- `src/components/tool/ToolShell.tsx` — bütün alətlərin ortaq axını: seç → parametrlər → emal → yüklə.
-- `src/tools/registry.ts` — alətlərin siyahısı; yeni alət = yeni qovluq + registry-də `component`.
-- `src/lib/qpdf.ts` — qpdf (WASM): sıxma, şifrələmə, gizlətmədən sonra faylın təmiz yenidən yazılması.
-- `src/lib/ocr.ts` — tesseract.js; worker, core və dil faylları `public/vendor/tesseract/`-dən (`scripts/copy-assets.mjs`).
-- `src/components/tool/BoxLayer.tsx` + `src/lib/pdf/annotate.ts` — İmzala və Redaktə üçün səhifədə obyekt yerləşdirmək.
-- `src/lib/pdf/redact.ts` — həqiqi gizlətmə: səhifə şəkilə çevrilir, köhnə məzmun qpdf ilə fayldan atılır.
-- `src/lib/pdf/text-edit.ts` — PDF-dəki mövcud mətni redaktə: content stream oxunur, köhnə qliflər silinir, yeni mətn PDF-in öz şrifti ilə (olmasa, ən yaxın Noto şrifti ilə) eyni ölçüdə və yerə yazılır.
-- `src/lib/flow/` — Word/HTML/Excel → PDF üçün kiçik səhifə düzümü mühərriki (`layoutPdf`), diaqramlar (`chart.ts`), fiqur həndəsəsi (`geometry.ts`) və PowerPoint slaydlarının çəkilməsi (`slidesPdf`).
-- `src/lib/office/` — DOCX/XLSX/PPTX yazmaq (PDF → Office) və DOCX/XLSX/PPTX, köhnə DOC/XLS/PPT oxumaq (Office → PDF, öz oxuyucularımız; diaqramlar `read-chart.ts`).
-- Production build-də Content-Security-Policy yalnız saytın öz fayllarına icazə verir; service worker (vite-plugin-pwa) offline iş üçündür.
+- `src/tools/registry.ts` lists every tool, with its group and icon. A new tool is a folder in `src/tools/` plus one line in the registry.
+- `src/lib/` holds the pure processing functions (PDF, office formats, images, text). They are tested in Node.
+- `src/workers/pdf.worker.ts` exposes those functions to the UI through a Web Worker (Comlink).
+- `src/components/tool/ToolShell.tsx` is the flow every tool shares: select, options, process, download.
+- `src/i18n/locales/` holds the translations (az, en, ru).
 
-## Yayımlamaq (GitHub Pages)
+To regenerate the screenshots and GIFs in this README, run `npm run build`, then `node scripts/screenshots.mjs`. The sample documents are made by `scripts/demo-assets.mjs`, and all of their content is invented.
 
-1. Repo → Settings → Pages → Source: **GitHub Actions**.
-2. `main` branch-ə push → `.github/workflows/deploy.yml` test, build, smoke edib saytı yayımlayır:
-   `https://<istifadəçi>.github.io/pdfile/`.
+Pushing to `main` runs `.github/workflows/deploy.yml`: tests, build, smoke test, then deploy to GitHub Pages.
 
-## Lisenziya
+## License
 
-MIT. Bütün asılılıqlar MIT/Apache/BSD/ISC-dir (AGPL yoxdur). Şriftlər (Noto Sans, Caveat, Marck Script) — SIL OFL 1.1.
-PDF/A üçün sRGB ICC profili (`src/assets/icc/`) — International Color Consortium, sərbəst yayılır (pdfkit paketindən, MIT).
-Office: pptxgenjs (MIT), JSZip (MIT).
+[MIT](LICENSE). The dependencies are under MIT, Apache-2.0, BSD or ISC, with no AGPL. The one exception is the HEIC decoder (libheif, LGPL-3.0). It is shipped as a separate file that is loaded only when you open a HEIC photo, and its licence is in `public/vendor/libheif/`. The fonts (Noto, Caveat, Marck Script) are under the SIL Open Font License 1.1.
