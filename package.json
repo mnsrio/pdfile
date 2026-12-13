@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "smoke": "node scripts/smoke.mjs",
+    "audit:ui": "node scripts/ui-audit.mjs",
     "predev": "node scripts/copy-assets.mjs"
   },
   "dependencies": {
@@ -70,6 +71,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@xmldom/xmldom": "^0.8.15",
+    "axe-core": "^4.14.1",
     "playwright": "^1.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
