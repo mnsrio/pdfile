@@ -1,10 +1,10 @@
 import { newId, type FileError, type InputFile } from '@/lib/files'
 
-export type DocKind = 'docx' | 'xlsx' | 'pptx' | 'html'
+export type DocKind = 'docx' | 'xlsx' | 'pptx' | 'html' | 'text' | 'epub'
 /** `old`: a Word/Excel/PowerPoint 97–2003 file (.doc/.xls/.ppt). */
 export type LoadedDoc = InputFile & { kind: DocKind; old?: boolean }
 
-const EXT: Record<DocKind, RegExp> = { docx: /\.(docx|doc|dot|docm|dotx)$/i, xlsx: /\.(xlsx|xls|xlsm)$/i, pptx: /\.(pptx|ppt|pps|pptm)$/i, html: /\.html?$/i }
+const EXT: Record<DocKind, RegExp> = { docx: /\.(docx|doc|dot|docm|dotx)$/i, xlsx: /\.(xlsx|xls|xlsm)$/i, pptx: /\.(pptx|ppt|pps|pptm)$/i, html: /\.html?$/i, text: /\.(txt|text|md|markdown|csv|tsv)$/i, epub: /\.epub$/i }
 const OTHER = /\.(rtf|odt|ods|odp|wps|wpd)$/i
 
 /** Check an old binary file can be read, so a bad one is refused with a clear reason before converting. */
@@ -32,8 +32,13 @@ export const docLoader = (kind: DocKind) => async (files: File[]): Promise<{ loa
     if (!bytes.byteLength) { errors.push({ fileName: file.name, code: 'empty' }); continue }
     const zip = bytes[0] === 0x50 && bytes[1] === 0x4b
     const ole = bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0
-    if (kind !== 'html' && !zip && !ole) { errors.push({ fileName: file.name, code: 'officeInvalid' }); continue }
-    if (ole) {
+    if (kind !== 'html' && kind !== 'text' && !zip && !ole) { errors.push({ fileName: file.name, code: 'officeInvalid' }); continue }
+    if (kind === 'epub') {
+      try { await (await import('./read-epub')).readEpub(bytes, new DOMParser()) } catch (e) {
+        errors.push({ fileName: file.name, code: e instanceof Error && e.message === 'encrypted' ? 'epubDrm' : 'epubInvalid' }); continue
+      }
+    }
+    if (ole && kind !== 'html' && kind !== 'text') {
       const bad = await checkOld(kind, bytes)
       if (bad) { errors.push({ fileName: file.name, code: bad }); continue }
     }

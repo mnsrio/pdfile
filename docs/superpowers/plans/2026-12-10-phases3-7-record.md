@@ -138,3 +138,46 @@ test olunur) → `src/workers/pdf.worker.ts` (Comlink) → `src/tools/<alət>/` 
     qutusu, .xls-də diaqram/şəkil, .ppt-də diaqram/OLE buraxılır və sayı bildirilir.
     Word 95 və daha köhnə, RTF və OpenDocument üçün aydın mesaj var; parollu fayl üçün də.
   - Şriftlər Noto-dur (sans/serif/mono, sənədin şriftinin növünə görə).
+
+## Əlavə dəst (2026-12-12): 18 funksiya
+
+İstifadəçinin təsdiq etdiyi siyahı (4 və 9 istisna). Alətlərin sayı 32-dən 47-yə çatdı.
+
+- **Böl:** əlfəcinlərə, ölçüyə, mətnə görə və səhifəni yarıya bölmək (`split-modes.ts`).
+- **Növbə ilə qarışdır:** iki faylın səhifələri növbə ilə, ikincini tərsinə çevirmək seçimi ilə.
+- **Vərəqdə bir neçə səhifə (n-up):** 2/4/6/9/16, kağız ölçüsü, istiqamət, haşiyə, çərçivə.
+- **Səhifə nömrələri:** kolontitul ({page}, {total}, {date}, {file}) və Bates (prefiks,
+  sıfırlarla doldurma, fayllar arasında davam edən nömrə).
+- **Metaməlumat:** redaktə və "hamısını sil" (XMP daxil).
+- **Düzləşdir:** formlar, şərhlər, JavaScript (`flatten.ts`).
+- **Hədəf ölçüyə sıx:** ikili axtarış. Hədəfə çatmaq mümkün deyilsə, bunu açıq deyir.
+- **Şəkil formatları:**
+  - GIF, BMP, TIFF (çoxsəhifəli), SVG, JFIF, HEIC → PDF.
+  - PDF → çoxsəhifəli TIFF (`utif`, MIT).
+  - HEIC: brauzer özü aça bilmirsə, libheif (LGPL-3.0) worker-də yüklənir. Bu, istifadəçinin
+    təsdiqlədiyi istisnadır. Ayrıca fayldır, `public/vendor/libheif/`-də durur və yalnız lazım
+    olanda yüklənir.
+- **Məxfilik yoxlaması** və **ölçü analizi** (`inspect.ts`).
+- **Avtomatik gizlətmə:** e-poçt, telefon, kart (Luhn), FİN, IBAN (mod-97) (`patterns.ts`).
+  Qutunun yeri hərflərin enini ölçməklə tapılır və ehtiyat boşluğu ilə genişləndirilir.
+- **Gizlətmə yoxlaması:**
+  - Səhifə çəkilir, mətnin olduğu yerdə piksellər eyni rəngdədirsə, mətn örtülmüş sayılır
+    (`covered.ts`).
+  - Düzəliş həmin səhifələri şəklə çevirir.
+- **PDF → Office-də OCR:** skan səhifələrin sözləri mövqe ilə mətn elementlərinə çevrilir
+  (`ocr-items.ts`) və adi layout kodundan keçir.
+- **Form yarat:** mətn, işarə qutusu, açılan siyahı. Döndərilmiş səhifələrdə də düzgün yerə düşür.
+- **Mətn → PDF:** TXT, Markdown (`marked`, MIT; xam HTML mətn kimi göstərilir), CSV.
+  Hamısı HTML → PDF layout-u ilə çevrilir.
+- **PDF yarat:** sadə redaktor (contentEditable). Qaralama yalnız brauzerin localStorage-ində saxlanır.
+- **PDF → HTML / EPUB 3 / CSV** (`ebook.ts`) və **EPUB → PDF** (`read-epub.ts`). DRM-li
+  kitablar aydın mesajla rədd edilir.
+- **İş axını:** 8 addım növü ardıcıl icra olunur, şifrələmə həmişə sonda. Addımlar yadda
+  saxlanır, parol saxlanmır (`workflow.ts`).
+- **İmza fonu:** kağızın parlaqlığı hissə-hissə ölçülür, ona görə kölgə və boz kağız da silinir
+  (`trim.ts`).
+- **Düzəlişlər:**
+  - `useJob`: gec gələn irəliləyiş mesajı bitmiş işi geri qaytarmır.
+  - Gizlətmə qutusu hərfin bir hissəsini açıq qoymur.
+
+Yoxlama: 246 unit test, `npm run build`, `npm run smoke` (yeni yoxlamalar `scripts/smoke-more.mjs`-də).

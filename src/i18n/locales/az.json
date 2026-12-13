@@ -23,7 +23,7 @@
     },
     "split": {
       "title": "Böl",
-      "desc": "PDF-i aralıqlara, hər N səhifəyə və ya ayrı səhifələrə bölün."
+      "desc": "PDF-i aralıqlara, hər N səhifəyə, əlfəcinlərə, ölçüyə, mətnə görə bölün və ya kitab skanını ortadan yarıya kəsin."
     },
     "removePages": {
       "title": "Səhifələri sil",
@@ -43,7 +43,7 @@
     },
     "compress": {
       "title": "Sıx",
-      "desc": "Keyfiyyəti qoruyaraq PDF-in ölçüsünü kiçildin."
+      "desc": "PDF-in ölçüsünü azaldın: səviyyə seçin və ya hədəf ölçü yazın (məs. 1 MB)."
     },
     "ocr": {
       "title": "OCR",
@@ -51,11 +51,11 @@
     },
     "imageToPdf": {
       "title": "Şəkil → PDF",
-      "desc": "JPG, PNG və WebP şəkillərini PDF-ə çevirin."
+      "desc": "JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC və JFIF şəkillərini PDF-ə çevirin."
     },
     "pdfToImage": {
-      "title": "PDF → JPG/PNG",
-      "desc": "Hər səhifəni yüksək keyfiyyətli şəkilə çevirin."
+      "title": "PDF → JPG/PNG/TIFF",
+      "desc": "Hər səhifəni yüksək keyfiyyətli şəkilə və ya çoxsəhifəli TIFF faylına çevirin."
     },
     "extractImages": {
       "title": "Şəkilləri çıxar",
@@ -71,7 +71,7 @@
     },
     "pageNumbers": {
       "title": "Səhifə nömrəsi",
-      "desc": "Səhifələrə istədiyiniz yerdə nömrə əlavə edin."
+      "desc": "Səhifə nömrələri, başlıq və altlıq və ya Bates nömrələri əlavə edin."
     },
     "watermark": {
       "title": "Su nişanı",
@@ -144,6 +144,66 @@
     "htmlToPdf": {
       "title": "HTML → PDF",
       "desc": "Saxlanmış HTML səhifəsini oxunaqlı PDF sənədinə çevirin."
+    },
+    "alternate": {
+      "title": "Növbə ilə qarışdır",
+      "desc": "İki PDF-in səhifələrini növbə ilə birləşdirin: ön və arxa üzlərin ayrıca skanı üçün."
+    },
+    "nup": {
+      "title": "Bir vərəqdə bir neçə səhifə",
+      "desc": "Hər vərəqə 2, 4, 6, 9 və ya 16 səhifə yerləşdirin, kağızı qənaət edin."
+    },
+    "metadata": {
+      "title": "Metadata redaktəsi",
+      "desc": "Başlıq, müəllif, mövzu, açar sözlər və tarixləri dəyişin və ya hamısını silin."
+    },
+    "privacy": {
+      "title": "Məxfilik yoxlaması",
+      "desc": "PDF-də gizli məlumatları tapın: müəllif, skriptlər, əlavə fayllar, köhnə versiyalar. Təmizləyib yükləyin."
+    },
+    "sizeAnalyzer": {
+      "title": "Ölçü analizi",
+      "desc": "Fayl niyə böyükdür? Şəkillərin, şriftlərin və gizli məlumatın payını görün."
+    },
+    "flatten": {
+      "title": "Düzləşdir",
+      "desc": "Form sahələrini və şərhləri səhifəyə sabitləyin, JavaScript-i silin: fayl artıq dəyişdirilə bilməz."
+    },
+    "redactionCheck": {
+      "title": "Gizlətmə yoxlaması",
+      "desc": "Qara qutuların altında qalmış mətni tapın: \"gizlədilmiş\" məlumat həqiqətən silinibmi?"
+    },
+    "formCreate": {
+      "title": "Form yarat",
+      "desc": "PDF-ə doldurulan sahələr əlavə edin: mətn, işarə qutusu, açılan siyahı."
+    },
+    "textToPdf": {
+      "title": "Mətn → PDF",
+      "desc": "TXT, Markdown və CSV fayllarını səliqəli PDF-ə çevirin."
+    },
+    "createPdf": {
+      "title": "PDF yarat",
+      "desc": "Mətni yazın, başlıq, siyahı və şəkil əlavə edin, PDF kimi yükləyin."
+    },
+    "pdfToHtml": {
+      "title": "PDF-dən HTML-ə",
+      "desc": "PDF mətnini brauzerdə oxunan tək HTML faylına çevirin."
+    },
+    "pdfToEpub": {
+      "title": "PDF-dən EPUB-a",
+      "desc": "PDF-i telefonda və elektron oxucuda rahat oxunan EPUB kitabına çevirin."
+    },
+    "pdfToCsv": {
+      "title": "PDF-dən CSV-yə",
+      "desc": "PDF-dəki cədvəlləri CSV faylına köçürün."
+    },
+    "epubToPdf": {
+      "title": "EPUB → PDF",
+      "desc": "EPUB kitablarını çap üçün PDF-ə çevirin."
+    },
+    "workflow": {
+      "title": "İş axını",
+      "desc": "Bir neçə aləti ardıcıl tətbiq edin: məs. birləşdirilmiş faylları nömrələyin, su nişanı qoyun, sıxın və şifrələyin."
     }
   },
   "common": {
@@ -187,14 +247,17 @@
     "empty": "«{{name}}» boşdur.",
     "generic": "Xəta baş verdi: {{message}}",
     "notPdf": "«{{name}}» PDF faylı deyil.",
-    "notImage": "«{{name}}» dəstəklənən şəkil deyil (JPG, PNG, WebP).",
+    "notImage": "«{{name}}» dəstəklənən şəkil deyil (JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC).",
     "image": "«{{name}}» şəkli oxuna bilmədi.",
     "password": "Şifrə yanlışdır. Yenidən yoxlayın.",
     "notEncrypted": "«{{name}}» şifrəli deyil — açmağa ehtiyac yoxdur.",
     "wrongType": "«{{name}}» bu alət üçün uyğun fayl növü deyil.",
     "oldOffice": "«{{name}}» bu formatda oxuna bilmir (RTF, OpenDocument və ya Word 95 və daha köhnə). Onu .docx/.xlsx/.pptx kimi saxlayıb yenidən yoxlayın.",
     "officeEncrypted": "«{{name}}» parolla qorunur. Parolu Word, Excel və ya PowerPoint-də götürüb yenidən yoxlayın.",
-    "officeInvalid": "«{{name}}» oxuna bilmir: fayl zədələnib və ya Word, Excel, PowerPoint faylı deyil."
+    "officeInvalid": "«{{name}}» oxuna bilmir: fayl zədələnib və ya Word, Excel, PowerPoint faylı deyil.",
+    "heic": "«{{name}}» HEIC/HEIF fotodur, amma onu açmaq alınmadı (fayl zədəli ola bilər). Telefonda onu «Ən uyğun» (JPEG) formatında göndərin.",
+    "epubDrm": "«{{name}}» DRM ilə qorunur: belə kitabları heç bir çevirici aça bilmir.",
+    "epubInvalid": "«{{name}}» oxuna bilmir: fayl zədələnib və ya EPUB kitabı deyil."
   },
   "warnings": {
     "large": "Fayl çox böyükdür ({{size}}, {{pages}} səhifə). Emal yavaş ola bilər və cihazın yaddaşı çatmaya bilər."
@@ -217,7 +280,28 @@
       "outOfBounds": "Səhifə nömrəsi 1 ilə {{max}} arasında olmalıdır.",
       "reversed": "Aralığın əvvəli sonundan böyük ola bilməz (məs. 5-3).",
       "empty": "Ən azı bir aralıq yazın."
-    }
+    },
+    "modeBookmarks": "Əlfəcinlərə görə",
+    "modeSize": "Ölçüyə görə",
+    "modeText": "Mətnə görə",
+    "modeHalf": "Ortadan yarıya",
+    "bookmarkLevel": "Əlfəcin səviyyəsi",
+    "bookmarkHint": "Hər bölmə ayrı fayl olur, faylın adı bölmənin adıdır.",
+    "noBookmarks": "Bu PDF-də əlfəcin (mündəricat) yoxdur.",
+    "sizeLabel": "Hər hissənin maksimum ölçüsü (MB)",
+    "sizeHint": "Səhifələr ardıcıl qalır, hər hissə bu ölçüdən kiçik olur.",
+    "sizeAlreadySmall": "Fayl artıq bu ölçüdən kiçikdir, bir hissə yaranacaq.",
+    "sizeDone": "{{count}} hissə yaradıldı, hamısı verilən ölçüdən kiçikdir.",
+    "sizeTooBig": "Bu səhifələrin hər biri təkbaşına {{size}} MB-dan böyükdür və ayrıca fayl kimi saxlanıldı: {{pages}}.",
+    "textLabel": "Axtarılan mətn",
+    "textPlaceholder": "məs. Faktura №",
+    "textHint": "Mətn rast gəlinən hər səhifədən yeni fayl başlayır. Böyük-kiçik hərf fərqi nəzərə alınmır.",
+    "textNotFound": "Bu mətn heç bir səhifədə tapılmadı (skan səhifələrdə əvvəl OCR edin).",
+    "halfDirection": "Necə kəsilsin",
+    "halfVertical": "Sol və sağ",
+    "halfHorizontal": "Yuxarı və aşağı",
+    "halfRtl": "Sağdan sola (əvvəl sağ yarı)",
+    "halfHint": "Hər səhifə iki səhifəyə bölünür: nəticədə {{count}} səhifə olacaq."
   },
   "removePages": {
     "action": "Seçilmiş səhifələri sil",
@@ -277,7 +361,11 @@
     "dpiMid": "150 — standart",
     "dpiHigh": "300 — çap",
     "quality": "JPG keyfiyyəti: {{q}}%",
-    "reduced": "Bəzi səhifələr çox böyük olduğu üçün daha aşağı ölçüdə yaradıldı."
+    "reduced": "Bəzi səhifələr çox böyük olduğu üçün daha aşağı ölçüdə yaradıldı.",
+    "tiffColor": "TIFF rəngi",
+    "tiffRgb": "Rəngli",
+    "tiffGrey": "Boz",
+    "tiffHint": "Bütün səhifələr bir çoxsəhifəli TIFF faylında (Deflate sıxması) saxlanılır."
   },
   "extractImages": {
     "action": "Şəkilləri çıxar",
@@ -320,7 +408,21 @@
     "word": "Səhifə",
     "templateHint": "{n} — səhifə nömrəsi, {total} — ümumi say",
     "margin": "Kənardan məsafə (pt)",
-    "action": "Nömrələri əlavə et"
+    "action": "Nömrələri əlavə et",
+    "mode": "Nə əlavə olunsun",
+    "modeNumbers": "Nömrə",
+    "modeHeaderFooter": "Başlıq / altlıq",
+    "modeBates": "Bates",
+    "headerHint": "Yuxarıdakı üç xana başlıq, aşağıdakılar altlıqdır. Dəyişənlər: {page} — səhifə, {total} — ümumi say, {date} — bugünkü tarix, {file} — fayl adı.",
+    "prefix": "Prefiks",
+    "suffix": "Suffiks",
+    "digits": "Rəqəm sayı (sıfırlarla)",
+    "batesExample": "İlk nömrə: {{example}}",
+    "batesHint": "Bir neçə fayl seçsəniz, nömrələmə fayldan fayla ardıcıl davam edir (sıra fayl siyahısındakı kimidir).",
+    "batesRange": "Bates nömrələri: {{from}} – {{to}}",
+    "previewFile": "Önizləmə üçün fayl",
+    "actionHeader": "Başlıq və altlıq əlavə et",
+    "actionBates": "Bates nömrələri əlavə et"
   },
   "watermark": {
     "type": "Su nişanı növü",
@@ -354,7 +456,13 @@
     "highDesc": "Şəkillər 100 DPI və aşağı keyfiyyət. Ən kiçik fayl.",
     "action": "PDF-i sıx",
     "result": "{{before}} → {{after}} ({{pct}}% kiçik)",
-    "already": "Fayl artıq optimaldır — daha kiçik etmək mümkün olmadı, orijinal saxlanıldı."
+    "already": "Fayl artıq optimaldır — daha kiçik etmək mümkün olmadı, orijinal saxlanıldı.",
+    "target": "Hədəf ölçü",
+    "targetDesc": "Fayl verdiyiniz ölçüdən kiçik olana qədər şəkillər tədricən sıxılır.",
+    "targetSize": "Hədəf ölçü",
+    "targetCustom": "Və ya öz ölçünüz (KB)",
+    "targetReached": "Hədəfə çatıldı: hər fayl {{target}}-dan kiçikdir.",
+    "targetMissed": "«{{name}}» {{target}}-a qədər kiçilmədi: ən kiçik nəticə {{size}}. Faylda əsas yeri mətn, şriftlər və ya sıxıla bilməyən şəkillər tutur."
   },
   "ocr": {
     "languages": "Sənədin dili",
@@ -427,7 +535,17 @@
     "rasterNote": "İşarələnmiş səhifələr şəkilə çevrilir ki, altdakı mətn həqiqətən silinsin. Həmin səhifələrdə mətn seçilə bilməyəcək.",
     "action": "Gizlət və yüklə",
     "done": "{{pages}} səhifədə {{count}} sahə həmişəlik silindi.",
-    "ocrOffer": "Səhifələri yenidən axtarıla bilən etmək üçün OCR"
+    "ocrOffer": "Səhifələri yenidən axtarıla bilən etmək üçün OCR",
+    "auto": "Həssas məlumatı avtomatik tap",
+    "autoAction": "Tap və işarələ",
+    "autoFound": "Tapıldı və işarələndi — {{list}}. Gizlətməzdən əvvəl yoxlayın.",
+    "kind": {
+      "email": "E-poçt",
+      "phone": "Telefon",
+      "card": "Kart nömrəsi",
+      "fin": "FİN",
+      "iban": "IBAN"
+    }
   },
   "sign": {
     "create": "İmza yarat",
@@ -548,15 +666,23 @@
     "about": {
       "docx": "Mətn başlıqlar, abzaslar və siyahılar kimi köçürülür. Mürəkkəb tərtibat (sütunlar, cədvəllər) sadələşdirilir; mətni olmayan səhifələr şəkil kimi əlavə olunur.",
       "xlsx": "Mətn sətir-sətir köçürülür, sütunlar mətnin yerinə görə təyin olunur; rəqəmlər rəqəm kimi yazılır.",
-      "pptx": "Hər səhifə slayda şəkil kimi yerləşdirilir, səhifənin mətni slaydın qeydlərinə yazılır."
+      "pptx": "Hər səhifə slayda şəkil kimi yerləşdirilir, səhifənin mətni slaydın qeydlərinə yazılır.",
+      "html": "Mətn başlıqlar, abzaslar və siyahılar kimi bir HTML faylına yazılır; mətni olmayan səhifələr şəkil kimi faylın içinə qoyulur.",
+      "epub": "Hər səhifə kitabın bir bölməsi olur, mündəricat başlıqlardan qurulur; mətn ekranın ölçüsünə görə axır.",
+      "csv": "Mətn sətir-sətir köçürülür, sütunlar mətnin yerinə görə təyin olunur; səhifələr arasında boş sətir qalır. Fayl Excel üçün UTF-8 ilə saxlanılır."
     },
     "action": {
       "docx": "Word-ə çevir",
       "xlsx": "Excel-ə çevir",
-      "pptx": "PowerPoint-ə çevir"
+      "pptx": "PowerPoint-ə çevir",
+      "html": "HTML-ə çevir",
+      "epub": "EPUB-a çevir",
+      "csv": "CSV-yə çevir"
     },
     "scanPages": "{{count}} səhifədə mətn yox idi (skan) — onlar şəkil kimi əlavə olundu. Mətn üçün əvvəlcə OCR edin.",
-    "noText": "PDF-də mətn qatı yoxdur (skan) — cədvəl boş çıxdı. Əvvəlcə OCR edin."
+    "noText": "PDF-də mətn qatı yoxdur (skan) — cədvəl boş çıxdı. Əvvəlcə OCR edin.",
+    "ocr": "Skan səhifələrdə mətni tanı (OCR)",
+    "ocrDone": "{{count}} skan səhifənin mətni OCR ilə tanındı: yazıları yoxlayın."
   },
   "officeToPdf": {
     "action": "PDF-ə çevir",
@@ -565,7 +691,212 @@
       "docx": "Mətn, siyahılar, cədvəllər, şəkillər, mətn qutuları, kolontitullar, səhifə nömrələri, sütunlar və səhifə ölçüsü köçürülür. Şriftlər eyni növ (serif/sans/mono) Noto şrifti ilə əvəz olunur. Köhnə .doc fayllarında şəkillər və mətn qutuları buraxılır.",
       "xlsx": "Görünən vərəqlər sütun enləri, xana rəngləri, şriftlər və düzləndirmə ilə çıxır; şəkillər və diaqramlar (sütun, xətt, sahə, dairə, nöqtə) vektor kimi çəkilir. Köhnə .xls fayllarında diaqram və şəkillər buraxılır.",
       "pptx": "Mətn, fiqurlar (fırlanma və əks etdirmə ilə), şəkillər, cədvəllər, diaqramlar, SmartArt, kölgə və şəffaflıq çəkilir; qradiyentlər orta rəngdə verilir. Köhnə .ppt fayllarında diaqramlar və daxili obyektlər buraxılır.",
-      "html": "Səhifənin mətni və quruluşu PDF sənədinə çevrilir. Xarici şəkillər, stillər və skriptlər yüklənmir — yalnız faylın içindəki (data:) şəkillər."
+      "html": "Səhifənin mətni və quruluşu PDF sənədinə çevrilir. Xarici şəkillər, stillər və skriptlər yüklənmir — yalnız faylın içindəki (data:) şəkillər.",
+      "text": "Düz mətnin abzasları qalır; Markdown başlıqlar, siyahılar, cədvəllər və kodla çevrilir; CSV cədvəl olur (çox sütunlu cədvəl üfüqi səhifəyə düşür).",
+      "epub": "Kitabın fəsilləri ardıcıl, hər biri yeni səhifədən başlayaraq A4-ə yerləşdirilir; şəkillər qalır. DRM ilə qorunan kitablar açılmır."
     }
+  },
+  "alternate": {
+    "orderHint": "Birinci fayl (ön üzlər) əvvəl gəlir. Sıranı dəyişmək üçün sürüşdürün.",
+    "needTwo": "İki PDF seçin.",
+    "onlyTwo": "Yalnız iki fayl ola bilər. Artıq faylı silin.",
+    "preview": "Sıra: «{{first}}» s. 1, «{{second}}» s. {{order}}",
+    "reverse": "İkinci faylı tərsinə çevir",
+    "reverseHint": "Arxa üzlər sondan əvvələ skan olunubsa (vərəq dəstəsini çevirib) bunu açın.",
+    "action": "Qarışdır"
+  },
+  "nup": {
+    "perSheet": "Bir vərəqdə səhifə sayı",
+    "paper": "Kağız ölçüsü",
+    "paperSource": "Səhifənin öz ölçüsü",
+    "orientation": "İstiqamət",
+    "auto": "Avtomatik",
+    "portrait": "Şaquli",
+    "landscape": "Üfüqi",
+    "margin": "Kənar boşluq (mm)",
+    "gap": "Səhifələr arası (mm)",
+    "order": "Sıra",
+    "orderRows": "Sətir-sətir",
+    "orderColumns": "Sütun-sütun",
+    "border": "Hər səhifənin ətrafında çərçivə",
+    "preview": "{{count}} vərəq alınacaq",
+    "action": "Vərəqlərə yerləşdir"
+  },
+  "metadata": {
+    "title": "Başlıq",
+    "author": "Müəllif",
+    "subject": "Mövzu",
+    "keywords": "Açar sözlər",
+    "creator": "Yaradan proqram",
+    "producer": "PDF hazırlayan",
+    "created": "Yaradılma tarixi",
+    "modified": "Dəyişmə tarixi",
+    "hint": "Boş qoyulan sahələr fayldan silinir. Sənəd xüsusiyyətlərində (Info) və XMP-də eyni dəyərlər yazılır.",
+    "hasXmp": "Faylda XMP metadata var.",
+    "noXmp": "Faylda XMP metadata yoxdur.",
+    "custom": "Əlavə sahələr saxlanılır: {{keys}}",
+    "save": "Yadda saxla",
+    "removeAll": "Hamısını sil",
+    "removeAllHint": "Bütün sahələri, XMP-ni və səhifələrdəki gizli metadatanı silir.",
+    "removedNote": "Bütün metadata silindi."
+  },
+  "privacy": {
+    "findings": "Yoxlamanın nəticələri",
+    "found": "tapıldı",
+    "none": "yoxdur",
+    "remove": "Sil",
+    "count": "{{count}} ədəd",
+    "revisionsDetail": "Faylda {{count}} saxlanılmış versiya var",
+    "summary": "{{count}} riskli məqam tapıldı",
+    "clean": "Riskli heç nə tapılmadı.",
+    "versionsNote": "Təmizlənmiş fayl yenidən yazılır: köhnə versiyalar və silinmiş məzmun faylda qalmır.",
+    "action": "Təmizlə və yüklə",
+    "items": {
+      "metadata": "Metadata (müəllif, proqram, tarixlər)",
+      "javascript": "JavaScript",
+      "attachments": "Əlavə fayllar",
+      "revisions": "Köhnə versiyalar",
+      "comments": "Şərhlər və qeydlər",
+      "links": "Xarici keçidlər",
+      "layers": "Gizli qatlar",
+      "thumbnails": "Miniatür şəkillər",
+      "forms": "Form sahələri"
+    },
+    "why": {
+      "metadata": "Kimin, hansı proqramda və nə vaxt hazırladığını göstərir.",
+      "javascript": "Fayl açılanda kod işlədə bilər.",
+      "attachments": "Faylın içində başqa sənədlər gizlənib.",
+      "revisions": "Əvvəlki redaktələr bərpa oluna bilər.",
+      "comments": "Daxili qeydlər paylaşılmamalı ola bilər.",
+      "links": "Keçid açılanda kənar sayta məlumat gedə bilər.",
+      "layers": "Görünməyən qatlarda məzmun ola bilər.",
+      "thumbnails": "Köhnə görünüş miniatürdə qala bilər.",
+      "forms": "Sahələrdə daxil edilmiş dəyərlər var (Düzləşdir aləti ilə sabitləşdirin)."
+    }
+  },
+  "sizeAnalyzer": {
+    "where": "{{size}}, {{pages}} səhifə: bayt haraya gedir",
+    "biggestImages": "Ən böyük şəkillər",
+    "pages": "Səhifə",
+    "pixels": "Piksel",
+    "format": "Format",
+    "size": "Ölçü",
+    "lossless": "itkisiz (PNG kimi)",
+    "fonts": "Şriftlər",
+    "mostly": "Ən çox yer tutan: {{what}} (~{{pct}}%).",
+    "open": "Aç",
+    "noTips": "Fayl yaxşı optimallaşdırılıb.",
+    "cat": {
+      "images": "Şəkillər",
+      "fonts": "Şriftlər",
+      "content": "Səhifə məzmunu",
+      "forms": "Təkrar istifadə olunan bloklar",
+      "attachments": "Əlavə fayllar",
+      "metadata": "Metadata",
+      "other": "Struktur və digər"
+    },
+    "tips": {
+      "images": "Şəkillər faylın böyük hissəsidir: Sıx aləti onları kiçildə bilər.",
+      "lossless": "Bəzi şəkillər itkisiz saxlanılıb: JPEG-ə çevirmək ölçünü xeyli azaldar.",
+      "fonts": "Şriftlər çox yer tutur: bəlkə tam şriftlər daxil edilib.",
+      "attachments": "Faylın içində əlavə fayllar var: lazım deyilsə silin.",
+      "revisions": "Köhnə versiyalar faylda qalıb: təmizləmək ölçünü azaldar.",
+      "metadata": "Metadata gözləniləndən böyükdür."
+    }
+  },
+  "flatten": {
+    "forms": "Form sahələri",
+    "formsHint": "Doldurulmuş dəyərlər səhifənin bir hissəsi olur, sahələr silinir.",
+    "annotations": "Şərhlər və işarələr",
+    "annotationsHint": "Qeydlər, vurğulamalar, ştamplar səhifəyə çəkilir. Keçidlər saxlanılır.",
+    "javascript": "JavaScript",
+    "javascriptHint": "Fayl açılanda və ya düyməyə basanda işləyən bütün skriptlər silinir.",
+    "action": "Düzləşdir",
+    "result": "Düzləşdirildi: {{fields}} form sahəsi, {{annots}} şərh."
+  },
+  "redactionCheck": {
+    "scanning": "Səhifələr yoxlanılır…",
+    "clean": "Gizli mətn tapılmadı: görünən hər şey fayldakı mətnlə uyğundur.",
+    "findings": "Görünməyən mətn",
+    "page": "Səhifə {{n}}",
+    "cover": {
+      "dark": "Qara qutunun altında",
+      "light": "Ağ örtüyün altında"
+    },
+    "summary": "{{count}} mətn parçası görünmür, amma faylda durur ({{pages}} səhifədə). Onu kopyalamaq və ya axtarmaqla oxumaq olar.",
+    "how": "Hər səhifə çəkilir və mətnin olduğu yerlərə baxılır: mətn faylda var, amma ekranda görünmürsə, deməli üstü örtülüb.",
+    "fixNote": "Düzəliş həmin səhifələri şəklə çevirir: gizli mətn silinir, görünüş eyni qalır, amma o səhifələrdə mətni seçmək olmayacaq.",
+    "action": "Gizli mətni sil və yüklə",
+    "fixed": "{{count}} səhifədə gizli mətn silindi."
+  },
+  "formCreate": {
+    "drawHint": "Sahə növünü seçin, sonra səhifədə yerini çəkin və ya klikləyin.",
+    "newField": "Yeni sahə",
+    "kind": {
+      "text": "Mətn",
+      "checkbox": "İşarə qutusu",
+      "dropdown": "Siyahı"
+    },
+    "name": "Sahənin adı",
+    "options": "Seçimlər (vergüllə)",
+    "optionsPlaceholder": "Bakı, Gəncə, Şəki",
+    "multiline": "Çox sətirli",
+    "remove": "Sahəni sil",
+    "selectHint": "Adını və seçimlərini dəyişmək üçün sahəyə klikləyin.",
+    "count": "Sahələr: {{count}}",
+    "action": "Formu yarat və yüklə",
+    "done": "{{count}} sahə əlavə olundu: faylı istənilən PDF oxuyucusunda doldurmaq olar."
+  },
+  "createPdf": {
+    "toolbar": "Format",
+    "editor": "Sənədin mətni",
+    "h1": "Başlıq",
+    "h2": "Alt başlıq",
+    "para": "Adi mətn",
+    "bold": "Qalın",
+    "italic": "Kursiv",
+    "underline": "Altıxətli",
+    "bullets": "Nöqtəli siyahı",
+    "numbers": "Nömrəli siyahı",
+    "image": "Şəkil əlavə et",
+    "placeholder": "Buraya yazın və ya mətni yapışdırın…",
+    "about": "Qaralama yalnız bu brauzerdə saxlanılır. Mətn Noto şrifti ilə A4 səhifəyə yerləşdirilir; birinci başlıq faylın adı olur.",
+    "action": "PDF yarat və yüklə",
+    "clear": "Hamısını sil",
+    "untitled": "sənəd"
+  },
+  "workflow": {
+    "steps": "Addımlar",
+    "empty": "Aşağıdan addım əlavə edin: hər addım əvvəlkinin nəticəsi üzərində işləyir.",
+    "add": "Əlavə et",
+    "up": "Yuxarı",
+    "down": "Aşağı",
+    "remove": "Addımı sil",
+    "ops": {
+      "rotate": "Döndər",
+      "pageNumbers": "Səhifə nömrələri",
+      "watermark": "Su nişanı",
+      "nup": "Vərəqdə bir neçə səhifə",
+      "flatten": "Düzləşdir (formlar, şərhlər)",
+      "metadata": "Metaməlumatı sil",
+      "compress": "Sıx",
+      "protect": "Parolla qoru"
+    },
+    "angle": "Bucaq",
+    "level": "Səviyyə",
+    "levels": {
+      "low": "Az",
+      "medium": "Orta",
+      "high": "Güclü"
+    },
+    "template": "Mətn",
+    "templateHint": "{n} — səhifə, {total} — cəmi",
+    "watermarkText": "Su nişanının mətni",
+    "watermarkPlaceholder": "məs. NÜSXƏ",
+    "password": "Parol",
+    "protectLast": "Parolla qoruma həmişə sonda tətbiq olunur.",
+    "saved": "Addımlar bu brauzerdə yadda qalır (parol saxlanmır).",
+    "action": "İş axınını işə sal",
+    "done": "{{files}} fayla {{steps}} addım tətbiq olundu."
   }
 }

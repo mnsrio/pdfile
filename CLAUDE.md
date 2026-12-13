@@ -10,8 +10,9 @@ istifadəçinin kompüterindən çıxmır.
   tesseract.js, qpdf (WASM), react-i18next (az/en/ru), GitHub Pages.
 - Qaydalar: fayl məzmunu heç vaxt şəbəkəyə getmir; AGPL asılılıqlar yoxdur;
   ağır işlər Web Worker-də; OCR dil faylları saytın öz `public/` qovluğundan.
-- Vəziyyət: 7 mərhələnin hamısı qurulub (23 alət, PWA), üstəlik 9 əlavə alət
-  (bərpa, PDF/A, PDF ↔ Word/Excel/PowerPoint (köhnə .doc/.xls/.ppt da), HTML → PDF) və mövcud mətnin redaktəsi. İcra qeydi:
-  `docs/superpowers/plans/2026-12-10-phases3-7-record.md`. Növbəti addım:
-  istifadəçinin test rəyini tətbiq etmək. Yoxlama: `npm test`, `npm run build`,
-  `npm run smoke`.
+- Vəziyyət: 7 mərhələnin hamısı qurulub (23 alət, PWA), üstəlik əlavə alətlər
+  (bərpa, PDF/A, Office ↔ PDF, HTML/Mətn/EPUB → PDF, PDF → HTML/EPUB/CSV, gizlətmə
+  yoxlaması, form yaratmaq, iş axını və s.; cəmi 47 alət). İcra qeydi:
+  `docs/superpowers/plans/2026-12-10-phases3-7-record.md`. HEIC üçün libheif (LGPL)
+  istisnadır: ayrıca, lazım olanda yüklənən fayldır. Yoxlama: `npm test`,
+  `npm run build`, `npm run smoke` (tez: `node scripts/smoke-dev.mjs`).

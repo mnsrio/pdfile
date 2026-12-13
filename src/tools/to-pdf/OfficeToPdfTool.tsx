@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import * as Comlink from 'comlink'
-import { FileCode, FileSpreadsheet, FileText, Presentation, X } from 'lucide-react'
+import { BookOpen, FileCode, FileSpreadsheet, FileText, NotebookText, Presentation, X } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
@@ -15,9 +15,9 @@ import { facesUsed } from '@/lib/flow/faces'
 import { runInWorker } from '@/lib/worker-client'
 import { formatBytes } from '@/lib/utils'
 
-const TOOL = { docx: 'wordToPdf', xlsx: 'excelToPdf', pptx: 'pptToPdf', html: 'htmlToPdf' } as const
-const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode }
-const loaders = { docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html') }
+const TOOL = { docx: 'wordToPdf', xlsx: 'excelToPdf', pptx: 'pptToPdf', html: 'htmlToPdf', text: 'textToPdf', epub: 'epubToPdf' } as const
+const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode, text: NotebookText, epub: BookOpen }
+const loaders = { docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html'), text: docLoader('text'), epub: docLoader('epub') }
 const pdfName = (name: string) => name.replace(/\.[^.]+$/, '') + '.pdf'
 
 /** "Auto" keeps the document's own page; otherwise turn it to the chosen orientation. */
@@ -27,7 +27,7 @@ function withOrientation(flow: FlowDoc, orientation: Orientation): FlowDoc {
   return flow
 }
 
-async function toFlow(kind: Exclude<DocKind, 'pptx'>, bytes: Uint8Array, orientation: Orientation, title: string, old?: boolean): Promise<{ flow: FlowDoc; skipped: number }> {
+async function toFlow(kind: Exclude<DocKind, 'pptx'>, bytes: Uint8Array, orientation: Orientation, title: string, old?: boolean, name = ''): Promise<{ flow: FlowDoc; skipped: number }> {
   if (kind === 'xlsx' && old) {
     const [{ readXls }, { sheetsToFlow }] = await Promise.all([import('@/lib/office/read-xls'), import('@/lib/office/sheets-flow')])
     const r = readXls(bytes)
@@ -50,9 +50,19 @@ async function toFlow(kind: Exclude<DocKind, 'pptx'>, bytes: Uint8Array, orienta
     return { flow: withOrientation(r.flow, orientation), skipped: r.skipped }
   }
   const { htmlToFlow } = await import('@/lib/flow/html')
-  const flow = await htmlToFlow(decodeHtml(bytes))
+  let html = kind === 'epub' ? '' : decodeHtml(bytes)
+  let wide = false
+  if (kind === 'epub') html = (await (await import('@/lib/office/read-epub')).readEpub(bytes, new DOMParser())).html
+  if (kind === 'text') {
+    const { textToHtml, textKindOf, parseCsv } = await import('@/lib/text/to-html')
+    const tk = textKindOf(name)
+    // Strip a UTF-8 BOM; decodeHtml only looks for <meta charset>.
+    html = textToHtml(html.replace(/^\uFEFF/, ''), tk, title)
+    wide = tk === 'csv' && (parseCsv(new TextDecoder().decode(bytes).split(/\r?\n/, 1)[0] ?? '')[0]?.length ?? 0) > 6
+  }
+  const flow = await htmlToFlow(html)
   flow.title ??= title
-  flow.page = orientation === 'landscape' ? A4_LANDSCAPE : A4
+  flow.page = orientation === 'landscape' || (orientation === 'auto' && wide) ? A4_LANDSCAPE : A4
   return { flow, skipped: 0 }
 }
 
@@ -85,7 +95,7 @@ export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
           const faces = await loadFaces(deckFaces(r.deck))
           data = await runInWorker((api) => api.slidesPdf(r.deck, faces, Comlink.proxy((p: number) => step(0.3 + 0.7 * p))), signal)
         } else {
-          const { flow, skipped: n } = await toFlow(kind, f.bytes, orientation, title, f.old)
+          const { flow, skipped: n } = await toFlow(kind, f.bytes, orientation, title, f.old, f.file.name)
           skipped += n
           step(0.4)
           const faces = await loadFaces(facesUsed(flow))

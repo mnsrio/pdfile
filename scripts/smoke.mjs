@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { createRequire } from 'node:module'
 import { PDFDocument, PDFName, StandardFonts } from 'pdf-lib'
 import JSZip from 'jszip'
+import { moreChecks } from './smoke-more.mjs'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
@@ -64,8 +65,8 @@ try {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 20000 }), action()])
     return { name: dl.suggestedFilename(), bytes: readFileSync(await dl.path()) }
   }
-  const finish = async () => {
-    await page.getByRole('heading', { name: 'Hazırdır!' }).waitFor({ timeout: 20000 })
+  const finish = async (timeout = 20000) => {
+    await page.getByRole('heading', { name: 'Hazırdır!' }).waitFor({ timeout })
     return download(() => page.getByRole('button', { name: /^Yüklə$|ZIP/ }).click())
   }
 
@@ -556,6 +557,9 @@ try {
     keep(r)
     check(r.name === 'old.pdf' && (await pdfText(r.bytes)).join(' ').includes('Köhnə təqdimat'), 'powerpoint-to-pdf: an old .ppt file converts')
   }
+
+  // ---- Tools added after the comparison with other PDF sites ----
+  await moreChecks({ page, check, finish, download, makePdf, pdfText, pageCount, dir, BASE })
 
   // ---- Phase 7: offline (service worker) ----
   await page.goto(`${BASE}/`)
