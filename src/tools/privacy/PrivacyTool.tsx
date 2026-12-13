@@ -72,7 +72,7 @@ export default function PrivacyTool() {
                     {r.found && <p className="text-xs text-muted-foreground">{t(`privacy.why.${r.key}`)}</p>}
                   </div>
                   {r.found && r.cleanable && (
-                    <label className="flex shrink-0 items-center gap-2 text-sm">
+                    <label className="flex min-h-7 shrink-0 cursor-pointer items-center gap-2 text-sm">
                       <input type="checkbox" checked={opts[r.cleanable]} onChange={(e) => setOpts({ ...opts, [r.cleanable!]: e.target.checked })} />
                       {t('privacy.remove')}
                     </label>

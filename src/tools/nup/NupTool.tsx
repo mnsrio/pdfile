@@ -58,7 +58,7 @@ export default function NupTool() {
             <Segmented<string> label={t('nup.perSheet')} value={String(perSheet)} onChange={(v) => setPerSheet(Number(v) as NupOpts['perSheet'])}
               options={['2', '4', '6', '9', '16'].map((v) => ({ value: v, label: v }))} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 items-end gap-3">
             <div className="space-y-2">
               <Label htmlFor="paper">{t('nup.paper')}</Label>
               <select id="paper" className={selectClass} value={paper} onChange={(e) => setPaper(e.target.value as PaperSize)}>

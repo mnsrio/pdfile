@@ -129,7 +129,7 @@ export default function RedactTool() {
             <legend className="text-sm font-medium">{t('redact.auto')}</legend>
             <div className="grid grid-cols-2 gap-1 text-sm">
               {PATTERN_KINDS.map((k) => (
-                <label key={k} className="flex items-center gap-2">
+                <label key={k} className="flex min-h-7 cursor-pointer items-center gap-2">
                   <input type="checkbox" checked={kinds.includes(k)} onChange={(e) => setKinds((s) => (e.target.checked ? [...s, k] : s.filter((x) => x !== k)))} />
                   {t(`redact.kind.${k}`)}
                 </label>

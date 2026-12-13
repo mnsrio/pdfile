@@ -69,7 +69,7 @@ export function ToolShell({ toolId, multiple, accept = 'pdf', files, job, worksp
           {intro}
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid gap-6 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_320px]">
           <section className="min-w-0 space-y-3">
             <FileErrors errors={files.errors} />
             {warning && (
@@ -77,7 +77,7 @@ export function ToolShell({ toolId, multiple, accept = 'pdf', files, job, worksp
             )}
             {workspace}
           </section>
-          <aside className="h-fit space-y-4 rounded-xl border bg-card p-4 lg:sticky lg:top-20">
+          <aside className="h-fit min-w-0 space-y-4 rounded-xl border bg-card p-4 md:sticky md:top-20">
             {options}
             {state.status === 'error' && <JobError error={state.error} fileName={files.files[0]?.file.name} />}
             <FileDropzone compact accept={accept} multiple={multiple} onFiles={onFiles} disabled={files.loading} />

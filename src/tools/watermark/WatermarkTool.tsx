@@ -98,7 +98,7 @@ export default function WatermarkTool() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="wm-color">{t('common.color')}</Label>
-                  <input id="wm-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-14 cursor-pointer rounded-md border bg-background" />
+                  <input id="wm-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="block h-10 w-14 cursor-pointer rounded-md border bg-background" />
                 </div>
               </div>
             </>

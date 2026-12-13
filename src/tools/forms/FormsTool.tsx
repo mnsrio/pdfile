@@ -97,7 +97,7 @@ export default function FormsTool() {
               <section key={page} className="flex gap-4">
                 {page >= 0 && <div className="hidden w-28 shrink-0 sm:block"><PageThumb pdf={pdf} pageIndex={page} width={112} /></div>}
                 <div className="min-w-0 flex-1 space-y-3">
-                  <h3 className="text-sm font-semibold">{page >= 0 ? t('common.page', { n: page + 1 }) : t('forms.other')}</h3>
+                  <h2 className="text-sm font-semibold">{page >= 0 ? t('common.page', { n: page + 1 }) : t('forms.other')}</h2>
                   {list.map((f) => (
                     <div key={f.name} className={f.type === 'checkbox' ? 'flex items-center justify-between gap-3' : 'space-y-1'}>
                       <Label htmlFor={`field-${f.name}`} className="break-all">{f.name}{f.readOnly && ` (${t('forms.readOnly')})`}</Label>

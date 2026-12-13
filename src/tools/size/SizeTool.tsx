@@ -109,7 +109,7 @@ export default function SizeTool() {
               {tips.map((tip) => (
                 <li key={tip.key} className="rounded-lg bg-muted p-2">
                   {t(`sizeAnalyzer.tips.${tip.key}`)}{' '}
-                  {tip.to && <Link className="font-medium text-primary underline" to={tip.to}>{t('sizeAnalyzer.open')}</Link>}
+                  {tip.to && <Link className="inline-flex min-h-6 items-center font-medium underline underline-offset-2" to={tip.to}>{t('sizeAnalyzer.open')}</Link>}
                 </li>
               ))}
             </ul>

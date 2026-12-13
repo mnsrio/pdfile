@@ -29,7 +29,7 @@ export function LanguagePicker({ langs, onChange }: { langs: OcrLang[]; onChange
   }
 
   const row = (l: OcrLang) => (
-    <label key={l} className="flex cursor-pointer items-center gap-3 text-sm">
+    <label key={l} className="flex min-h-7 cursor-pointer items-center gap-3 text-sm">
       <input type="checkbox" className="size-4 accent-primary" checked={langs.includes(l)} onChange={() => toggle(l)} />
       <span className="flex-1">{t(`ocr.${l}`)}</span>
       {offline?.[l]

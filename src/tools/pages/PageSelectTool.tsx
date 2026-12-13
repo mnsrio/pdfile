@@ -84,10 +84,12 @@ export function PageSelectTool({ mode }: { mode: 'remove' | 'extract' }) {
           <>
             <div className="flex flex-wrap items-center gap-2">
               <p className="mr-auto text-sm text-muted-foreground">{t(`${toolId}.hint`)}</p>
-              <Button variant="ghost" size="sm" onClick={() => applySelection(new Set(Array.from({ length: pageCount }, (_, i) => i)))}>
-                {t('common.selectAll')}
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => applySelection(new Set())}>{t('common.clearSelection')}</Button>
+              <div className="flex gap-1">
+                <Button variant="ghost" size="sm" onClick={() => applySelection(new Set(Array.from({ length: pageCount }, (_, i) => i)))}>
+                  {t('common.selectAll')}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => applySelection(new Set())}>{t('common.clearSelection')}</Button>
+              </div>
             </div>
             <ul className={pageGridClass}>
               {Array.from({ length: pageCount }, (_, i) => (

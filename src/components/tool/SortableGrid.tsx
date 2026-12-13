@@ -9,16 +9,11 @@ import { cn } from '@/lib/utils'
 function SortableItem({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id })
   return (
-    <li
-      ref={setNodeRef}
-      style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={cn('touch-manipulation', isDragging && 'z-10 opacity-80')}
-      {...attributes}
-      {...listeners}
-      // Own name, otherwise the item is named after the buttons inside it.
-      aria-label={label}
-    >
-      {children}
+    <li ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={cn('touch-manipulation', isDragging && 'z-10 opacity-80')}>
+      {/* role "group", not dnd-kit's "button": the card holds its own buttons (remove, rotate). */}
+      <div {...attributes} {...listeners} role="group" aria-label={label} className="h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {children}
+      </div>
     </li>
   )
 }

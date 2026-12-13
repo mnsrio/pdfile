@@ -29,7 +29,7 @@
   --card: oklch(0.21 0.015 260);
   --card-foreground: var(--foreground);
   --primary: oklch(0.65 0.2 25);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary-foreground: oklch(0.17 0.015 260); /* white on this red is only 3.4:1 */
   --secondary: oklch(0.27 0.015 260);
   --secondary-foreground: var(--foreground);
   --muted: oklch(0.25 0.015 260);

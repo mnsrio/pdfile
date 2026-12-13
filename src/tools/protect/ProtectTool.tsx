@@ -55,7 +55,7 @@ export default function ProtectTool() {
           <fieldset className="space-y-2">
             <legend className="mb-2 text-sm font-medium">{t('protect.permissions')}</legend>
             {PERMS.map((k) => (
-              <label key={k} className="flex cursor-pointer items-center gap-3 text-sm">
+              <label key={k} className="flex min-h-7 cursor-pointer items-center gap-3 text-sm">
                 <input type="checkbox" className="size-4 accent-primary" checked={perms[k]} onChange={(e) => setPerms((p) => ({ ...p, [k]: e.target.checked }))} />
                 {t(`protect.${k}`)}
               </label>

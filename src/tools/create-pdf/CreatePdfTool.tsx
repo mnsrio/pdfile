@@ -71,7 +71,7 @@ export default function CreatePdfTool() {
       {job.state.status === 'done' ? (
         <ResultPanel results={job.state.results} zipName={job.state.zipName} note={job.state.note} onReset={job.reset} />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid gap-6 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_320px]">
           <section className="min-w-0 rounded-xl border bg-card">
             <div role="toolbar" aria-label={t('createPdf.toolbar')} className="flex flex-wrap gap-1 border-b p-2">
               {tool(t('createPdf.h1'), <Heading1 />, () => cmd('formatBlock', 'h1'))}
@@ -99,7 +99,7 @@ export default function CreatePdfTool() {
               />
             </div>
           </section>
-          <aside className="h-fit space-y-4 rounded-xl border bg-card p-4 lg:sticky lg:top-20">
+          <aside className="h-fit min-w-0 space-y-4 rounded-xl border bg-card p-4 md:sticky md:top-20">
             <Segmented<'p' | 'l'> label={t('imageToPdf.orientation')} value={landscape ? 'l' : 'p'} onChange={(v) => setLandscape(v === 'l')}
               options={[{ value: 'p', label: t('imageToPdf.portrait') }, { value: 'l', label: t('imageToPdf.landscape') }]} />
             <p className="text-xs text-muted-foreground">{t('createPdf.about')}</p>

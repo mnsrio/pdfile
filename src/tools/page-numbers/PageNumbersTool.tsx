@@ -209,7 +209,7 @@ export default function PageNumbersTool() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="color">{t('common.color')}</Label>
-              <input id="color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-14 cursor-pointer rounded-md border bg-background" />
+              <input id="color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="block h-10 w-14 cursor-pointer rounded-md border bg-background" />
             </div>
           </div>
           {pdf && mode !== 'bates' && <PageScope scope={scope} onChange={setScope} pageCount={pdf.pageCount} />}

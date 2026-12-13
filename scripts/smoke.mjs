@@ -13,7 +13,9 @@ const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
 const PORT = 4179
-const BASE = `http://localhost:${PORT}/pdfile`
+// SMOKE_URL=https://mnsrio.github.io/pdfile runs the same checks against the live site.
+const BASE = process.env.SMOKE_URL?.replace(/\/$/, '') ?? `http://localhost:${PORT}/pdfile`
+const HOST = new URL(BASE).hostname
 const dir = mkdtempSync(join(tmpdir(), 'pdfile-smoke-'))
 
 async function makePdf(name, pages, { encrypted = false } = {}) {
@@ -36,8 +38,8 @@ const pdfText = async (bytes) => {
 }
 const pageCount = async (bytes) => (await PDFDocument.load(bytes)).getPageCount()
 
-const server = spawn('node_modules/.bin/vite', ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' })
-await new Promise((res, rej) => {
+const server = process.env.SMOKE_URL ? null : spawn('node_modules/.bin/vite', ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' })
+if (server) await new Promise((res, rej) => {
   server.stdout.on('data', (d) => d.toString().includes(String(PORT)) && res())
   server.on('exit', (c) => rej(new Error(`preview exited ${c}`)))
 })
@@ -52,7 +54,7 @@ try {
   const page = await ctx.newPage()
   const external = []
   const consoleErrors = []
-  page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname) && !u.protocol.startsWith('blob') && !u.protocol.startsWith('data')) external.push(r.url()) })
+  page.on('request', (r) => { const u = new URL(r.url()); if (![HOST, ''].includes(u.hostname) && !u.protocol.startsWith('blob') && !u.protocol.startsWith('data')) external.push(r.url()) })
   page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()))
   page.on('pageerror', (e) => consoleErrors.push(e.message))
 
@@ -597,7 +599,7 @@ try {
   check(consoleErrors.length === 0, `no console errors (${consoleErrors.join(' | ')})`)
 } finally {
   await browser.close()
-  server.kill()
+  server?.kill()
 }
 console.log(`\nartifacts: ${dir}`)
 if (failures.length) { console.error(`${failures.length} check(s) failed`); process.exit(1) }

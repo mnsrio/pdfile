@@ -17,7 +17,8 @@ const buttonVariants = cva(
       size: {
         default: 'h-10 px-4 py-2',
         sm: 'h-9 rounded-md px-3',
-        lg: 'h-12 rounded-md px-8 text-base',
+        // Long labels (e.g. "Remove hidden text and download") wrap instead of pushing the page sideways.
+        lg: 'min-h-12 rounded-md px-4 py-2 text-base whitespace-normal text-center sm:px-8',
         icon: 'h-9 w-9',
       },
     },
