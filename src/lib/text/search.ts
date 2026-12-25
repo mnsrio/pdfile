@@ -4,7 +4,7 @@ import type { VisualRect } from '@/lib/pdf/geometry'
 import type { Progress } from '@/hooks/useJob'
 import { findPatterns, type PatternKind, type Span } from './patterns'
 
-export type TextHit = { page: number; rect: VisualRect; text: string; kind?: PatternKind }
+export type TextHit = { page: number; rect: VisualRect; text: string; kind?: PatternKind; dir: [number, number] }
 
 const fold = (s: string) => s.toLocaleLowerCase('az')
 
@@ -40,7 +40,7 @@ let measureCtx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | n
  * Where character `i` starts, as a fraction of the run's width. Measured in a sans-serif
  * font (closer to real glyph widths than counting characters); falls back to counting.
  */
-function fracAt(str: string, i: number): number {
+export function fracAt(str: string, i: number): number {
   if (i <= 0) return 0
   if (i >= str.length) return 1
   if (measureCtx === undefined) {
@@ -71,9 +71,10 @@ async function scan(pdf: LoadedPdf, match: (str: string) => { span: Span; kind?:
         // Corners of the run segment, from a bit below the baseline to the ascent.
         const corners = [[t0, -0.25 * size], [t1, -0.25 * size], [t0, 0.95 * size], [t1, 0.95 * size]].map(([u, v]) =>
           vp.convertToViewportPoint(e + u * ux - v * uy, f + u * uy + v * ux))
+        const dir: [number, number] = [corners[1][0] - corners[0][0], corners[1][1] - corners[0][1]] // reading direction on the page
         const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1])
         const x = Math.min(...xs) - 1, y = Math.min(...ys) - 1
-        hits.push({ page: i, kind, text: it.str.slice(from, to), rect: { x, y, w: Math.max(...xs) - x + 1, h: Math.max(...ys) - y + 1 } })
+        hits.push({ page: i, kind, dir, text: it.str.slice(from, to), rect: { x, y, w: Math.max(...xs) - x + 1, h: Math.max(...ys) - y + 1 } })
       }
     }
     page.cleanup()

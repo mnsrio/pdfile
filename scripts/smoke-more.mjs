@@ -1,5 +1,5 @@
 // Browser checks for the tools added after the comparison with other PDF sites.
-import { PDFDocument, PDFName, PDFHexString, StandardFonts } from 'pdf-lib'
+import { PDFDocument, PDFName, PDFHexString, StandardFonts, degrees, rgb } from 'pdf-lib'
 import JSZip from 'jszip'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -267,15 +267,23 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   fakePage.drawText('Visible line', { x: 40, y: 220, size: 18, font: helv })
   fakePage.drawText('SECRET 12345', { x: 40, y: 150, size: 18, font: helv })
   fakePage.drawRectangle({ x: 36, y: 144, width: 140, height: 24 })
+  // Boxes over a part of a line, across and up the page; dots, blanks and wide gaps are not hidden text
+  fakePage.drawText('Card number 9876 5432 is mine', { x: 40, y: 100, size: 14, font: helv })
+  fakePage.drawRectangle({ x: 40 + helv.widthOfTextAtSize('Card number ', 14) - 1, y: 96, width: helv.widthOfTextAtSize('9876 5432', 14) + 2, height: 16 })
+  fakePage.drawText('Code QWERTY open', { x: 380, y: 100, size: 14, font: helv, rotate: degrees(90) })
+  fakePage.drawRectangle({ x: 366, y: 100 + helv.widthOfTextAtSize('Code ', 14) - 1, width: 18, height: helv.widthOfTextAtSize('QWERTY', 14) + 2, color: rgb(1, 1, 1) })
+  fakePage.drawText('Chapter one ................ 12   Name: ____________', { x: 40, y: 60, size: 12, font: helv })
   fake.addPage([400, 300]).drawText('Second page', { x: 40, y: 150, size: 18, font: helv })
   await page.goto(`${BASE}/redaction-check`)
   await page.locator('input[type=file]').setInputFiles([{ name: 'fake.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await fake.save()) }])
   check(await page.getByText('«SECRET 12345»').waitFor({ timeout: 15000 }).then(() => true, () => false) && !(await page.getByText('«Visible line»').isVisible()),
     'redaction check: text under a black box found, visible text not flagged')
+  const found = await page.getByRole('list', { name: 'Görünməyən mətn' }).innerText()
+  check(found.includes('«9876 5432»') && found.includes('«QWERTY»') && (found.match(/«/g) ?? []).length === 3, `redaction check: partly covered lines found, leaders and blanks not (${found.replace(/\s+/g, ' ')})`)
   await page.getByRole('button', { name: 'Gizli mətni sil və yüklə' }).click()
   r = await finish()
   const fixed = await pdfText(r.bytes)
-  check(!fixed.join(' ').includes('SECRET') && fixed[1].includes('Second page'), `redaction check: hidden text removed (${JSON.stringify(fixed)})`)
+  check(!/SECRET|9876|QWERTY/.test(fixed.join(' ')) && fixed[1].includes('Second page'), `redaction check: hidden text removed (${JSON.stringify(fixed)})`)
 
   // PDF → Word on a scan: OCR fills in the text
   const scan = await PDFDocument.create()
