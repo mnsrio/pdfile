@@ -1,5 +1,5 @@
 import * as Comlink from 'comlink'
-import { alternatePdfs, mergePdfs, organizePdf, splitPdf } from '@/lib/pdf/organize'
+import { alternatePdfs, mergePages, organizePdf, splitPdf } from '@/lib/pdf/organize'
 import { nupPdf } from '@/lib/pdf/nup'
 import { analyzeSize, cleanPrivacy, readMetadata, scanPrivacy, writeMetadata } from '@/lib/pdf/inspect'
 import { splitBySize, splitHalves } from '@/lib/pdf/split-modes'
@@ -38,7 +38,7 @@ const runWorkflow = (bytes: Uint8Array, steps: Step[], fontBytes: Uint8Array, pr
   workflow(bytes, steps, fontBytes, encodeJpeg, progress)
 
 const api = {
-  runWorkflow, decodeHeic, compressPdf, compressToTarget, flattenPdf, mergePdfs, alternatePdfs, nupPdf, readMetadata, writeMetadata, scanPrivacy, cleanPrivacy, analyzeSize, splitPdf, splitBySize, splitHalves, organizePdf, imagesToPdf, extractPdfImages,
+  runWorkflow, decodeHeic, compressPdf, compressToTarget, flattenPdf, mergePages, alternatePdfs, nupPdf, readMetadata, writeMetadata, scanPrivacy, cleanPrivacy, analyzeSize, splitPdf, splitBySize, splitHalves, organizePdf, imagesToPdf, extractPdfImages,
   rotateEach, addPageNumbers, addStampTexts, addWatermark, cropPages, overlayTextLayers, protectPdf, unlockPdf, applyRedactions, applyEdits, editText, repairPdf, rasterPdf, readFields, fillForm, createFields, layoutPdf, slidesPdf }
 export type PdfWorkerApi = typeof api
 

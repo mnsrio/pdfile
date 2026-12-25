@@ -304,10 +304,12 @@ try {
     }],
     ['merge', async (p) => {
       await open(p, 'merge')
-      await choose(p, [f.report, f.reportV2, f.form]); await p.waitForTimeout(1000)
+      await choose(p, [f.docx, f.form, f.pptx, f.landscape]); await p.waitForTimeout(1200)
+      await tap(p, p.getByText('Arrange pages', { exact: true })); await p.waitForTimeout(1200)
       const cards = p.locator('main li [role=group]')
-      await dragTo(p, cards.nth(2), cards.nth(0)); await p.waitForTimeout(900)
-      await tap(p, p.getByRole('button', { name: 'Merge PDFs' }))
+      await dragTo(p, cards.last(), cards.nth(0)); await p.waitForTimeout(900)
+      await glide(p, cards.nth(2)); await tap(p, cards.nth(2).getByRole('button', { name: 'Delete' })); await p.waitForTimeout(900)
+      await tap(p, p.getByRole('button', { name: 'Merge into one PDF' }))
       await done(p)
     }],
     ['organize', async (p) => {

@@ -24,7 +24,7 @@
   "cards": {
     "merge": {
       "title": "Merge PDF",
-      "desc": "Join several PDFs one after another, or mix fronts and backs page by page."
+      "desc": "Join PDF, Word, Excel, PowerPoint and image files into one PDF, or mix fronts and backs page by page."
     },
     "pdfToFile": {
       "title": "PDF → File",
@@ -87,7 +87,7 @@
   "tools": {
     "merge": {
       "title": "Merge PDF",
-      "desc": "Combine several PDFs into one file in the order you want."
+      "desc": "Combine PDF, Word, Excel, PowerPoint and image files into one PDF, with the pages in any order."
     },
     "split": {
       "title": "Split PDF",
@@ -336,8 +336,12 @@
     "large": "This file is very large ({{size}}, {{pages}} pages). Processing may be slow and your device may run out of memory."
   },
   "merge": {
-    "action": "Merge PDFs",
-    "minFiles": "Select at least 2 files to merge."
+    "action": "Merge into one PDF",
+    "minFiles": "Select at least 2 files to merge.",
+    "view": "Arrange",
+    "files": "Arrange files",
+    "pages": "Arrange pages",
+    "edited": "You changed the pages. The PDF will follow the “Arrange pages” view."
   },
   "split": {
     "action": "Split PDF",

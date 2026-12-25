@@ -4,14 +4,14 @@ import { PageThumb } from './PageThumb'
 import type { LoadedPdf } from '@/lib/files'
 import { formatBytes } from '@/lib/utils'
 
-export function FileCard({ pdf, onRemove }: { pdf: LoadedPdf; onRemove?: () => void }) {
+export function FileCard({ pdf, pageCount = pdf.pageCount, onRemove }: { pdf: LoadedPdf; pageCount?: number; onRemove?: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="group relative flex h-full cursor-grab flex-col items-center gap-2 rounded-xl border bg-card p-3 active:cursor-grabbing">
       <PageThumb pdf={pdf} pageIndex={0} width={130} />
       <p className="w-full truncate text-center text-sm font-medium" title={pdf.file.name}>{pdf.file.name}</p>
       <p className="text-xs text-muted-foreground">
-        {t('common.pages', { count: pdf.pageCount })} · {formatBytes(pdf.bytes.byteLength)}
+        {t('common.pages', { count: pageCount })} · {formatBytes(pdf.file.size)}
       </p>
       {onRemove && (
         <button

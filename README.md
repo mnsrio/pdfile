@@ -50,13 +50,14 @@ The tabs at the top switch between the two modes and keep your files.
 
 #### In sequence
 
-Combine several PDFs into one file.
+Combine PDF, Word, Excel, PowerPoint and image files into one PDF. HTML, text, Markdown, CSV and EPUB files work too.
 
 ![Merge PDF](public/howto/merge.gif)
 
-1. Add two or more PDFs.
-2. Drag the cards into the order you want.
-3. Click **Merge PDFs**.
+1. Add two or more files, in any mix. Everything that is not a PDF is converted as it loads.
+2. In **Arrange files**, drag the cards into the order you want.
+3. To go further, open **Arrange pages**: all pages of all files are on one screen. Drag them into any order, or point at a page to rotate or delete it. The colour under a page shows which file it comes from. **Reset** brings everything back.
+4. Click **Merge into one PDF**.
 
 #### Alternating
 

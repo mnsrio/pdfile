@@ -42,7 +42,7 @@ export function PageTile({ pdf, pageIndex, rotation, selected, dimmed, label, ac
     selected ? 'border-primary bg-primary/5' : 'border-transparent',
   )
   return (
-    <div className="relative" style={accent ? { boxShadow: `inset 0 -4px 0 ${accent}`, borderRadius: '0.75rem' } : undefined}>
+    <div className="relative" style={accent ? { boxShadow: `0 4px 0 ${accent}`, borderRadius: '0.75rem' } : undefined}>
       {onToggle ? (
         <button
           type="button"
@@ -61,5 +61,8 @@ export function PageTile({ pdf, pageIndex, rotation, selected, dimmed, label, ac
     </div>
   )
 }
+
+/** `accent` colours, for telling groups of pages apart. */
+export const accentColors = ['#e5322d', '#2563eb', '#16a34a', '#d97706', '#9333ea', '#0891b2']
 
 export const pageGridClass = 'grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2'

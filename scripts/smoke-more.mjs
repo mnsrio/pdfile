@@ -43,6 +43,38 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   let r
   const zipNames = async (bytes) => Object.keys((await JSZip.loadAsync(bytes)).files).sort()
 
+  // Merge a mix of file types, page by page
+  {
+    const fx = (n) => ({ name: n, mimeType: '', buffer: readFileSync(`src/test/fixtures/${n}`) })
+    const tile = (i) => page.locator('main li [role=group]').nth(i)
+    await page.goto(`${BASE}/merge`)
+    await page.locator('input[type=file]').setInputFiles([await makePdf('mix', 3), fx('doc.docx'), fx('book.xlsx'), fx('deck.pptx'), fx('plain.jpg'), { name: 'pis.docx', mimeType: '', buffer: Buffer.from('nonsense') }])
+    await page.getByText('Səhifələri düz', { exact: true }).click({ timeout: 60000 })
+    check(await page.getByText('pis.docx').first().isVisible() && await page.getByRole('alert').count() === 1, 'merge mix: a broken file is reported, the rest load')
+    const total = await page.locator('main li [role=group]').count()
+    check((await tile(0).getAttribute('aria-label')) === '1: mix.pdf, Səhifə 1' && (await tile(total - 1).getAttribute('aria-label')).includes('plain.jpg'), `merge mix: every page of every file is shown in order (${total})`)
+    // Keep pages 1 and 3 of the PDF, turn page 1, then drag the Word page to the front.
+    await tile(1).hover(); await tile(1).getByRole('button', { name: 'Sil' }).click()
+    await tile(0).hover(); await tile(0).getByRole('button', { name: 'Fırlat' }).click()
+    const [from, to] = [await tile(2).boundingBox(), await tile(0).boundingBox()]
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2); await page.mouse.down()
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 }); await page.mouse.up()
+    await page.waitForFunction(() => document.querySelector('main li [role=group]')?.getAttribute('aria-label')?.includes('doc.docx'), null, { timeout: 5000 })
+    await page.getByText('Faylları düz', { exact: true }).click()
+    check(await page.getByText('Səhifələri dəyişmisiniz').isVisible(), 'merge mix: the files view says the pages were changed')
+    await page.getByRole('button', { name: 'Bir PDF-də birləşdir' }).click()
+    r = await finish(60000)
+    const txt = await pdfText(r.bytes)
+    const angles = (await PDFDocument.load(r.bytes)).getPages().slice(0, 3).map((p) => p.getRotation().angle)
+    check(r.name === 'mix-merged.pdf' && txt.length === total - 1 && txt[0].includes('Müqavilə') && txt[1] === 'page 1' && txt[2] === 'page 3' && angles.join() === '0,90,0', `merge mix: PDF, Word, Excel, PowerPoint and a photo in one PDF, pages as arranged (${txt.length}; ${angles})`)
+    // The other tab only takes PDFs: it gets the converted files.
+    await page.goto(`${BASE}/merge`)
+    await page.locator('input[type=file]').setInputFiles([fx('old.ppt'), fx('doc.docx')])
+    await page.locator('aside').waitFor({ timeout: 60000 })
+    await page.getByRole('link', { name: 'Növbə ilə' }).click()
+    check(await page.getByText('doc.pdf').first().waitFor({ timeout: 10000 }).then(() => true, () => false) && await page.getByRole('alert').count() === 0, 'merge mix: converted files move to the other tab')
+  }
+
   // Split by bookmarks
   const book = await outlinePdf('kitab.pdf', ['Intro', 'a', 'Chapter', 'b', 'c'], [['Giriş', 0], ['Fəsil 1: Başlanğıc', 2]])
   await page.goto(`${BASE}/split`)

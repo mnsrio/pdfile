@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PDFDocument, degrees } from 'pdf-lib'
-import { mergePdfs, organizePdf, splitPdf } from './organize'
+import { mergePages, organizePdf, splitPdf } from './organize'
 import { PdfError } from './errors'
 import { makePdf } from '@/test/fixtures'
 
@@ -11,13 +11,15 @@ const widths = async (b: Uint8Array) => (await load(b)).getPages().map((p) => Ma
 const tagged = (n: number, base = 100) =>
   makePdf(n, { sizes: Array.from({ length: n }, (_, i) => [base + i, 500] as [number, number]) })
 
-describe('mergePdfs', () => {
-  it('concatenates documents in the given order', async () => {
-    const out = await mergePdfs([await tagged(2, 100), await tagged(3, 200)])
-    expect(await widths(out)).toEqual([100, 101, 200, 201, 202])
+describe('mergePages', () => {
+  const page = (file: number, source: number, rotation: 0 | 90 = 0) => ({ file, source, rotation })
+  it('takes pages of several documents in any order, leaving some out', async () => {
+    const out = await mergePages([await tagged(2, 100), await tagged(3, 200)], [page(1, 2), page(0, 0), page(1, 0, 90), page(0, 1)])
+    expect(await widths(out)).toEqual([202, 100, 200, 101])
+    expect((await load(out)).getPages().map((p) => p.getRotation().angle)).toEqual([0, 0, 90, 0])
   })
-  it('throws PdfError("encrypted") naming nothing else when an input is encrypted', async () => {
-    await expect(mergePdfs([await makePdf(1), await makePdf(1, { encrypted: true })])).rejects.toBeInstanceOf(PdfError)
+  it('throws PdfError when an input is encrypted', async () => {
+    await expect(mergePages([await makePdf(1), await makePdf(1, { encrypted: true })], [page(0, 0), page(1, 0)])).rejects.toBeInstanceOf(PdfError)
   })
 })
 

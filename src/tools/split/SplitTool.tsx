@@ -3,7 +3,7 @@ import * as Comlink from 'comlink'
 import { useTranslation } from 'react-i18next'
 import { Scissors } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
-import { PageTile, pageGridClass } from '@/components/tool/PageTile'
+import { PageTile, pageGridClass, accentColors } from '@/components/tool/PageTile'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -19,7 +19,6 @@ import { runInWorker } from '@/lib/worker-client'
 import { outputName } from '@/lib/download'
 
 type Mode = 'ranges' | 'every' | 'single' | 'bookmarks' | 'size' | 'text' | 'half'
-const COLORS = ['#e5322d', '#2563eb', '#16a34a', '#d97706', '#9333ea', '#0891b2']
 const MB = 1024 * 1024
 
 export default function SplitTool() {
@@ -138,7 +137,7 @@ export default function SplitTool() {
               return (
                 <li key={i}>
                   <PageTile pdf={pdf} pageIndex={i} dimmed={g === undefined && parsed.ranges.length > 0}
-                    accent={g === undefined ? undefined : COLORS[g % COLORS.length]} />
+                    accent={g === undefined ? undefined : accentColors[g % accentColors.length]} />
                 </li>
               )
             })}
