@@ -387,7 +387,7 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   check(await shown('merge') && await howTo.evaluate(async (img) => { await img.decode(); return img.naturalWidth === 960 }), 'how-to: the GIF loads on a tool page')
   await hide.click()
   check(!(await howTo.isVisible()) && !(await shown('merge')) && await shown('split'), 'how-to: "do not show again" survives a reload and hides only that tool')
-  await page.goto(`${BASE}/merge`)
+  await shown('merge')
   const info = page.getByRole('button', { name: 'Bütün göstərişləri yenidən aç' })
   await info.click()
   check(await howTo.isVisible() && await shown('merge'), 'how-to: the info button brings them back')
@@ -396,7 +396,7 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   check(!(await howTo.isVisible()), 'how-to: out of the way once a file is open')
   await info.click()
   check(await howTo.isVisible() && await page.locator('aside').isVisible(), 'how-to: the info button shows it over the open file, which stays')
-  await page.goto(`${BASE}/`)
+  await shown('')
   await info.click()
   check(await howTo.isVisible(), 'how-to: the info button works on the home page')
 }
