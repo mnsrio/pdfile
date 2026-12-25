@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Search, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { cardKey, cards, groups, toolById, tools } from '@/tools/registry'
+import { HowTo, useHowTo } from '@/components/tool/HowTo'
 import { Input } from '@/components/ui/input'
 import { matches } from '@/lib/search'
 
@@ -28,6 +29,7 @@ export default function Home() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const q = query.trim()
+  const { asked } = useHowTo('home')
   // Search looks at single tools, not cards, so "excel" leads straight to the right tab.
   const found = q ? tools.filter((x) => matches(q, `${t(`tools.${x.id}.title`)} ${t(`tools.${x.id}.desc`)}`)) : []
   return (
@@ -44,6 +46,7 @@ export default function Home() {
             placeholder={t('home.searchHint')} aria-label={t('home.search')} />
         </div>
       </section>
+      {asked && <div className="mx-auto mb-10 max-w-2xl"><HowTo name="home" /></div>}
       {q ? (
         <section className="mb-10" aria-labelledby="found">
           <h2 id="found" role="status" className="mb-3 text-sm font-semibold text-muted-foreground">

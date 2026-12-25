@@ -1,23 +1,25 @@
 // README screenshots and GIFs from the production build (`npm run build` first).
-// Usage: node scripts/screenshots.mjs [tool-path ...]   → docs/images/*.webp, docs/images/*.gif
+// Usage: node scripts/screenshots.mjs [tool-path ...]   → docs/images/*.webp; gif:<name> → public/howto/*.gif (also shown on the site)
 import { spawn, execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
+import { PDFDocument, rgb } from 'pdf-lib'
 import { demoFiles } from './demo-assets.mjs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const PORT = 4183
 const BASE = `http://localhost:${PORT}/pdfile`
 const OUT = 'docs/images'
+const HOWTO = 'public/howto'
 const tmp = mkdtempSync(join(tmpdir(), 'pdfile-shots-'))
 mkdirSync(OUT, { recursive: true })
 const only = process.argv.slice(2)
+const HOWTOS = ['file-to-pdf', 'pdf-to-file', ...[...readFileSync('src/tools/registry.ts', 'utf8').matchAll(/path: '([\w-]+)'/g)].map((m) => m[1])]
 
 const f = await demoFiles(tmp)
 const VIEW = { width: 1280, height: 860 }
-const GIF_TOOLS = ['merge', 'organize', 'file-to-pdf', 'edit', 'compress', 'redact', 'sign', 'workflow', 'compare']
 
 /** Waits until thumbnails and lazy work settle. */
 async function settle(page, ms = 1200) {
@@ -46,6 +48,12 @@ async function drag(page, x1, y1, x2, y2, steps = 8) {
   await page.mouse.down()
   await page.mouse.move(b.x + x2 * b.width, b.y + y2 * b.height, { steps })
   await page.mouse.up()
+}
+
+/** English, with the how-tos off: they would show themselves inside their own recordings. */
+function quiet(names) {
+  localStorage.setItem('lang', 'en')
+  localStorage.setItem('pdfile-howto-hidden', JSON.stringify(names))
 }
 
 // ---- GIF helpers ----
@@ -99,6 +107,21 @@ async function choose(page, files) {
 const scroll = async (page, by) => { for (let i = 0; i < 20; i++) { await page.mouse.wheel(0, by / 20); await page.waitForTimeout(40) } }
 const done = (page) => page.getByRole('heading', { name: 'Done!' }).waitFor({ timeout: 90000 })
 
+/** The report with a password, made with the Protect tool. */
+async function protectedCopy(browser) {
+  const ctx = await browser.newContext({ acceptDownloads: true })
+  await ctx.addInitScript(() => localStorage.setItem('lang', 'en'))
+  const page = await ctx.newPage()
+  await page.goto(`${BASE}/protect`)
+  await upload([f.report])(page)
+  await page.getByLabel('Password', { exact: true }).fill('northwind-2026')
+  await page.getByLabel('Repeat password').fill('northwind-2026')
+  await page.locator('aside').getByRole('button', { name: 'Protect PDF' }).click()
+  const bytes = await finish(page)
+  await ctx.close()
+  return bytes
+}
+
 /** A browser window in the site's red and blush tones, 960x660, with a see-through 896x560 screen at 32,68. */
 async function gifFrame(browser) {
   const page = await browser.newPage({ viewport: { width: 960, height: 660 } })
@@ -118,35 +141,7 @@ async function gifFrame(browser) {
 
 // [path, setup, { gif }] — setup leaves the page in the state worth showing.
 const SHOTS = [
-  // Pages
-  ['merge', upload([f.report, f.reportV2, f.form])],
-  ['split', upload([f.report])],
-  ['alternate-mix', upload([f.report, f.reportV2])],
-  ['pages-per-sheet', upload([f.report])],
-  ['organize', async (p) => { await upload([f.report])(p); await p.getByRole('checkbox', { name: 'Page 3' }).click(); await p.getByRole('checkbox', { name: 'Page 4' }).click() }],
-  // Optimize & repair
-  ['compress', upload([f.report])],
-  ['ocr', upload([f.scanned])],
-  ['repair', upload([f.report])],
-  ['pdf-to-pdfa', upload([f.report])],
   // Create & convert to PDF
-  ['image-to-pdf', upload([f.landscape, f.sunset, f.scanPhoto]), { output: 'Convert to PDF' }],
-  ['scan', async (p) => { await upload([f.scanPhoto])(p); await p.getByRole('radio', { name: 'Grayscale' }).check({ force: true }) }, { output: 'Create PDF' }],
-  ['create-pdf', async (p) => {
-    const ed = p.getByRole('textbox', { name: 'Document text' })
-    await ed.click()
-    await p.keyboard.type('Weekly update')
-    await click(p, 'button', 'Heading')
-    await p.keyboard.press('End'); await p.keyboard.press('Enter')
-    await click(p, 'button', 'Normal text')
-    await p.keyboard.type('This week we finished the new editor and fixed twelve bugs. ')
-    await p.keyboard.press('Enter')
-    await click(p, 'button', 'Bulleted list')
-    await p.keyboard.type('Editor ready for testing'); await p.keyboard.press('Enter')
-    await p.keyboard.type('Docs updated'); await p.keyboard.press('Enter')
-    await p.keyboard.type('Release next Monday')
-  }],
-  ['file-to-pdf', upload([f.docx, f.xlsx, f.pptx, f.markdown])],
   ['text-to-pdf', upload([f.markdown]), { output: 'Convert to PDF' }],
   ['html-to-pdf', upload([f.html]), { output: 'Convert to PDF' }],
   ['word-to-pdf', upload([f.docx]), { output: 'Convert to PDF' }],
@@ -154,8 +149,6 @@ const SHOTS = [
   ['powerpoint-to-pdf', upload([f.pptx]), { output: 'Convert to PDF', outPage: 2 }],
   ['epub-to-pdf', upload([f.epub]), { output: 'Convert to PDF' }],
   // Convert from PDF
-  ['pdf-to-image', upload([f.report])],
-  ['extract-images', upload([f.report])],
   ['pdf-to-word', upload([f.report])],
   ['pdf-to-excel', upload([f.report])],
   ['pdf-to-powerpoint', upload([f.report])],
@@ -163,52 +156,6 @@ const SHOTS = [
   ['pdf-to-epub', upload([f.report])],
   ['pdf-to-csv', upload([f.report])],
   ['pdf-to-text', upload([f.report])],
-  // Edit
-  ['edit', async (p) => {
-    await upload([f.report])(p); await next(p, 1)
-    await click(p, 'button', 'Highlight'); await drag(p, 0.09, 0.135, 0.92, 0.205)
-    await click(p, 'button', 'Rectangle'); await drag(p, 0.09, 0.405, 0.6, 0.44)
-  }],
-  ['crop', upload([f.report])],
-  ['page-numbers', upload([f.report])],
-  ['watermark', upload([f.report])],
-  ['flatten', upload([f.form])],
-  // Forms & signing
-  ['forms', upload([f.form])],
-  ['create-form', upload([f.report])],
-  ['sign', async (p) => {
-    await upload([f.report])(p); await next(p, 1)
-    await p.getByRole('radio', { name: 'Type' }).evaluate((el) => el.click())
-    await p.getByLabel('Your name').fill('Maria Lopez')
-    await click(p, 'button', 'Use this signature')
-  }],
-  // Security & privacy
-  ['protect', upload([f.report])],
-  ['unlock', upload([() => f.locked])],
-  ['redact', async (p) => {
-    await upload([f.report])(p)
-    await click(p, 'button', 'Find and mark')
-    await p.getByText(/Marked areas: [1-9]/).waitFor()
-  }],
-  ['redaction-check', upload([f.report])],
-  ['privacy-check', upload([f.report])],
-  ['metadata', upload([f.report])],
-  // Analyze & automate
-  ['compare', async (p) => {
-    await upload([f.report, f.reportV2])(p)
-    await click(p, 'button', 'Compare')
-    await p.getByRole('heading', { name: 'Done!' }).waitFor({ timeout: 60000 })
-  }],
-  ['size-analyzer', upload([f.report])],
-  ['workflow', async (p) => {
-    await p.evaluate(() => localStorage.removeItem('pdfile-workflow')); await p.reload()
-    await upload([f.report, f.reportV2])(p)
-    for (const op of ['pageNumbers', 'watermark', 'compress']) {
-      await p.getByLabel('Add', { exact: true }).selectOption(op)
-      await p.getByRole('button', { name: 'Add', exact: true }).click()
-    }
-    await p.getByLabel('Watermark text').fill('DRAFT')
-  }],
 ]
 
 const server = spawn('node_modules/.bin/vite', ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' })
@@ -224,7 +171,7 @@ const browser = await chromium.launch({ env: { ...process.env, LANG: 'C.UTF-8', 
 const failed = []
 try {
   const ctx = await browser.newContext({ viewport: VIEW, deviceScaleFactor: 2, colorScheme: 'light', acceptDownloads: true })
-  await ctx.addInitScript(() => localStorage.setItem('lang', 'en'))
+  await ctx.addInitScript(quiet, HOWTOS)
   const page = await ctx.newPage()
   page.setDefaultTimeout(30000)
 
@@ -235,19 +182,8 @@ try {
     await page.screenshot({ path: join(tmp, 'home.png') })
     toWebp(join(tmp, 'home.png'), join(OUT, 'home.webp'))
   }
-  // An encrypted copy of the report, made with the Protect tool, for the Unlock screenshot.
-  if (run.some(([p]) => p === 'unlock')) {
-    await page.goto(`${BASE}/protect`)
-    await upload([f.report])(page)
-    await page.getByLabel('Password', { exact: true }).fill('northwind-2026')
-    await page.getByLabel('Repeat password').fill('northwind-2026')
-    await click(page, 'button', 'Protect PDF')
-    const r = await finish(page)
-    f.locked = { name: 'annual-report-protected.pdf', mimeType: 'application/pdf', buffer: r }
-  }
   for (const [path, setup, opts = {}] of run) {
     try {
-      if (GIF_TOOLS.includes(path) && !only.includes(path)) continue // the README shows the GIF instead
       await page.goto(`${BASE}/${path}`)
       await setup(page)
       await settle(page)
@@ -281,7 +217,82 @@ try {
 
   // GIFs: short recorded walkthroughs with a visible pointer, framed in the site's own colours.
   const FRAME = await gifFrame(browser)
+  const file = (name, buffer) => ({ name, mimeType: 'application/pdf', buffer: Buffer.from(buffer) })
+  f.locked = file('annual-report-protected.pdf', await protectedCopy(browser))
+  const doc = await PDFDocument.load(f.report.buffer)
+  // The end of the file, with the table of its objects, is cut off.
+  const plain = Buffer.from(await doc.save({ useObjectStreams: false }))
+  const broken = file('damaged-report.pdf', plain.subarray(0, plain.lastIndexOf('xref\n0 ')))
+  // The e-mail and the bank account on the contacts page, only hidden under black boxes.
+  for (const y of [660, 600]) doc.getPage(5).drawRectangle({ x: 214, y: y - 5, width: 200, height: 18, color: rgb(0, 0, 0) })
+  const covered = file('badly-redacted.pdf', await doc.save())
+  const paper = await PDFDocument.create()
+  const sheet = paper.addPage([595, 420])
+  sheet.drawText('Workshop registration', { x: 50, y: 350, size: 24 })
+  sheet.drawText('Full name', { x: 50, y: 285, size: 13 })
+  sheet.drawText('Send me news', { x: 78, y: 225, size: 13 })
+  const blank = file('registration.pdf', await paper.save())
   const open = async (p, path) => { await p.goto(`${BASE}/${path}`); await p.waitForTimeout(700) }
+  /** Upload, a few clicks, the main button, done. */
+  const flow = (path, files, button, steps = async () => {}) => [path, async (p) => {
+    await open(p, path)
+    await choose(p, typeof files === 'function' ? files() : files); await p.waitForTimeout(900)
+    await steps(p)
+    if (button) { await tap(p, p.locator('aside').getByRole('button', { name: button, exact: true })); await done(p) }
+  }]
+  const radio = (p, name) => tap(p, p.locator('label').filter({ has: p.getByRole('radio', { name }) }))
+  const fill = async (p, label, text) => { await tap(p, p.getByLabel(label, { exact: true })); await p.keyboard.press('Control+A'); await p.keyboard.type(text, { delay: 90 }) }
+  const wait = (p) => p.waitForTimeout(900)
+  const simple = [
+    flow('alternate-mix', [f.report, f.reportV2], 'Mix', async (p) => { await tap(p, p.getByRole('switch')); await wait(p) }),
+    flow('split', [f.report], 'Split PDF', async (p) => { await fill(p, 'Ranges (each becomes a file)', '1-2, 3-6'); await wait(p) }),
+    flow('crop', [f.report], 'Crop PDF', async (p) => { for (const side of ['Top', 'Bottom']) await fill(p, `${side} (mm)`, '25'); await wait(p) }),
+    flow('pages-per-sheet', [f.report], 'Arrange on sheets', async (p) => { await radio(p, '4'); await wait(p) }),
+    flow('image-to-pdf', [f.landscape, f.sunset, f.scanPhoto], 'Convert to PDF', async (p) => { await radio(p, 'Large'); await wait(p) }),
+    ['scan', async (p) => {
+      await open(p, 'scan')
+      await glide(p, p.getByRole('button', { name: 'Take or choose photos' }))
+      const [chooser] = await Promise.all([p.waitForEvent('filechooser'), press(p)])
+      await chooser.setFiles([f.scanPhoto]); await p.locator('aside').waitFor(); await wait(p)
+      await radio(p, 'Black & white'); await wait(p)
+      await tap(p, p.getByRole('button', { name: 'Create PDF' })); await done(p)
+    }],
+    flow('pdf-to-image', [f.report], 'Convert to images', async (p) => { await radio(p, 'PNG'); await wait(p) }),
+    flow('extract-images', [f.report], 'Extract images'),
+    ['create-pdf', async (p) => {
+      await open(p, 'create-pdf')
+      await tap(p, p.getByRole('textbox', { name: 'Document text' }))
+      await tap(p, p.getByRole('button', { name: 'Heading', exact: true }))
+      await p.keyboard.type('Weekly update', { delay: 60 }); await p.keyboard.press('Enter')
+      await tap(p, p.getByRole('button', { name: 'Normal text' }))
+      await p.keyboard.type('We finished the new editor.', { delay: 40 }); await p.keyboard.press('Enter')
+      await tap(p, p.getByRole('button', { name: 'Bulleted list' }))
+      await p.keyboard.type('Release next Monday', { delay: 40 }); await p.waitForTimeout(500)
+      await tap(p, p.getByRole('button', { name: 'Create PDF and download' })); await done(p)
+    }],
+    flow('pdf-to-pdfa', [f.report], 'Convert to PDF/A'),
+    flow('forms', [f.form], 'Fill and download', async (p) => {
+      await tap(p, p.getByLabel('email', { exact: true })); await p.keyboard.type('alex@example.com', { delay: 80 }); await wait(p)
+    }),
+    flow('create-form', [blank], 'Create form and download', async (p) => {
+      await drag(p, 0.24, 0.27, 0.7, 0.345, 25); await p.waitForTimeout(500)
+      await radio(p, 'Checkbox'); await drag(p, 0.082, 0.42, 0.116, 0.47, 25); await wait(p)
+    }),
+    flow('page-numbers', [f.report], 'Add page numbers', async (p) => { await tap(p, p.getByLabel('Format', { exact: true })); await p.keyboard.press('Escape'); await p.getByLabel('Format', { exact: true }).selectOption({ index: 3 }); await wait(p) }),
+    flow('watermark', [f.report], 'Add watermark', async (p) => { await radio(p, 'Tiled'); await wait(p) }),
+    flow('protect', [f.report], 'Protect PDF', async (p) => { for (const l of ['Password', 'Repeat password']) await fill(p, l, 'northwind-2026') }),
+    flow('unlock', () => [f.locked], 'Remove password', async (p) => { await fill(p, 'Password', 'northwind-2026') }),
+    flow('redaction-check', [covered], null, async (p) => {
+      await p.getByText('Under a black box').first().waitFor(); await p.waitForTimeout(1800)
+      await tap(p, p.getByRole('button', { name: 'Remove hidden text and download' })); await done(p)
+    }),
+    flow('privacy-check', [f.report], 'Clean and download', wait),
+    flow('metadata', [f.report], 'Save', async (p) => { await fill(p, 'Author', 'Maria Lopez'); await wait(p) }),
+    flow('size-analyzer', [f.scanned], null, wait),
+    flow('ocr', [f.scanned], 'Run OCR', async (p) => { await wait(p) }),
+    flow('repair', [broken], 'Repair'),
+    flow('flatten', [f.form], 'Flatten'),
+  ]
   const GIFS = [
     ['home', async (p) => {
       await open(p, '')
@@ -340,6 +351,7 @@ try {
       await done(p); await p.waitForTimeout(1000)
       await tap(p, p.getByRole('link', { name: 'Size analysis' })); await p.waitForTimeout(1500)
     }],
+    ...simple,
     ['redact', async (p) => {
       await open(p, 'redact')
       await choose(p, [f.report]); await p.waitForTimeout(800)
@@ -382,21 +394,21 @@ try {
       await tap(p, p.locator('label').filter({ has: p.getByRole('radio', { name: 'Side by side' }) })); await p.waitForTimeout(1200)
     }],
   ]
-  for (const [name, flow] of only.length ? GIFS.filter(([n]) => only.includes(`gif:${n}`)) : GIFS) {
+  for (const [name, play] of only.length ? GIFS.filter(([n]) => only.includes(`gif:${n}`)) : GIFS) {
     const vdir = join(tmp, `video-${name}`)
     const vctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, recordVideo: { dir: vdir, size: { width: 1280, height: 800 } }, acceptDownloads: true })
-    await vctx.addInitScript(() => localStorage.setItem('lang', 'en'))
+    await vctx.addInitScript(quiet, HOWTOS)
     await vctx.addInitScript(pointer)
     const vp = await vctx.newPage()
     vp.setDefaultTimeout(30000)
     try {
-      await flow(vp)
+      await play(vp)
       await vp.waitForTimeout(1800) // hold the last frame
       const video = await vp.video().path()
       await vctx.close()
       // The frame has a transparent window: the video goes under it, so its corners come out rounded.
       execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '0.8', '-i', video, '-i', FRAME, '-filter_complex',
-        '[0]fps=10,scale=896:560:flags=lanczos,pad=960:660:32:68[v];[v][1]overlay,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', join(OUT, `${name}.gif`)])
+        '[0]fps=8,scale=896:560:flags=lanczos,pad=960:660:32:68[v];[v][1]overlay,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', join(HOWTO, `${name}.gif`)])
       console.log(`✓ gif ${name}`)
     } catch (e) {
       await vctx.close().catch(() => {})

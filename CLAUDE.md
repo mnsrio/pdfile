@@ -17,4 +17,5 @@ istifadəçinin kompüterindən çıxmır.
   `docs/superpowers/plans/2026-12-10-phases3-7-record.md`. HEIC üçün libheif (LGPL)
   istisnadır: ayrıca, lazım olanda yüklənən fayldır. Yoxlama: `npm test`,
   `npm run build`, `npm run smoke` (tez: `node scripts/smoke-dev.mjs`), UI auditi: build-dən sonra `npm run audit:ui` (~25 dəq; `-- merge ocr` yalnız o alətlər). README (ingiliscə) şəkil və
-  GIF-ləri: build-dən sonra `node scripts/screenshots.mjs` → `docs/images/`.
+  GIF-ləri: build-dən sonra `node scripts/screenshots.mjs` → `docs/images/` (şəkillər) və
+  `public/howto/` (GIF-lər; saytda da how-to kimi göstərilir, yeni alətə biri mütləqdir: `src/lib/howto.ts`).

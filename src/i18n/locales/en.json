@@ -959,5 +959,11 @@
     "saved": "Steps are remembered in this browser (passwords are not).",
     "action": "Run workflow",
     "done": "{{steps}} steps applied to {{files}} files."
+  },
+  "howTo": {
+    "title": "How it works",
+    "alt": "Animation that shows how the tool works",
+    "hide": "Don’t show again",
+    "openAll": "Open all how-tos again"
   }
 }

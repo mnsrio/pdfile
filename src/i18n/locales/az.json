@@ -959,5 +959,11 @@
     "saved": "Addımlar bu brauzerdə yadda qalır (parol saxlanmır).",
     "action": "İş axınını işə sal",
     "done": "{{files}} fayla {{steps}} addım tətbiq olundu."
+  },
+  "howTo": {
+    "title": "Necə işləyir?",
+    "alt": "Alətin necə işlədiyini göstərən animasiya",
+    "hide": "Bir də göstərmə",
+    "openAll": "Bütün göstərişləri yenidən aç"
   }
 }

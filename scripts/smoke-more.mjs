@@ -379,4 +379,24 @@ export async function moreChecks({ page, check, finish, makePdf, pageCount, pdfT
   const wfZip = await JSZip.loadAsync(r.bytes)
   const wf1 = (await pdfText(await wfZip.file('wf1-processed.pdf').async('uint8array'))).join(' | ')
   check(Object.keys(wfZip.files).length === 2 && /NÜSXƏ/.test(wf1) && /\b2\b/.test(wf1.split(' | ')[1]), `workflow: numbers and watermark on every file (${wf1})`)
+
+  // How-tos: shown next to the upload box, hidden one by one, all back with the info button
+  const howTo = page.getByRole('img', { name: 'Alətin necə işlədiyini göstərən animasiya' })
+  const hide = page.getByRole('button', { name: 'Bir də göstərmə' })
+  const shown = async (path) => { await page.goto(`${BASE}/${path}`); await page.locator('main h1').waitFor(); return howTo.isVisible() }
+  check(await shown('merge') && await howTo.evaluate(async (img) => { await img.decode(); return img.naturalWidth === 960 }), 'how-to: the GIF loads on a tool page')
+  await hide.click()
+  check(!(await howTo.isVisible()) && !(await shown('merge')) && await shown('split'), 'how-to: "do not show again" survives a reload and hides only that tool')
+  await page.goto(`${BASE}/merge`)
+  const info = page.getByRole('button', { name: 'Bütün göstərişləri yenidən aç' })
+  await info.click()
+  check(await howTo.isVisible() && await shown('merge'), 'how-to: the info button brings them back')
+  await page.locator('input[type=file]').setInputFiles([await makePdf('h1', 1)])
+  await page.locator('aside').waitFor()
+  check(!(await howTo.isVisible()), 'how-to: out of the way once a file is open')
+  await info.click()
+  check(await howTo.isVisible() && await page.locator('aside').isVisible(), 'how-to: the info button shows it over the open file, which stays')
+  await page.goto(`${BASE}/`)
+  await info.click()
+  check(await howTo.isVisible(), 'how-to: the info button works on the home page')
 }

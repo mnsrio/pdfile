@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Bold, FileDown, Heading1, Heading2, ImagePlus, Italic, List, ListOrdered, Pilcrow, Underline } from 'lucide-react'
+import { HowTo, useHowTo } from '@/components/tool/HowTo'
 import { ResultPanel } from '@/components/tool/ResultPanel'
 import { ProcessingOverlay } from '@/components/tool/ProcessingOverlay'
 import { JobError } from '@/components/tool/Alerts'
@@ -17,6 +18,7 @@ const DRAFT = 'pdfile-create-draft'
 export default function CreatePdfTool() {
   const { t } = useTranslation()
   const job = useJob()
+  const { visible } = useHowTo('create-pdf')
   const editor = useRef<HTMLDivElement>(null)
   const picker = useRef<HTMLInputElement>(null)
   const [empty, setEmpty] = useState(true)
@@ -68,6 +70,7 @@ export default function CreatePdfTool() {
         <h1 className="text-3xl font-bold tracking-tight">{t('tools.createPdf.title')}</h1>
         <p className="mt-2 text-muted-foreground">{t('tools.createPdf.desc')}</p>
       </div>
+      {visible && <div className="mx-auto mb-6 max-w-xl"><HowTo name="create-pdf" /></div>}
       {job.state.status === 'done' ? (
         <ResultPanel results={job.state.results} zipName={job.state.zipName} note={job.state.note} onReset={job.reset} />
       ) : (

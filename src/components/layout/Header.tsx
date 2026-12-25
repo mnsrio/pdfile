@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Info } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { howToStore } from '@/lib/howto'
 import { Logo } from './Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
@@ -15,6 +18,7 @@ export function Header() {
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <ThemeToggle />
+          <Button variant="ghost" size="icon" onClick={howToStore.openAll} aria-label={t('howTo.openAll')} title={t('howTo.openAll')}><Info /></Button>
         </div>
       </div>
     </header>
