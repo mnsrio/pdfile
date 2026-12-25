@@ -13,6 +13,7 @@ type ShellFiles = Pick<FileSet, 'errors' | 'loading' | 'add' | 'reset'> & { file
 import type { Job } from '@/hooks/useJob'
 import { isMobileViewport, sizeWarning } from '@/lib/limits'
 import { howToName } from '@/lib/howto'
+import { asPdf } from '@/lib/files'
 import { cn, formatBytes } from '@/lib/utils'
 import { Progress } from '@/components/ui/progress'
 
@@ -53,8 +54,8 @@ export function ToolShell({ toolId, multiple, accept = 'pdf', files, job, worksp
   useEffect(() => { const f = takeHandover(); if (f.length) void add(f) }, [add])
   // After a job, go on with its result if it is a PDF; otherwise with the original files.
   const handover = () => {
-    const done = state.status === 'done' && accept === 'pdf' && state.results.length > 0 && state.results.every((r) => /\.pdf$/i.test(r.name))
-    return done ? state.results.map((r) => new File([r.data as BlobPart], r.name, { type: 'application/pdf' })) : files.files.map((f) => f.file)
+    const done = state.status === 'done' && (accept === 'pdf' || accept === 'any') && state.results.length > 0 && state.results.every((r) => /\.pdf$/i.test(r.name))
+    return done ? state.results.map((r) => new File([r.data as BlobPart], r.name, { type: 'application/pdf' })) : files.files.map((f) => (accept === 'any' ? asPdf(f) : f.file))
   }
 
   const header = (

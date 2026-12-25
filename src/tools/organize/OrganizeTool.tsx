@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FileOutput, FilePlus, LayoutGrid, RotateCcw, RotateCw, Trash2 } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
 import { SortableGrid } from '@/components/tool/SortableGrid'
+import { IconBtn } from '@/components/tool/IconBtn'
 import { PageTile } from '@/components/tool/PageTile'
 import { Alert } from '@/components/tool/Alerts'
 import { Button } from '@/components/ui/button'
@@ -22,22 +23,6 @@ let keySeq = 0
 const nextKey = () => `k${keySeq++}`
 const toOps = (items: Item[]): PageOp[] => items.map(({ source, rotation }) => ({ source, rotation }))
 const initial = (n: number): Item[] => Array.from({ length: n }, (_, i) => ({ key: nextKey(), source: i, rotation: 0 }))
-
-function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      title={label}
-      aria-label={label}
-      onClick={onClick}
-      onPointerDown={(e) => e.stopPropagation()}
-      onKeyDown={(e) => e.stopPropagation()}
-      className="rounded-md bg-background/95 p-1.5 shadow ring-1 ring-border hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
-    >
-      {children}
-    </button>
-  )
-}
 
 /** Reorder, rotate, delete and extract pages. Also opens at /remove-pages, /extract-pages and /rotate. */
 export default function OrganizeTool() {

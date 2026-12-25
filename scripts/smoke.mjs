@@ -82,7 +82,7 @@ try {
   // Merge (deep link)
   await page.goto(`${BASE}/merge`)
   await page.locator('input[type=file]').setInputFiles([a, b])
-  await page.getByRole('button', { name: 'PDF-ləri birləşdir' }).click()
+  await page.getByRole('button', { name: 'Bir PDF-də birləşdir' }).click()
   let r = await finish()
   check(r.name === 'Müqavilə_ŞİRKƏT-merged.pdf', `merge filename keeps Azerbaijani letters (${r.name})`)
   check((await pageCount(r.bytes)) === 5, 'merge produces 5 pages')
@@ -169,10 +169,10 @@ try {
   // Cancel works and the tool stays usable
   await page.goto(`${BASE}/merge`)
   await page.locator('input[type=file]').setInputFiles([a, b])
-  await page.getByRole('button', { name: 'PDF-ləri birləşdir' }).click()
+  await page.getByRole('button', { name: 'Bir PDF-də birləşdir' }).click()
   // The job may finish before we can click; either outcome must leave a usable page.
   await page.getByRole('button', { name: 'Ləğv et' }).click({ timeout: 2000 }).catch(() => {})
-  check(await page.getByRole('button', { name: 'PDF-ləri birləşdir' }).isVisible() || await page.getByRole('heading', { name: 'Hazırdır!' }).isVisible(), 'cancel returns to the tool')
+  check(await page.getByRole('button', { name: 'Bir PDF-də birləşdir' }).isVisible() || await page.getByRole('heading', { name: 'Hazırdır!' }).isVisible(), 'cancel returns to the tool')
 
   // ---- Phase 2: convert tools ----
   const fx = (n, type) => ({ name: n, mimeType: type, buffer: readFileSync(`src/test/fixtures/${n}`) })
@@ -620,7 +620,7 @@ try {
   await ctx.setOffline(true)
   await page.goto(`${BASE}/merge`)
   await page.locator('input[type=file]').setInputFiles([a, b])
-  await page.getByRole('button', { name: 'PDF-ləri birləşdir' }).click()
+  await page.getByRole('button', { name: 'Bir PDF-də birləşdir' }).click()
   r = await finish()
   check((await pageCount(r.bytes)) === 5, 'offline: merge works with the network off')
   await page.goto(`${BASE}/ocr`)

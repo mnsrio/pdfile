@@ -24,7 +24,7 @@
   "cards": {
     "merge": {
       "title": "Birləşdir",
-      "desc": "Bir neçə PDF-i ardıcıl birləşdirin və ya ön və arxa üzləri növbə ilə qarışdırın."
+      "desc": "PDF, Word, Excel, PowerPoint və şəkilləri bir PDF-də birləşdirin və ya ön və arxa üzləri növbə ilə qarışdırın."
     },
     "pdfToFile": {
       "title": "PDF → Fayl",
@@ -87,7 +87,7 @@
   "tools": {
     "merge": {
       "title": "Birləşdir",
-      "desc": "Bir neçə PDF-i istədiyiniz sırada bir fayla birləşdirin."
+      "desc": "PDF, Word, Excel, PowerPoint və şəkilləri bir PDF-də birləşdirin, səhifələri istədiyiniz kimi düzün."
     },
     "split": {
       "title": "Böl",
@@ -336,8 +336,12 @@
     "large": "Fayl çox böyükdür ({{size}}, {{pages}} səhifə). Emal yavaş ola bilər və cihazın yaddaşı çatmaya bilər."
   },
   "merge": {
-    "action": "PDF-ləri birləşdir",
-    "minFiles": "Birləşdirmək üçün ən azı 2 fayl seçin."
+    "action": "Bir PDF-də birləşdir",
+    "minFiles": "Birləşdirmək üçün ən azı 2 fayl seçin.",
+    "view": "Düzmək",
+    "files": "Faylları düz",
+    "pages": "Səhifələri düz",
+    "edited": "Səhifələri dəyişmisiniz. PDF «Səhifələri düz» görünüşündəki kimi olacaq."
   },
   "split": {
     "action": "PDF-i böl",

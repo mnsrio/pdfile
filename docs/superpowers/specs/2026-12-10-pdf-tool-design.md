@@ -50,7 +50,7 @@ Niyə:
 
 | Qrup | Alət | Qeyd |
 |---|---|---|
-| Təşkil | Birləşdir (Merge) | bir neçə PDF, sıranı dəyişmək |
+| Təşkil | Birləşdir (Merge) | PDF, Word, Excel, PowerPoint və şəkillər qarışıq; faylların və ya bütün səhifələrin sırasını dəyişmək, səhifəni fırlatmaq, silmək |
 | | Böl (Split) | aralıqlara görə, hər N səhifədən, hər səhifə ayrıca |
 | | Səhifələri sil | miniatürlərdən seçmək |
 | | Səhifələri çıxar | seçilənlərdən yeni PDF |

@@ -4,8 +4,8 @@ import { FilePlus2, Upload } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-export type Accept = 'pdf' | 'image' | 'docx' | 'xlsx' | 'pptx' | 'html' | 'text' | 'epub' | 'document'
-const TYPES: Record<Exclude<Accept, 'document'>, Record<string, string[]>> = {
+export type Accept = 'pdf' | 'image' | 'docx' | 'xlsx' | 'pptx' | 'html' | 'text' | 'epub' | 'document' | 'any'
+const TYPES: Record<Exclude<Accept, 'document' | 'any'>, Record<string, string[]>> = {
   pdf: { 'application/pdf': ['.pdf'] },
   image: {
     'image/jpeg': ['.jpg', '.jpeg', '.jfif', '.jpe', '.pjpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'],
@@ -21,8 +21,9 @@ const TYPES: Record<Exclude<Accept, 'document'>, Record<string, string[]>> = {
   epub: { 'application/epub+zip': ['.epub'] },
   text: { 'text/plain': ['.txt', '.text'], 'text/markdown': ['.md', '.markdown'], 'text/csv': ['.csv'], 'text/tab-separated-values': ['.tsv'] },
 }
-const ACCEPT: Record<Accept, Record<string, string[]>> = { ...TYPES, document: { ...TYPES.docx, ...TYPES.xlsx, ...TYPES.pptx, ...TYPES.html, ...TYPES.text, ...TYPES.epub } }
-const LABEL: Record<Accept, string> = { pdf: '', image: '', document: '', docx: 'Word (.docx, .doc)', xlsx: 'Excel (.xlsx, .xls)', pptx: 'PowerPoint (.pptx, .ppt)', html: 'HTML (.html)', text: 'TXT, Markdown (.md), CSV', epub: 'EPUB (.epub)' }
+const DOCUMENT = { ...TYPES.docx, ...TYPES.xlsx, ...TYPES.pptx, ...TYPES.html, ...TYPES.text, ...TYPES.epub }
+const ACCEPT: Record<Accept, Record<string, string[]>> = { ...TYPES, document: DOCUMENT, any: { ...TYPES.pdf, ...DOCUMENT, ...TYPES.image } }
+const LABEL: Record<Accept, string> = { pdf: '', image: '', document: '', any: '', docx: 'Word (.docx, .doc)', xlsx: 'Excel (.xlsx, .xls)', pptx: 'PowerPoint (.pptx, .ppt)', html: 'HTML (.html)', text: 'TXT, Markdown (.md), CSV', epub: 'EPUB (.epub)' }
 
 interface Props {
   accept?: Accept
@@ -68,7 +69,7 @@ export function FileDropzone({ accept = 'pdf', multiple, onFiles, compact, disab
       ) : (
         <>
           <span className={cn('inline-flex h-12 items-center rounded-md bg-primary px-8 text-base font-medium text-primary-foreground')}>
-            {accept === 'image' ? t('common.selectImages') : accept === 'document' ? t('common.selectDocuments') : accept !== 'pdf' ? t('common.selectFiles', { type: LABEL[accept] }) : multiple ? t('common.selectPdfs') : t('common.selectPdf')}
+            {accept === 'image' ? t('common.selectImages') : accept === 'document' || accept === 'any' ? t('common.selectDocuments') : accept !== 'pdf' ? t('common.selectFiles', { type: LABEL[accept] }) : multiple ? t('common.selectPdfs') : t('common.selectPdf')}
           </span>
           <p className="text-sm text-muted-foreground">{t('common.orDrop')}</p>
         </>

@@ -38,6 +38,9 @@ export async function loadPdfFiles(files: File[]): Promise<{ loaded: LoadedPdf[]
   return { loaded, errors }
 }
 
+/** The loaded PDF as a file; differs from `file` when that was a Word file, an image and so on. */
+export const asPdf = (f: InputFile) => (/\.pdf$/i.test(f.file.name) ? f.file : new File([f.bytes as BlobPart], f.file.name.replace(/\.[^.]+$/, '') + '.pdf', { type: 'application/pdf' }))
+
 export const disposePdf = (pdf: LoadedPdf) => releaseThumbnails(pdf.id)
 
 /** Loader for the Unlock tool: accepts only encrypted PDFs, with or without an open password. */
