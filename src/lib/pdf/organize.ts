@@ -34,24 +34,6 @@ export async function splitPdf(bytes: Uint8Array, ranges: PageRange[]): Promise<
   return results
 }
 
-export async function extractPages(bytes: Uint8Array, indices: number[]): Promise<Uint8Array> {
-  if (indices.length === 0) throw new PdfError('empty')
-  const src = await loadPdf(bytes)
-  const out = await PDFDocument.create()
-  await copyInto(out, src, indices)
-  return save(out)
-}
-
-export async function removePages(bytes: Uint8Array, indices: number[]): Promise<Uint8Array> {
-  const src = await loadPdf(bytes)
-  const drop = new Set(indices)
-  const keep = src.getPageIndices().filter((i) => !drop.has(i))
-  if (keep.length === 0) throw new PdfError('empty', 'Cannot remove every page')
-  const out = await PDFDocument.create()
-  await copyInto(out, src, keep)
-  return save(out)
-}
-
 export async function organizePdf(bytes: Uint8Array, ops: PageOp[]): Promise<Uint8Array> {
   if (ops.length === 0) throw new PdfError('empty', 'Result would have no pages')
   const src = await loadPdf(bytes)

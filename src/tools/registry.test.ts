@@ -1,29 +1,33 @@
 import { describe, expect, it } from 'vitest'
-import { tools } from './registry'
+import { cardKey, cards, groups, tools } from './registry'
 import az from '@/i18n/locales/az.json'
 import en from '@/i18n/locales/en.json'
 import ru from '@/i18n/locales/ru.json'
 
+type Texts = Record<string, Record<string, { title?: string; desc?: string }>>
+const locales = [az, en, ru] as unknown as Texts[]
+
 describe('tool registry', () => {
-  it('lists the 23 v1 tools from the spec plus the later ones', () => {
-    const later = ['repair', 'pdfa', 'pdfToWord', 'pdfToExcel', 'pdfToPpt', 'wordToPdf', 'excelToPdf', 'pptToPdf', 'htmlToPdf', 'alternate', 'nup', 'metadata', 'privacy', 'sizeAnalyzer', 'flatten', 'redactionCheck', 'formCreate', 'textToPdf', 'createPdf', 'pdfToHtml', 'pdfToEpub', 'pdfToCsv', 'epubToPdf', 'workflow']
-    expect(tools).toHaveLength(23 + later.length)
-    for (const id of later) expect(tools.some((t) => t.id === id)).toBe(true)
+  it('keeps every published path', () => {
+    const published = ['merge', 'split', 'alternate-mix', 'pages-per-sheet', 'remove-pages', 'extract-pages', 'organize', 'compress', 'ocr', 'repair', 'pdf-to-pdfa', 'image-to-pdf', 'scan', 'create-pdf', 'text-to-pdf', 'html-to-pdf', 'word-to-pdf', 'excel-to-pdf', 'powerpoint-to-pdf', 'epub-to-pdf', 'pdf-to-image', 'extract-images', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-powerpoint', 'pdf-to-html', 'pdf-to-epub', 'pdf-to-csv', 'pdf-to-text', 'edit', 'rotate', 'crop', 'page-numbers', 'watermark', 'flatten', 'forms', 'create-form', 'sign', 'protect', 'unlock', 'redact', 'redaction-check', 'privacy-check', 'metadata', 'compare', 'size-analyzer', 'workflow', 'file-to-pdf']
+    expect(tools.map((t) => t.path).sort()).toEqual(published.sort())
   })
-  it('has unique ids and paths', () => {
+  it('has unique ids', () => {
     expect(new Set(tools.map((t) => t.id)).size).toBe(tools.length)
-    expect(new Set(tools.map((t) => t.path)).size).toBe(tools.length)
   })
-  it('has title and desc for every tool in every language', () => {
-    for (const locale of [az, en, ru] as Array<{ tools: Record<string, { title?: string; desc?: string }> }>) {
-      for (const t of tools) {
-        expect(locale.tools[t.id]?.title, t.id).toBeTruthy()
-        expect(locale.tools[t.id]?.desc, t.id).toBeTruthy()
+  it('puts every tool on exactly one card', () => {
+    const onCards = cards.flatMap((c) => [...c.modes, ...(c.aliases ?? [])])
+    expect(onCards.sort()).toEqual(tools.map((t) => t.id).sort())
+    expect(new Set(cards.map((c) => c.group))).toEqual(new Set(groups))
+  })
+  it('has texts for every tool, card and tab in every language', () => {
+    for (const locale of locales) {
+      for (const key of [...tools.map((t) => `tools.${t.id}`), ...cards.map(cardKey)]) {
+        const [ns, id] = key.split('.')
+        expect(locale[ns][id]?.title, key).toBeTruthy()
+        expect(locale[ns][id]?.desc, key).toBeTruthy()
       }
+      for (const id of cards.flatMap((c) => (c.modes.length > 1 ? c.modes : []))) expect(locale.modes[id], id).toBeTruthy()
     }
-  })
-  it('every live tool has a unique lazy component', () => {
-    const live = tools.filter((t) => t.component)
-    expect(new Set(live.map((t) => t.component)).size).toBe(live.length)
   })
 })

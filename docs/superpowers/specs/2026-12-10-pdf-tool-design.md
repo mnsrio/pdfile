@@ -74,6 +74,13 @@ Niyə:
 | | Gizlət (Redact) | seçilmiş sahələrin altındakı məzmun həqiqətən silinməlidir |
 | | Müqayisə et | iki PDF: mətn fərqi + vizual fərq |
 
+**Yenilənmə (2026-12-25, istifadəçi təsdiqi):** ana səhifə 5 başlıqda 25 kartdır:
+Səhifələr, Çevir, Redaktə və imza, Təhlükəsizlik, Optimallaşdır və yoxla. Bənzər
+alətlər bir kartda birləşib və səhifənin yuxarısındakı tablarla dəyişilir; yüklənmiş
+fayl tabdan-taba keçir (şifrə alətlərindən başqa). Sil, çıxar, fırlat və təşkil et bir
+ekrandır. Fayl → PDF növü fayldan tanıyır. Köhnə ünvanların hamısı qalır.
+Dəqiq siyahı: `src/tools/registry.ts` (`cards`).
+
 Hər alət eyni axınla işləyir: **faylı seç → parametrlər → emal → yüklə**.
 
 ## 6. Yanaşmalar (seçim)

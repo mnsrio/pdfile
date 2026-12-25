@@ -21,8 +21,8 @@ export default function App() {
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Home />} />
-              {tools.filter((t) => t.component).map(({ id, path, component: C }) => (
-                <Route key={id} path={`/${path}`} element={C ? <C /> : null} />
+              {tools.map(({ id, path, component: C }) => (
+                <Route key={id} path={`/${path}`} element={<C />} />
               ))}
               <Route path="*" element={<NotFound />} />
             </Routes>

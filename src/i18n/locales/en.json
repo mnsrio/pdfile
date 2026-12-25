@@ -9,14 +9,80 @@
     "notFound": "Page not found"
   },
   "groups": {
-    "organize": "Organize pages",
-    "optimize": "Optimize & repair",
-    "toPdf": "Create & convert to PDF",
-    "fromPdf": "Convert from PDF",
-    "edit": "Edit",
-    "forms": "Forms & signing",
-    "security": "Security & privacy",
-    "analyze": "Analyze & automate"
+    "pages": "Pages",
+    "convert": "Convert",
+    "edit": "Edit & sign",
+    "security": "Security",
+    "optimize": "Optimize & check"
+  },
+  "home": {
+    "search": "Search tools",
+    "searchHint": "Search tools: word, password, compress…",
+    "found": "Found: {{count}}",
+    "nothing": "No tool found. Try another word."
+  },
+  "cards": {
+    "merge": {
+      "title": "Merge PDF",
+      "desc": "Join several PDFs one after another, or mix fronts and backs page by page."
+    },
+    "pdfToFile": {
+      "title": "PDF → File",
+      "desc": "Convert a PDF to Word, Excel, PowerPoint, HTML, EPUB, CSV or text."
+    },
+    "imageToPdf": {
+      "title": "Image & scan → PDF",
+      "desc": "Turn pictures into a PDF, or scan documents with your camera."
+    },
+    "pdfToImage": {
+      "title": "PDF → Image",
+      "desc": "Save pages as JPG, PNG or TIFF, or take out the pictures inside."
+    },
+    "forms": {
+      "title": "Forms",
+      "desc": "Fill in a PDF form, or add fillable fields to a PDF."
+    },
+    "password": {
+      "title": "Password",
+      "desc": "Add a password to a PDF, or remove one you know."
+    },
+    "redact": {
+      "title": "Redact PDF",
+      "desc": "Permanently remove sensitive information, and check redacted files for leftover text."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "desc": "Find and clean hidden data, and edit the metadata."
+    },
+    "compress": {
+      "title": "Compress PDF",
+      "desc": "Make a PDF smaller, and see what takes up the space."
+    }
+  },
+  "modes": {
+    "merge": "In sequence",
+    "alternate": "Alternating",
+    "pdfToWord": "Word",
+    "pdfToExcel": "Excel",
+    "pdfToPpt": "PowerPoint",
+    "pdfToHtml": "HTML",
+    "pdfToEpub": "EPUB",
+    "pdfToCsv": "CSV",
+    "pdfToText": "Text",
+    "imageToPdf": "Images",
+    "scan": "Scan",
+    "pdfToImage": "Pages",
+    "extractImages": "Pictures inside",
+    "forms": "Fill in",
+    "formCreate": "Create",
+    "protect": "Add password",
+    "unlock": "Remove password",
+    "redact": "Redact",
+    "redactionCheck": "Check",
+    "privacy": "Check and clean",
+    "metadata": "Metadata",
+    "compress": "Compress",
+    "sizeAnalyzer": "Size analysis"
   },
   "tools": {
     "merge": {
@@ -36,8 +102,8 @@
       "desc": "Create a new PDF from the pages you select."
     },
     "organize": {
-      "title": "Organize PDF",
-      "desc": "Drag to reorder, rotate, delete pages and add blank ones."
+      "title": "Organize pages",
+      "desc": "Reorder, rotate, delete and extract pages, or add blank ones."
     },
     "scan": {
       "title": "Scan to PDF",
@@ -206,10 +272,13 @@
     "workflow": {
       "title": "Workflow",
       "desc": "Run several tools in a row: e.g. number pages, add a watermark, compress and encrypt."
+    },
+    "fileToPdf": {
+      "title": "File → PDF",
+      "desc": "Convert Word, Excel, PowerPoint, HTML, EPUB, TXT, Markdown and CSV files to PDF. The type is detected for you."
     }
   },
   "common": {
-    "comingSoon": "Coming soon",
     "selectPdf": "Select PDF file",
     "selectPdfs": "Select PDF files",
     "orDrop": "or drop files here",
@@ -241,7 +310,9 @@
     "color": "Colour",
     "prevPage": "Previous page",
     "nextPage": "Next page",
-    "selectFiles": "Select {{type}} files"
+    "selectFiles": "Select {{type}} files",
+    "selectDocuments": "Select files",
+    "modes": "Modes"
   },
   "errors": {
     "encrypted": "“{{name}}” is password-protected. Use the Unlock tool first.",
@@ -305,20 +376,6 @@
     "halfRtl": "Right to left (right half first)",
     "halfHint": "Every page becomes two: the result will have {{count}} pages."
   },
-  "removePages": {
-    "action": "Remove selected pages",
-    "hint": "Select the pages you want to remove.",
-    "allSelected": "You can't remove every page — at least one must remain."
-  },
-  "extractPages": {
-    "action": "Extract selected pages",
-    "hint": "Select the pages for the new PDF.",
-    "separate": "Save each page as a separate file"
-  },
-  "pageSelect": {
-    "typeRanges": "Or type ranges",
-    "noneSelected": "No pages selected."
-  },
   "organize": {
     "action": "Apply changes",
     "rotate": "Rotate",
@@ -326,7 +383,17 @@
     "insertBlank": "Insert blank page",
     "blank": "Blank page",
     "lastPage": "At least one page must remain.",
-    "reset": "Reset"
+    "reset": "Reset",
+    "hint": "Drag to reorder, click to select.",
+    "selectedLeft": "Selected left",
+    "selectedRight": "Selected right",
+    "ranges": "Select pages or type ranges",
+    "allLeft": "All left",
+    "allRight": "All right",
+    "noneSelected": "No pages selected.",
+    "removeSelected": "Remove selected pages",
+    "extractSelected": "Extract selected pages",
+    "separate": "Save each page as a separate file"
   },
   "imageToPdf": {
     "action": "Convert to PDF",
@@ -392,14 +459,6 @@
     "bottom-left": "Bottom left",
     "bottom-center": "Bottom centre",
     "bottom-right": "Bottom right"
-  },
-  "rotate": {
-    "hint": "Hover a page to rotate it, or rotate all at once.",
-    "left": "Rotate left",
-    "right": "Rotate right",
-    "allLeft": "All left",
-    "allRight": "All right",
-    "action": "Rotate PDF"
   },
   "pageNumbers": {
     "position": "Position",
@@ -900,5 +959,11 @@
     "saved": "Steps are remembered in this browser (passwords are not).",
     "action": "Run workflow",
     "done": "{{steps}} steps applied to {{files}} files."
+  },
+  "howTo": {
+    "title": "How it works",
+    "alt": "Animation that shows how the tool works",
+    "hide": "Don’t show again",
+    "openAll": "Open all how-tos again"
   }
 }
