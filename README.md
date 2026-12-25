@@ -1,10 +1,10 @@
 # pdfile
 
-**47 free PDF tools that run entirely in your browser. Your files never leave your device.**
+**25 free PDF tools that run entirely in your browser. Your files never leave your device.**
 
 [**Open pdfile →**](https://mnsrio.github.io/pdfile/)
 
-![pdfile home page](docs/images/home.webp)
+![pdfile home page](docs/images/home.gif)
 
 - **Private.** Nothing is uploaded. Every tool works on your own computer or phone. The site has no server, no account and no tracking.
 - **Works offline.** After your first visit you can install pdfile as an app (PWA), and it keeps working without the internet.
@@ -14,24 +14,23 @@
 ## Contents
 
 - [Getting started](#getting-started)
-- [Organize pages](#organize-pages): Merge, Split, Alternate & mix, Pages per sheet, Remove pages, Extract pages, Organize
-- [Optimize & repair](#optimize--repair): Compress, OCR, Repair, PDF/A
-- [Create & convert to PDF](#create--convert-to-pdf): Image, Scan, Create PDF, Text/Markdown/CSV, HTML, Word, Excel, PowerPoint, EPUB
-- [Convert from PDF](#convert-from-pdf): JPG/PNG/TIFF, Extract images, Word, Excel, PowerPoint, HTML, EPUB, CSV, Text
-- [Edit](#edit): Edit PDF, Rotate, Crop, Page numbers, Watermark, Flatten
-- [Forms & signing](#forms--signing): Fill forms, Create form, Sign
-- [Security & privacy](#security--privacy): Protect, Unlock, Redact, Redaction check, Privacy check, Metadata
-- [Analyze & automate](#analyze--automate): Compare, Size analyzer, Workflow
+- [Pages](#pages): Merge PDF, Split PDF, Organize pages, Crop PDF, Pages per sheet
+- [Convert](#convert): File → PDF, PDF → File, Image & scan → PDF, PDF → Image, Create PDF, PDF to PDF/A
+- [Edit & sign](#edit--sign): Edit PDF, Sign PDF, Forms, Page numbers, Watermark
+- [Security](#security): Password, Redact PDF, Privacy
+- [Optimize & check](#optimize--check): Compress PDF, OCR PDF, Repair PDF, Flatten PDF, Compare PDF, Workflow
 - [How it works](#how-it-works) · [Development](#development) · [License](#license)
 
 ## Getting started
 
 Every tool follows the same four steps:
 
-1. **Open a tool** from the home page. Tools are grouped by what they do.
+1. **Open a tool** from the home page. Tools are grouped by what they do, and the search box finds one quickly: type, for example, "word" or "password".
 2. **Add your files.** Click the button or drop files onto the page. Most tools take several files at once.
 3. **Choose options** in the panel on the right. A preview shows the pages.
 4. **Click the red button.** When it says **Done!**, click **Download**. Several result files come as one ZIP.
+
+![All tools on the home page](docs/images/home.webp)
 
 Tips:
 
@@ -42,9 +41,13 @@ Tips:
 
 ---
 
-## Organize pages
+## Pages
 
 ### Merge PDF
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### In sequence
 
 Combine several PDFs into one file.
 
@@ -53,6 +56,16 @@ Combine several PDFs into one file.
 1. Add two or more PDFs.
 2. Drag the cards into the order you want.
 3. Click **Merge PDFs**.
+
+#### Alternating
+
+You scanned the fronts of the pages into one PDF and the backs into another. This tool merges them in the right order: front 1, back 1, front 2, back 2 …
+
+![Alternate & mix](docs/images/alternate-mix.webp)
+
+1. Add the fronts file first, then the backs file.
+2. Turn on **Reverse the second file** if the backs were scanned last page first.
+3. Click **Mix**.
 
 ### Split PDF
 
@@ -69,15 +82,26 @@ Cut one PDF into several files.
    - **In half**: cuts two-page book scans into single pages.
 2. The panel shows how many files will be made. Click **Split PDF**.
 
-### Alternate & mix
+### Organize pages
 
-You scanned the fronts of the pages into one PDF and the backs into another. This tool merges them in the right order: front 1, back 1, front 2, back 2 …
+Reorder, rotate, delete and extract pages, or add blank ones, all on one screen.
 
-![Alternate & mix](docs/images/alternate-mix.webp)
+![Organize pages](docs/images/organize.gif)
 
-1. Add the fronts file first, then the backs file.
-2. Turn on **Reverse the second file** if the backs were scanned last page first.
-3. Click **Mix**.
+1. Drag the pages into the order you want. Each page has buttons to rotate it, insert a blank page after it, or delete it.
+2. To select pages, click them or type ranges such as `5-6`.
+3. **All left** and **All right** rotate every page. When some pages are selected, they rotate only those.
+4. **Remove selected pages** deletes the selection. You cannot remove every page.
+5. **Extract selected pages** downloads the selection right away. Turn on **Save each page as a separate file** if you want one file per page.
+6. **Reset** undoes all changes. Click **Apply changes** to download.
+
+### Crop PDF
+
+Trim page margins.
+
+![Crop PDF](docs/images/crop.webp)
+
+Enter how many millimetres to cut from each side. The dashed frame in the preview shows what remains. Apply it to all pages or to selected ones.
 
 ### Pages per sheet
 
@@ -89,63 +113,171 @@ Print 2, 4, 6, 9 or 16 pages on each sheet to save paper.
 2. Set the margin, the gap between pages, the order (row by row or column by column) and an optional border.
 3. Click **Arrange on sheets**.
 
-### Remove pages
-
-![Remove pages](docs/images/remove-pages.webp)
-
-1. Click the pages you want to delete, or type ranges such as `5-6`.
-2. Click **Remove selected pages**. You cannot remove every page.
-
-### Extract pages
-
-![Extract pages](docs/images/extract-pages.webp)
-
-1. Click the pages you want to keep, or type ranges.
-2. Turn on **Save each page as a separate file** if you want one file per page.
-3. Click **Extract selected pages**.
-
-### Organize PDF
-
-Reorder, rotate and delete pages, and add blank pages, all in one view.
-
-![Organize PDF](docs/images/organize.webp)
-
-1. Drag the pages into the order you want. Each page has buttons to rotate it, delete it, or insert a blank page after it.
-2. **Reset** undoes all changes. Click **Apply changes** to download.
-
 ---
 
-## Optimize & repair
+## Convert
 
-### Compress PDF
+In this group, screenshots of tools that make a PDF from documents or pictures show the tool on the left and the real PDF it produced on the right.
 
-![Compress PDF](docs/images/compress.webp)
+### File → PDF
 
-1. Choose a level:
-   - **Light**: no loss of quality, only the file structure is optimized.
-   - **Recommended**: images are reduced to 150 DPI.
-   - **Strong**: images are reduced to 100 DPI.
-   - **Target size**: type a size, for example `1 MB`. Images are compressed step by step until the file fits.
-2. Click **Compress PDF**. The result screen shows how much smaller the file is.
+Converts Word, Excel, PowerPoint, HTML, EPUB, TXT, Markdown and CSV files to PDF.
 
-### OCR PDF
+![File to PDF](docs/images/file-to-pdf.gif)
 
-Make scanned pages searchable and copyable. A hidden text layer is added under the page image.
+Drop the files onto one area, even a mix of types in one go. The type is detected from each file. Click **Convert to PDF**. Several results come as one ZIP.
 
-![OCR PDF](docs/images/ocr.webp)
+#### Word → PDF
 
-1. Add a scanned PDF and tick the languages of the document. Azerbaijani (Latin and Cyrillic), English, Russian and Turkish are listed first. **More languages** adds 11 others, including Chinese, Spanish, Arabic, Hindi and German.
-2. Choose the output: a **Searchable PDF** or plain **Text (.txt)**.
-3. **Skip pages that already have text** saves time on mixed documents.
-4. Click **Run OCR**.
+Converts DOCX and DOC. Headers, footers, page numbers, columns, tables, lists, pictures and text boxes are kept.
 
-Language data is loaded from pdfile itself, not from a third party. **Download for offline** keeps it on your device.
+![Word to PDF](docs/images/word-to-pdf.webp)
 
-### Repair PDF
+Fonts are replaced by the closest Noto font of the same kind (serif, sans or mono). In old `.doc` files, pictures and text boxes are left out. Choose **Auto**, **Portrait** or **Landscape**.
 
-Rebuilds a damaged PDF that will not open: the broken file table is reconstructed and unreadable parts are dropped. Add the file and click **Repair**. The original is not changed.
+#### Excel → PDF
 
-![Repair PDF](docs/images/repair.webp)
+Converts XLSX and XLS. Visible sheets keep their column widths, cell colours, fonts and alignment. Pictures and charts (column, line, area, pie, scatter) are drawn as vectors.
+
+![Excel to PDF](docs/images/excel-to-pdf.webp)
+
+In old `.xls` files, charts and pictures are left out.
+
+#### PowerPoint → PDF
+
+Converts PPTX and PPT, one page per slide. Text, shapes, pictures, tables, charts, SmartArt, shadows and transparency are drawn. In old `.ppt` files, charts and embedded objects are left out.
+
+![PowerPoint to PDF](docs/images/powerpoint-to-pdf.webp)
+
+#### HTML → PDF
+
+Turns a saved web page (`.html`) into a readable PDF.
+
+![HTML to PDF](docs/images/html-to-pdf.webp)
+
+For privacy, external images, styles and scripts are not loaded. Only images embedded in the file are used.
+
+#### EPUB → PDF
+
+Turns an EPUB book into a PDF for printing.
+
+![EPUB to PDF](docs/images/epub-to-pdf.webp)
+
+Chapters are laid out on A4 in order, each starting on a new page, and pictures are kept. Books with DRM protection cannot be opened.
+
+#### Text → PDF
+
+Turns TXT, Markdown and CSV files into a tidy PDF.
+
+![Text to PDF](docs/images/text-to-pdf.webp)
+
+Markdown keeps headings, lists, tables and code. CSV becomes a table, and a wide CSV gets a landscape page.
+
+### PDF → File
+
+The tabs at the top switch between the formats and keep your files.
+
+The Word, Excel, PowerPoint, HTML, EPUB and CSV tabs can **recognize text on scanned pages** (OCR). Leave the switch on and pick the document's languages.
+
+![PDF to File: the tabs keep your file](docs/images/pdf-to-file.gif)
+
+#### Word
+
+Creates an editable DOCX. Text comes across as headings, paragraphs and lists.
+
+![PDF to Word](docs/images/pdf-to-word.webp)
+
+Complex layouts are simplified. Turn on **Also add page pictures** to keep a picture of each page as well.
+
+#### Excel
+
+Moves tables from a PDF into XLSX columns. Choose **A sheet per page** or **All on one sheet**. Text that looks like a number is stored as a number.
+
+![PDF to Excel](docs/images/pdf-to-excel.webp)
+
+#### PowerPoint
+
+Turns every page into a PPTX slide. Each page is placed on the slide as a picture, and its text goes into the slide notes.
+
+![PDF to PowerPoint](docs/images/pdf-to-powerpoint.webp)
+
+#### HTML
+
+Writes one HTML file with headings, paragraphs and lists. It opens in any browser.
+
+![PDF to HTML](docs/images/pdf-to-html.webp)
+
+#### EPUB
+
+Makes an EPUB book that reads well on phones and e-readers. Each page becomes a section, and the table of contents comes from the headings.
+
+![PDF to EPUB](docs/images/pdf-to-epub.webp)
+
+#### CSV
+
+Copies the tables in a PDF into a CSV file (UTF-8, opens in Excel). A blank row separates pages.
+
+![PDF to CSV](docs/images/pdf-to-csv.webp)
+
+#### Text
+
+Extracts all text as **Markdown** (with headings and lists) or **Plain text**.
+
+![PDF to text](docs/images/pdf-to-text.webp)
+
+### Image & scan → PDF
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### Images
+
+Supports JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC (iPhone photos) and JFIF.
+
+![Image to PDF](docs/images/image-to-pdf.webp)
+
+1. Add images and drag them into order.
+2. Choose the page size (**Same as image**, A4 or Letter), the orientation and the margin.
+3. Click **Convert to PDF**.
+
+#### Scan
+
+Turn paper documents into a PDF with your phone's camera.
+
+![Scan to PDF](docs/images/scan.webp)
+
+1. Click **Open camera** and capture each page, or use **Take or choose photos**.
+2. Pick a **Filter**: Original, Grayscale or Black & white for crisp text.
+3. Reorder or delete shots, then click **Create PDF**.
+
+### PDF → Image
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### Pages
+
+![PDF to image](docs/images/pdf-to-image.webp)
+
+1. Choose the format: **JPG**, **PNG** or **TIFF**. TIFF makes one multi-page file.
+2. Choose the resolution: 72 DPI for screen, 150 standard or 300 for print. For JPG, also set the quality.
+3. Convert all pages or only the ones you select.
+
+#### Pictures inside
+
+Downloads the original images inside a PDF at full quality. JPEG images stay JPEG, others are saved as PNG.
+
+![Extract images](docs/images/extract-images.webp)
+
+### Create PDF
+
+Write a document from scratch.
+
+![Create PDF](docs/images/create-pdf.webp)
+
+1. Type or paste your text. Use the toolbar for headings, bold, italic, underline, lists and pictures.
+2. Choose portrait or landscape.
+3. Click **Create PDF and download**. The first heading becomes the file name.
+
+The draft is saved in your browser, so you can close the tab and come back.
 
 ### PDF to PDF/A
 
@@ -160,161 +292,13 @@ Each page is stored as an image with its text as a hidden layer, so search and c
 
 ---
 
-## Create & convert to PDF
-
-In this group the screenshots show the tool on the left and the real PDF it produced on the right.
-
-### Image to PDF
-
-Supports JPG, PNG, WebP, GIF, BMP, TIFF, SVG, HEIC (iPhone photos) and JFIF.
-
-![Image to PDF](docs/images/image-to-pdf.webp)
-
-1. Add images and drag them into order.
-2. Choose the page size (**Same as image**, A4 or Letter), the orientation and the margin.
-3. Click **Convert to PDF**.
-
-### Scan to PDF
-
-Turn paper documents into a PDF with your phone's camera.
-
-![Scan to PDF](docs/images/scan.webp)
-
-1. Click **Open camera** and capture each page, or use **Take or choose photos**.
-2. Pick a **Filter**: Original, Grayscale or Black & white for crisp text.
-3. Reorder or delete shots, then click **Create PDF**.
-
-### Create PDF
-
-Write a document from scratch.
-
-![Create PDF](docs/images/create-pdf.webp)
-
-1. Type or paste your text. Use the toolbar for headings, bold, italic, underline, lists and pictures.
-2. Choose portrait or landscape.
-3. Click **Create PDF and download**. The first heading becomes the file name.
-
-The draft is saved in your browser, so you can close the tab and come back.
-
-### Text → PDF
-
-Turns TXT, Markdown and CSV files into a tidy PDF.
-
-![Text to PDF](docs/images/text-to-pdf.webp)
-
-Markdown keeps headings, lists, tables and code. CSV becomes a table, and a wide CSV gets a landscape page. Add files and click **Convert to PDF**.
-
-### HTML → PDF
-
-Turns a saved web page (`.html`) into a readable PDF.
-
-![HTML to PDF](docs/images/html-to-pdf.webp)
-
-For privacy, external images, styles and scripts are not loaded. Only images embedded in the file are used.
-
-### Word → PDF
-
-Converts DOCX and DOC. Headers, footers, page numbers, columns, tables, lists, pictures and text boxes are kept.
-
-![Word to PDF](docs/images/word-to-pdf.webp)
-
-Fonts are replaced by the closest Noto font of the same kind (serif, sans or mono). In old `.doc` files, pictures and text boxes are left out. Choose **Auto**, **Portrait** or **Landscape**, then click **Convert to PDF**.
-
-### Excel → PDF
-
-Converts XLSX and XLS. Visible sheets keep their column widths, cell colours, fonts and alignment. Pictures and charts (column, line, area, pie, scatter) are drawn as vectors.
-
-![Excel to PDF](docs/images/excel-to-pdf.webp)
-
-In old `.xls` files, charts and pictures are left out.
-
-### PowerPoint → PDF
-
-Converts PPTX and PPT, one page per slide. Text, shapes, pictures, tables, charts, SmartArt, shadows and transparency are drawn. In old `.ppt` files, charts and embedded objects are left out.
-
-![PowerPoint to PDF](docs/images/powerpoint-to-pdf.webp)
-
-### EPUB → PDF
-
-Turns an EPUB book into a PDF for printing.
-
-![EPUB to PDF](docs/images/epub-to-pdf.webp)
-
-Chapters are laid out on A4 in order, each starting on a new page, and pictures are kept. Books with DRM protection cannot be opened.
-
----
-
-## Convert from PDF
-
-The Word, Excel, PowerPoint, HTML, EPUB and CSV tools can **recognize text on scanned pages** (OCR). Leave the switch on and pick the document's languages.
-
-### PDF to JPG / PNG / TIFF
-
-![PDF to image](docs/images/pdf-to-image.webp)
-
-1. Choose the format: **JPG**, **PNG** or **TIFF**. TIFF makes one multi-page file.
-2. Choose the resolution: 72 DPI for screen, 150 standard or 300 for print. For JPG, also set the quality.
-3. Convert all pages or only the ones you select.
-
-### Extract images
-
-Downloads the original images inside a PDF at full quality. JPEG images stay JPEG, others are saved as PNG.
-
-![Extract images](docs/images/extract-images.webp)
-
-### PDF to Word
-
-Creates an editable DOCX. Text comes across as headings, paragraphs and lists.
-
-![PDF to Word](docs/images/pdf-to-word.webp)
-
-Complex layouts are simplified. Turn on **Also add page pictures** to keep a picture of each page as well.
-
-### PDF to Excel
-
-Moves tables from a PDF into XLSX columns. Choose **A sheet per page** or **All on one sheet**. Text that looks like a number is stored as a number.
-
-![PDF to Excel](docs/images/pdf-to-excel.webp)
-
-### PDF to PowerPoint
-
-Turns every page into a PPTX slide. Each page is placed on the slide as a picture, and its text goes into the slide notes.
-
-![PDF to PowerPoint](docs/images/pdf-to-powerpoint.webp)
-
-### PDF to HTML
-
-Writes one HTML file with headings, paragraphs and lists. It opens in any browser.
-
-![PDF to HTML](docs/images/pdf-to-html.webp)
-
-### PDF to EPUB
-
-Makes an EPUB book that reads well on phones and e-readers. Each page becomes a section, and the table of contents comes from the headings.
-
-![PDF to EPUB](docs/images/pdf-to-epub.webp)
-
-### PDF to CSV
-
-Copies the tables in a PDF into a CSV file (UTF-8, opens in Excel). A blank row separates pages.
-
-![PDF to CSV](docs/images/pdf-to-csv.webp)
-
-### PDF to text
-
-Extracts all text as **Markdown** (with headings and lists) or **Plain text**.
-
-![PDF to text](docs/images/pdf-to-text.webp)
-
----
-
-## Edit
+## Edit & sign
 
 ### Edit PDF
 
 Change existing text, and add text, images, shapes and highlights.
 
-![Edit PDF](docs/images/edit.webp)
+![Edit PDF](docs/images/edit.gif)
 
 1. Pick a tool in the toolbar:
    - **Edit text**: click a line of existing text and retype it. The PDF's own font is used, or the closest Noto font.
@@ -324,19 +308,39 @@ Change existing text, and add text, images, shapes and highlights.
 2. Drag on the page to draw. With **Select**, you can move an element, resize it from its corner, or delete it with the Delete key.
 3. Click **Save and download**.
 
-### Rotate PDF
+### Sign PDF
 
-Rotate all pages with **All left** or **All right**, or hover over a single page to rotate it. Then click **Rotate PDF**.
+Place your signature on any page.
 
-![Rotate PDF](docs/images/rotate.webp)
+![Sign PDF](docs/images/sign.gif)
 
-### Crop PDF
+1. Create a signature: **Draw** it with the mouse or your finger, **Type** your name in a handwriting font, or upload an **Image** of it. For an image, **Make white background transparent** removes the paper, even in uneven light.
+2. Click **Use this signature**, then drag it into place and resize it. Go to other pages and add it again if needed.
+3. Click **Sign and download**.
 
-Trim page margins.
+This is a picture of a signature, not a legal electronic (certificate) signature.
 
-![Crop PDF](docs/images/crop.webp)
+### Forms
 
-Enter how many millimetres to cut from each side. The dashed frame in the preview shows what remains. Apply it to all pages or to selected ones.
+The tabs at the top switch between the two modes and keep your files.
+
+#### Fill in
+
+Fill in a PDF form in the browser.
+
+![PDF forms](docs/images/forms.webp)
+
+Type into text fields, tick checkboxes and pick from dropdowns. Turn on **Flatten** to make the values permanent. Then click **Fill and download**.
+
+#### Create
+
+Turn any PDF into a fillable form.
+
+![Create form](docs/images/create-form.webp)
+
+1. Choose a field type: **Text**, **Checkbox** or **Dropdown**.
+2. Draw the field on the page, or click to place it.
+3. Click a field to change its name, or its choices for a dropdown. Text fields can be multi-line. Then click **Create form and download**. The fields work in any PDF reader.
 
 ### Page numbers
 
@@ -358,51 +362,15 @@ Stamp text or an image over the pages.
 
 Set the text (or choose an image), the font size, colour, opacity and angle. Choose a single **Centre** stamp or a **Tiled** pattern, then click **Add watermark**.
 
-### Flatten PDF
-
-Makes form fields and comments part of the page and removes JavaScript, so the file can no longer be changed. Each of these three can be switched on or off.
-
-![Flatten PDF](docs/images/flatten.webp)
-
 ---
 
-## Forms & signing
+## Security
 
-### PDF forms
+### Password
 
-Fill in a PDF form in the browser.
+The tabs at the top switch between the two modes. Files are not carried over between them.
 
-![PDF forms](docs/images/forms.webp)
-
-Type into text fields, tick checkboxes and pick from dropdowns. Turn on **Flatten** to make the values permanent. Then click **Fill and download**.
-
-### Create form
-
-Turn any PDF into a fillable form.
-
-![Create form](docs/images/create-form.webp)
-
-1. Choose a field type: **Text**, **Checkbox** or **Dropdown**.
-2. Draw the field on the page, or click to place it.
-3. Click a field to change its name, or its choices for a dropdown. Text fields can be multi-line. Then click **Create form and download**. The fields work in any PDF reader.
-
-### Sign PDF
-
-Place your signature on any page.
-
-![Sign PDF](docs/images/sign.gif)
-
-1. Create a signature: **Draw** it with the mouse or your finger, **Type** your name in a handwriting font, or upload an **Image** of it. For an image, **Make white background transparent** removes the paper, even in uneven light.
-2. Click **Use this signature**, then drag it into place and resize it. Go to other pages and add it again if needed.
-3. Click **Sign and download**.
-
-This is a picture of a signature, not a legal electronic (certificate) signature.
-
----
-
-## Security & privacy
-
-### Protect PDF
+#### Add password
 
 Encrypts a PDF with AES-256. Nobody can open it without the password.
 
@@ -414,13 +382,17 @@ Encrypts a PDF with AES-256. Nobody can open it without the password.
 
 If you forget the password, the file cannot be opened. Nobody can recover it.
 
-### Unlock PDF
+#### Remove password
 
 Removes the password from a PDF whose password **you know**. Files that only have restrictions (no printing, no copying) are unlocked without a password.
 
 ![Unlock PDF](docs/images/unlock.webp)
 
 ### Redact PDF
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### Redact
 
 Permanently removes sensitive information.
 
@@ -432,7 +404,7 @@ Permanently removes sensitive information.
 
 Marked pages are turned into images, and the original content is deleted from the file, so the hidden text is truly gone. It is not just covered with a black box. **Also remove metadata, bookmarks, comments and attachments** is on by default. On the result screen, you can make the pages searchable again with OCR.
 
-### Redaction check
+#### Check
 
 Someone sent you a "redacted" PDF. Is the data really gone? This tool finds text that is still in the file under black or white boxes.
 
@@ -440,7 +412,11 @@ Someone sent you a "redacted" PDF. Is the data really gone? This tool finds text
 
 If hidden text is found, **Remove hidden text and download** deletes it properly.
 
-### Privacy check
+### Privacy
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### Check and clean
 
 Finds hidden data: author and app names, dates, JavaScript, attached files, older versions of the document, comments, external links, hidden layers and thumbnail images.
 
@@ -448,7 +424,7 @@ Finds hidden data: author and app names, dates, JavaScript, attached files, olde
 
 Tick what to remove and click **Clean and download**. The cleaned file is rewritten from scratch, so older versions and deleted content do not survive.
 
-### Edit metadata
+#### Metadata
 
 Change the title, author, subject, keywords, app names and dates. **Remove all** clears every field, the XMP packet and hidden metadata on pages.
 
@@ -456,7 +432,55 @@ Change the title, author, subject, keywords, app names and dates. **Remove all**
 
 ---
 
-## Analyze & automate
+## Optimize & check
+
+### Compress PDF
+
+The tabs at the top switch between the two modes and keep your files.
+
+#### Compress
+
+![Compress PDF](docs/images/compress.gif)
+
+1. Choose a level:
+   - **Light**: no loss of quality, only the file structure is optimized.
+   - **Recommended**: images are reduced to 150 DPI.
+   - **Strong**: images are reduced to 100 DPI.
+   - **Target size**: type a size, for example `1 MB`. Images are compressed step by step until the file fits.
+2. Click **Compress PDF**. The result screen shows how much smaller the file is.
+
+#### Size analysis
+
+Why is the file so big? See how much space images, page content, fonts and structure take, and which images are the largest.
+
+![Size analyzer](docs/images/size-analyzer.webp)
+
+A tip tells you which tool will help most. For example, if images take most of the space, use **Compress**.
+
+### OCR PDF
+
+Make scanned pages searchable and copyable. A hidden text layer is added under the page image.
+
+![OCR PDF](docs/images/ocr.webp)
+
+1. Add a scanned PDF and tick the languages of the document. Azerbaijani (Latin and Cyrillic), English, Russian and Turkish are listed first. **More languages** adds 11 others, including Chinese, Spanish, Arabic, Hindi and German.
+2. Choose the output: a **Searchable PDF** or plain **Text (.txt)**.
+3. **Skip pages that already have text** saves time on mixed documents.
+4. Click **Run OCR**.
+
+Language data is loaded from pdfile itself, not from a third party. **Download for offline** keeps it on your device.
+
+### Repair PDF
+
+Rebuilds a damaged PDF that will not open: the broken file table is reconstructed and unreadable parts are dropped. Add the file and click **Repair**. The original is not changed.
+
+![Repair PDF](docs/images/repair.webp)
+
+### Flatten PDF
+
+Makes form fields and comments part of the page and removes JavaScript, so the file can no longer be changed. Each of these three can be switched on or off.
+
+![Flatten PDF](docs/images/flatten.webp)
 
 ### Compare PDF
 
@@ -470,14 +494,6 @@ See what changed between two versions of a document.
 4. **Download** saves a PDF report with the differences.
 
 Inserted or deleted pages are detected, so one new page does not mark every later page as changed.
-
-### Size analyzer
-
-Why is the file so big? See how much space images, page content, fonts and structure take, and which images are the largest.
-
-![Size analyzer](docs/images/size-analyzer.webp)
-
-A tip tells you which tool will help most. For example, if images take most of the space, use **Compress**.
 
 ### Workflow
 
@@ -520,7 +536,7 @@ npm run smoke      # end-to-end browser test of the build (Playwright)
 
 The project is organized like this:
 
-- `src/tools/registry.ts` lists every tool, with its group and icon. A new tool is a folder in `src/tools/` plus one line in the registry.
+- `src/tools/registry.ts` has two lists. `tools` is every tool page, with its path and icon. `cards` is what the home page shows: each card has a group, its `modes` (the tabs on the tool page) and `aliases`, so old links such as `/word-to-pdf` still work. A new tool is a folder in `src/tools/`, one line in `tools` and a place in `cards`.
 - `src/lib/` holds the pure processing functions (PDF, office formats, images, text). They are tested in Node.
 - `src/workers/pdf.worker.ts` exposes those functions to the UI through a Web Worker (Comlink).
 - `src/components/tool/ToolShell.tsx` is the flow every tool shares: select, options, process, download.

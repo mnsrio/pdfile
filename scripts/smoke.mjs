@@ -74,7 +74,10 @@ try {
 
   // Home
   await page.goto(`${BASE}/`)
-  check(await page.getByRole('link', { name: /Birləşdir/ }).isVisible(), 'home shows Merge card')
+  check(await page.getByRole('link', { name: /Birləşdir/ }).first().isVisible(), 'home shows Merge card')
+  check(await page.locator('main h2').count() === 5 && await page.locator('main li a').count() === 25, 'home shows 25 cards in 5 groups')
+  await page.getByRole('searchbox').fill('sifre')
+  check(await page.getByRole('link', { name: /Şifrəni aç/ }).isVisible() && await page.getByRole('link', { name: /Su nişanı/ }).count() === 0, 'home search finds tools without Azerbaijani letters')
 
   // Merge (deep link)
   await page.goto(`${BASE}/merge`)
@@ -105,10 +108,13 @@ try {
   await page.locator('input[type=file]').setInputFiles([c])
   await page.getByRole('button', { name: 'Hamısını seç' }).click()
   check(await page.getByRole('button', { name: 'Seçilmiş səhifələri sil' }).isDisabled(), 'cannot remove every page')
-  await page.getByLabel('Və ya aralıq yazın').fill('2, 4')
+  await page.getByLabel('Səhifə seçin və ya aralıq yazın').fill('9')
+  check(await page.getByRole('button', { name: 'Seçilmiş səhifələri sil' }).isDisabled(), 'remove disabled on a bad range')
+  await page.getByLabel('Səhifə seçin və ya aralıq yazın').fill('2, 4')
   await page.getByRole('button', { name: 'Seçilmiş səhifələri sil' }).click()
+  await page.getByRole('button', { name: 'Dəyişiklikləri tətbiq et' }).click()
   r = await finish()
-  check((await pageCount(r.bytes)) === 3, 'remove pages leaves 3 pages')
+  check((await pdfText(r.bytes)).join('|') === 'page 1|page 3|page 5', 'remove pages leaves pages 1, 3, 5')
 
   // Extract pages
   await page.goto(`${BASE}/extract-pages`)
@@ -117,19 +123,48 @@ try {
   await page.getByRole('checkbox', { name: 'Səhifə 1' }).click()
   await page.getByRole('button', { name: 'Seçilmiş səhifələri çıxar' }).click()
   r = await finish()
-  check((await pageCount(r.bytes)) === 2, 'extract produces 2 pages')
+  check((await pdfText(r.bytes)).join('|') === 'page 1|page 3', 'extract produces pages 1 and 3')
+  await page.goto(`${BASE}/extract-pages`)
+  await page.locator('input[type=file]').setInputFiles([c])
+  await page.getByRole('checkbox', { name: 'Səhifə 2' }).click()
+  await page.getByRole('checkbox', { name: 'Səhifə 5' }).click()
+  await page.getByRole('switch', { name: 'Hər səhifəni ayrı fayl kimi saxla' }).click()
+  await page.getByRole('button', { name: 'Seçilmiş səhifələri çıxar' }).click()
+  r = await finish()
+  check(Object.keys((await JSZip.loadAsync(r.bytes)).files).join() === 'c-2.pdf,c-5.pdf', 'extract saves each page as its own file')
 
   // Organize: rotate page 1, add a blank, delete page 2
   await page.goto(`${BASE}/organize`)
   await page.locator('input[type=file]').setInputFiles([b])
-  await page.getByRole('button', { name: 'Fırlat' }).first().click()
+  await page.getByRole('button', { name: 'Fırlat', exact: true }).first().click()
   await page.getByRole('button', { name: 'Boş səhifə əlavə et' }).first().click()
-  await page.getByRole('button', { name: 'Sil' }).nth(2).click()
+  await page.getByRole('button', { name: 'Sil', exact: true }).nth(2).click()
   await page.getByRole('button', { name: 'Dəyişiklikləri tətbiq et' }).click()
   r = await finish()
   const org = await PDFDocument.load(r.bytes)
   check(org.getPageCount() === 3, 'organize result has 3 pages')
   check(org.getPage(0).getRotation().angle === 90, 'organize rotated first page')
+
+  // Tabs: the loaded file goes along, and after a job its result does
+  await page.goto(`${BASE}/pdf-to-word`)
+  await page.locator('input[type=file]').setInputFiles([c])
+  await page.locator('aside').waitFor()
+  await page.getByRole('link', { name: 'Mətn', exact: true }).click()
+  await page.getByRole('button', { name: 'Mətni çıxar' }).click()
+  r = await finish()
+  check(r.name === 'c-text.md' && r.bytes.toString().includes('page 5'), `tabs hand the loaded file over (${r.name})`)
+  await page.goto(`${BASE}/compress`)
+  await page.locator('input[type=file]').setInputFiles([c])
+  await page.getByRole('button', { name: 'PDF-i sıx' }).click()
+  await page.getByRole('heading', { name: 'Hazırdır!' }).waitFor()
+  await page.getByRole('link', { name: 'Ölçü analizi' }).click()
+  check(await page.getByText('c-compressed.pdf').first().waitFor({ timeout: 10000 }).then(() => true, () => false), 'tabs hand the result over after a job')
+  await page.goto(`${BASE}/protect`)
+  await page.locator('input[type=file]').setInputFiles([c])
+  await page.locator('aside').waitFor()
+  await page.getByRole('link', { name: 'Şifrəni aç' }).click()
+  await page.getByRole('heading', { name: 'Şifrəni aç' }).waitFor()
+  check(await page.locator('aside, [role=alert]').count() === 0, 'password tabs start empty')
 
   // Cancel works and the tool stays usable
   await page.goto(`${BASE}/merge`)
@@ -204,8 +239,9 @@ try {
   await page.goto(`${BASE}/rotate`)
   await page.locator('input[type=file]').setInputFiles([b])
   await page.getByRole('button', { name: 'Hamısı sağa' }).click()
-  await page.getByRole('button', { name: 'Sola fırlat — Səhifə 2' }).click({ force: true })
-  await page.getByRole('button', { name: 'Fırlat və yüklə' }).click()
+  await page.getByRole('checkbox', { name: 'Səhifə 2' }).click()
+  await page.getByRole('button', { name: 'Seçilən sola' }).click()
+  await page.getByRole('button', { name: 'Dəyişiklikləri tətbiq et' }).click()
   r = await finish()
   const rot = await PDFDocument.load(r.bytes)
   check(rot.getPages().map((p) => p.getRotation().angle).join() === '90,0,90', 'rotate: all right, page 2 back')
@@ -530,6 +566,20 @@ try {
     keep(r)
     txt = (await pdfText(r.bytes)).join(' ')
     check(r.name === 'sehife.pdf' && ['Salam', 'səhifəsidir', 'bir', 'iki'].every((s) => txt.includes(s)), 'html-to-pdf: text, lists and tables; remote images ignored')
+
+    // One drop area for mixed documents
+    await page.goto(`${BASE}/file-to-pdf`)
+    await page.locator('input[type=file]').setInputFiles([
+      { name: 'sehife.html', mimeType: 'text/html', buffer: Buffer.from('<p>HTML salam</p>') },
+      { name: 'qeyd.txt', mimeType: 'text/plain', buffer: Buffer.from('Mətn salam') },
+      fx('old.ppt', 'application/vnd.ms-powerpoint'),
+      { name: 'metn.rtf', mimeType: 'application/rtf', buffer: Buffer.from('{\\rtf1 x}') },
+    ])
+    check(await page.getByText('bu formatda oxuna bilmir').waitFor({ timeout: 5000 }).then(() => true, () => false), 'file-to-pdf: RTF gets a clear error')
+    await page.getByRole('button', { name: 'PDF-ə çevir' }).click()
+    r = await finish()
+    const mixed = await JSZip.loadAsync(r.bytes)
+    check(Object.keys(mixed.files).join() === 'sehife.pdf,qeyd.pdf,old.pdf', `file-to-pdf: mixed documents convert together (${Object.keys(mixed.files)})`)
 
     await page.goto(`${BASE}/word-to-pdf`)
     await page.locator('input[type=file]').setInputFiles([fx('old.doc', 'application/msword')])

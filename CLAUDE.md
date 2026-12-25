@@ -12,7 +12,8 @@ istifadəçinin kompüterindən çıxmır.
   ağır işlər Web Worker-də; OCR dil faylları saytın öz `public/` qovluğundan.
 - Vəziyyət: 7 mərhələnin hamısı qurulub (23 alət, PWA), üstəlik əlavə alətlər
   (bərpa, PDF/A, Office ↔ PDF, HTML/Mətn/EPUB → PDF, PDF → HTML/EPUB/CSV, gizlətmə
-  yoxlaması, form yaratmaq, iş axını və s.; cəmi 47 alət). İcra qeydi:
+  yoxlaması, form yaratmaq, iş axını və s.; cəmi 47 alət). Ana səhifədə onlar 5 başlıqda
+  25 kartdır (`src/tools/registry.ts`: `cards`); köhnə linklərin hamısı işləməlidir. İcra qeydi:
   `docs/superpowers/plans/2026-12-10-phases3-7-record.md`. HEIC üçün libheif (LGPL)
   istisnadır: ayrıca, lazım olanda yüklənən fayldır. Yoxlama: `npm test`,
   `npm run build`, `npm run smoke` (tez: `node scripts/smoke-dev.mjs`), UI auditi: build-dən sonra `npm run audit:ui` (~25 dəq; `-- merge ocr` yalnız o alətlər). README (ingiliscə) şəkil və

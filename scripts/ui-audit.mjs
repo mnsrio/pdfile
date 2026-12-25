@@ -26,7 +26,7 @@ const paths = [...reg.matchAll(/path: '([\w-]+)'/g)].map((m) => m[1])
 const filesFor = {
   merge: [f.report, f.reportV2], 'alternate-mix': [f.report, f.reportV2], compare: [f.report, f.reportV2],
   ocr: [f.scanned], flatten: [f.form], forms: [f.form], 'image-to-pdf': [f.landscape, f.sunset], scan: [f.scanPhoto],
-  'text-to-pdf': [f.markdown], 'html-to-pdf': [f.html], 'word-to-pdf': [f.docx], 'excel-to-pdf': [f.xlsx],
+  'file-to-pdf': [f.docx, f.xlsx, f.markdown], 'text-to-pdf': [f.markdown], 'html-to-pdf': [f.html], 'word-to-pdf': [f.docx], 'excel-to-pdf': [f.xlsx],
   'powerpoint-to-pdf': [f.pptx], 'epub-to-pdf': [f.epub], 'create-pdf': null, workflow: [f.report, f.reportV2],
 }
 const WIDTHS = [[360, 740], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]

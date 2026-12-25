@@ -48,7 +48,7 @@ export function PageTile({ pdf, pageIndex, rotation, selected, dimmed, label, ac
           type="button"
           role="checkbox"
           aria-checked={!!selected}
-          aria-label={t('common.page', { n: pageIndex + 1 })}
+          aria-label={t('common.page', { n: typeof label === 'number' ? label : pageIndex + 1 })}
           onClick={onToggle}
           className={cn(cls, 'cursor-pointer hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring')}
         >

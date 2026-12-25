@@ -9,14 +9,80 @@
     "notFound": "Səhifə tapılmadı"
   },
   "groups": {
-    "organize": "Səhifələri düzənlə",
-    "optimize": "Optimallaşdır və bərpa et",
-    "toPdf": "Yarat və PDF-ə çevir",
-    "fromPdf": "PDF-dən çevir",
-    "edit": "Redaktə et",
-    "forms": "Formlar və imza",
-    "security": "Təhlükəsizlik və məxfilik",
-    "analyze": "Təhlil və avtomatlaşdırma"
+    "pages": "Səhifələr",
+    "convert": "Çevir",
+    "edit": "Redaktə və imza",
+    "security": "Təhlükəsizlik",
+    "optimize": "Optimallaşdır və yoxla"
+  },
+  "home": {
+    "search": "Alət axtar",
+    "searchHint": "Alət axtarın: word, şifrə, sıx…",
+    "found": "Tapıldı: {{count}}",
+    "nothing": "Uyğun alət tapılmadı. Başqa söz yoxlayın."
+  },
+  "cards": {
+    "merge": {
+      "title": "Birləşdir",
+      "desc": "Bir neçə PDF-i ardıcıl birləşdirin və ya ön və arxa üzləri növbə ilə qarışdırın."
+    },
+    "pdfToFile": {
+      "title": "PDF → Fayl",
+      "desc": "PDF-i Word, Excel, PowerPoint, HTML, EPUB, CSV və ya mətnə çevirin."
+    },
+    "imageToPdf": {
+      "title": "Şəkil və skan → PDF",
+      "desc": "Şəkilləri PDF-ə çevirin və ya sənədləri kamera ilə skan edin."
+    },
+    "pdfToImage": {
+      "title": "PDF → Şəkil",
+      "desc": "Səhifələri JPG, PNG və ya TIFF edin, yaxud içindəki şəkilləri çıxarın."
+    },
+    "forms": {
+      "title": "Formlar",
+      "desc": "PDF formunu doldurun və ya PDF-ə doldurulan sahələr əlavə edin."
+    },
+    "password": {
+      "title": "Şifrə",
+      "desc": "PDF-ə şifrə qoyun və ya bildiyiniz şifrəni götürün."
+    },
+    "redact": {
+      "title": "Gizlət",
+      "desc": "Həssas məlumatı birdəfəlik silin və gizlədilmiş fayllarda qalıq mətn axtarın."
+    },
+    "privacy": {
+      "title": "Məxfilik",
+      "desc": "Gizli məlumatları tapıb təmizləyin, metadatanı dəyişin."
+    },
+    "compress": {
+      "title": "Sıx",
+      "desc": "PDF-in ölçüsünü azaldın və nəyin çox yer tutduğunu görün."
+    }
+  },
+  "modes": {
+    "merge": "Ardıcıl",
+    "alternate": "Növbə ilə",
+    "pdfToWord": "Word",
+    "pdfToExcel": "Excel",
+    "pdfToPpt": "PowerPoint",
+    "pdfToHtml": "HTML",
+    "pdfToEpub": "EPUB",
+    "pdfToCsv": "CSV",
+    "pdfToText": "Mətn",
+    "imageToPdf": "Şəkil",
+    "scan": "Skan",
+    "pdfToImage": "Səhifələr",
+    "extractImages": "İçindəki şəkillər",
+    "forms": "Doldur",
+    "formCreate": "Yarat",
+    "protect": "Şifrə qoy",
+    "unlock": "Şifrəni aç",
+    "redact": "Gizlət",
+    "redactionCheck": "Yoxla",
+    "privacy": "Yoxla və təmizlə",
+    "metadata": "Metadata",
+    "compress": "Sıx",
+    "sizeAnalyzer": "Ölçü analizi"
   },
   "tools": {
     "merge": {
@@ -36,8 +102,8 @@
       "desc": "Seçdiyiniz səhifələrdən yeni PDF yaradın."
     },
     "organize": {
-      "title": "Təşkil et",
-      "desc": "Səhifələri sürüşdürüb sıralayın, fırladın, silin, boş səhifə əlavə edin."
+      "title": "Səhifələri düzənlə",
+      "desc": "Səhifələri sıralayın, fırladın, silin, ayrıca fayla çıxarın və ya boş səhifə əlavə edin."
     },
     "scan": {
       "title": "Skan → PDF",
@@ -206,10 +272,13 @@
     "workflow": {
       "title": "İş axını",
       "desc": "Bir neçə aləti ardıcıl tətbiq edin: məs. birləşdirilmiş faylları nömrələyin, su nişanı qoyun, sıxın və şifrələyin."
+    },
+    "fileToPdf": {
+      "title": "Fayl → PDF",
+      "desc": "Word, Excel, PowerPoint, HTML, EPUB, TXT, Markdown və CSV fayllarını PDF-ə çevirin. Növü özü tanıyır."
     }
   },
   "common": {
-    "comingSoon": "Tezliklə",
     "selectPdf": "PDF faylı seçin",
     "selectPdfs": "PDF fayllarını seçin",
     "orDrop": "və ya faylları bura atın",
@@ -241,7 +310,9 @@
     "color": "Rəng",
     "prevPage": "Əvvəlki səhifə",
     "nextPage": "Növbəti səhifə",
-    "selectFiles": "{{type}} fayllarını seçin"
+    "selectFiles": "{{type}} fayllarını seçin",
+    "selectDocuments": "Faylları seçin",
+    "modes": "Rejimlər"
   },
   "errors": {
     "encrypted": "«{{name}}» şifrəlidir. Əvvəlcə «Şifrəni aç» alətindən istifadə edin.",
@@ -305,20 +376,6 @@
     "halfRtl": "Sağdan sola (əvvəl sağ yarı)",
     "halfHint": "Hər səhifə iki səhifəyə bölünür: nəticədə {{count}} səhifə olacaq."
   },
-  "removePages": {
-    "action": "Seçilmiş səhifələri sil",
-    "hint": "Silmək istədiyiniz səhifələri seçin.",
-    "allSelected": "Bütün səhifələri silmək olmaz — ən azı bir səhifə qalmalıdır."
-  },
-  "extractPages": {
-    "action": "Seçilmiş səhifələri çıxar",
-    "hint": "Yeni PDF-ə daxil ediləcək səhifələri seçin.",
-    "separate": "Hər səhifəni ayrı fayl kimi saxla"
-  },
-  "pageSelect": {
-    "typeRanges": "Və ya aralıq yazın",
-    "noneSelected": "Heç bir səhifə seçilməyib."
-  },
   "organize": {
     "action": "Dəyişiklikləri tətbiq et",
     "rotate": "Fırlat",
@@ -326,7 +383,17 @@
     "insertBlank": "Boş səhifə əlavə et",
     "blank": "Boş səhifə",
     "lastPage": "Ən azı bir səhifə qalmalıdır.",
-    "reset": "Sıfırla"
+    "reset": "Sıfırla",
+    "hint": "Sıralamaq üçün sürüşdürün, seçmək üçün klikləyin.",
+    "selectedLeft": "Seçilən sola",
+    "selectedRight": "Seçilən sağa",
+    "ranges": "Səhifə seçin və ya aralıq yazın",
+    "allLeft": "Hamısı sola",
+    "allRight": "Hamısı sağa",
+    "noneSelected": "Heç bir səhifə seçilməyib.",
+    "removeSelected": "Seçilmiş səhifələri sil",
+    "extractSelected": "Seçilmiş səhifələri çıxar",
+    "separate": "Hər səhifəni ayrı fayl kimi saxla"
   },
   "imageToPdf": {
     "action": "PDF-ə çevir",
@@ -392,14 +459,6 @@
     "bottom-left": "Aşağı sol",
     "bottom-center": "Aşağı orta",
     "bottom-right": "Aşağı sağ"
-  },
-  "rotate": {
-    "hint": "Səhifənin üzərinə gəlib fırladın və ya hamısını birdən fırladın.",
-    "left": "Sola fırlat",
-    "right": "Sağa fırlat",
-    "allLeft": "Hamısı sola",
-    "allRight": "Hamısı sağa",
-    "action": "Fırlat və yüklə"
   },
   "pageNumbers": {
     "position": "Mövqe",

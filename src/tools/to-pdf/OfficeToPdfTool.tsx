@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import * as Comlink from 'comlink'
-import { BookOpen, FileCode, FileSpreadsheet, FileText, NotebookText, Presentation, X } from 'lucide-react'
+import { BookOpen, FileCode, FileDown, FileSpreadsheet, FileText, NotebookText, Presentation, X } from 'lucide-react'
 import { ToolShell } from '@/components/tool/ToolShell'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
@@ -17,7 +17,7 @@ import { formatBytes } from '@/lib/utils'
 
 const TOOL = { docx: 'wordToPdf', xlsx: 'excelToPdf', pptx: 'pptToPdf', html: 'htmlToPdf', text: 'textToPdf', epub: 'epubToPdf' } as const
 const ICON = { docx: FileText, xlsx: FileSpreadsheet, pptx: Presentation, html: FileCode, text: NotebookText, epub: BookOpen }
-const loaders = { docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html'), text: docLoader('text'), epub: docLoader('epub') }
+const loaders = { any: docLoader(), docx: docLoader('docx'), xlsx: docLoader('xlsx'), pptx: docLoader('pptx'), html: docLoader('html'), text: docLoader('text'), epub: docLoader('epub') }
 const pdfName = (name: string) => name.replace(/\.[^.]+$/, '') + '.pdf'
 
 /** "Auto" keeps the document's own page; otherwise turn it to the chosen orientation. */
@@ -66,13 +66,14 @@ async function toFlow(kind: Exclude<DocKind, 'pptx'>, bytes: Uint8Array, orienta
   return { flow, skipped: 0 }
 }
 
-export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
+/** Without `kind`, takes a mix of all document types and tells them apart by extension. */
+export function OfficeToPdfTool({ kind }: { kind?: DocKind }) {
   const { t } = useTranslation()
-  const files = useFileSet(loaders[kind], disposeDoc, true)
+  const files = useFileSet(loaders[kind ?? 'any'], disposeDoc, true)
   const job = useJob()
   const [orientation, setOrientation] = useState<Orientation>('auto')
   const list = files.files
-  const Icon = ICON[kind]
+  const kinds = [...new Set(list.map((f) => f.kind))]
 
   const convert = () =>
     job.run('converted.zip', async (signal, progress) => {
@@ -83,7 +84,7 @@ export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
         const title = f.file.name.replace(/\.[^.]+$/, '')
         const step = (p: number) => progress((i + p) / list.length)
         let data: Uint8Array
-        if (kind === 'pptx') {
+        if (f.kind === 'pptx') {
           const { imageFromBytes } = await import('@/lib/flow/html')
           const r = f.old
             ? await (await import('@/lib/office/read-ppt')).readPpt(f.bytes, imageFromBytes)
@@ -95,7 +96,7 @@ export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
           const faces = await loadFaces(deckFaces(r.deck))
           data = await runInWorker((api) => api.slidesPdf(r.deck, faces, Comlink.proxy((p: number) => step(0.3 + 0.7 * p))), signal)
         } else {
-          const { flow, skipped: n } = await toFlow(kind, f.bytes, orientation, title, f.old, f.file.name)
+          const { flow, skipped: n } = await toFlow(f.kind, f.bytes, orientation, title, f.old, f.file.name)
           skipped += n
           step(0.4)
           const faces = await loadFaces(facesUsed(flow))
@@ -109,14 +110,16 @@ export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
 
   return (
     <ToolShell
-      toolId={TOOL[kind]}
-      accept={kind}
+      toolId={kind ? TOOL[kind] : 'fileToPdf'}
+      accept={kind ?? 'document'}
       multiple
       files={files}
       job={job}
       workspace={
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map((f) => (
+          {list.map((f) => {
+            const Icon = ICON[f.kind]
+            return (
             <li key={f.id} className="flex items-center gap-3 rounded-xl border bg-card p-3">
               <span className="rounded-lg bg-primary/10 p-2 text-primary"><Icon className="size-6" aria-hidden /></span>
               <div className="min-w-0 flex-1">
@@ -127,18 +130,19 @@ export function OfficeToPdfTool({ kind }: { kind: DocKind }) {
                 <X />
               </Button>
             </li>
-          ))}
+            )
+          })}
         </ul>
       }
       options={
         <>
-          {kind !== 'pptx' && (
+          {kinds.some((k) => k !== 'pptx') && (
             <Segmented<Orientation> label={t('imageToPdf.orientation')} value={orientation} onChange={setOrientation}
               options={[{ value: 'auto', label: t('imageToPdf.auto') }, { value: 'portrait', label: t('imageToPdf.portrait') }, { value: 'landscape', label: t('imageToPdf.landscape') }]} />
           )}
-          <p className="text-xs text-muted-foreground">{t(`officeToPdf.about.${kind}`)}</p>
+          {kinds.map((k) => <p key={k} className="text-xs text-muted-foreground">{t(`officeToPdf.about.${k}`)}</p>)}
           <Button size="lg" className="w-full" disabled={!list.length} onClick={() => void convert()}>
-            <Icon /> {t('officeToPdf.action')}
+            <FileDown /> {t('officeToPdf.action')}
           </Button>
         </>
       }

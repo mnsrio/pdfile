@@ -21,13 +21,16 @@ async function checkOld(kind: DocKind, bytes: Uint8Array): Promise<FileError['co
   }
 }
 
-/** Load Word/Excel/PowerPoint files (OOXML or 97–2003) or HTML files. */
-export const docLoader = (kind: DocKind) => async (files: File[]): Promise<{ loaded: LoadedDoc[]; errors: FileError[] }> => {
+const kindOf = (name: string) => (Object.keys(EXT) as DocKind[]).find((k) => EXT[k].test(name))
+
+/** Load documents to convert (Office OOXML or 97–2003, HTML, text, EPUB): of one kind, or of any kind if `only` is not given. */
+export const docLoader = (only?: DocKind) => async (files: File[]): Promise<{ loaded: LoadedDoc[]; errors: FileError[] }> => {
   const loaded: LoadedDoc[] = []
   const errors: FileError[] = []
   for (const file of files) {
     if (OTHER.test(file.name)) { errors.push({ fileName: file.name, code: 'oldOffice' }); continue }
-    if (!EXT[kind].test(file.name)) { errors.push({ fileName: file.name, code: 'wrongType' }); continue }
+    const kind = kindOf(file.name)
+    if (!kind || (only && kind !== only)) { errors.push({ fileName: file.name, code: 'wrongType' }); continue }
     const bytes = new Uint8Array(await file.arrayBuffer())
     if (!bytes.byteLength) { errors.push({ fileName: file.name, code: 'empty' }); continue }
     const zip = bytes[0] === 0x50 && bytes[1] === 0x4b

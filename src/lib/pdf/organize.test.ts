@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PDFDocument, degrees } from 'pdf-lib'
-import { extractPages, mergePdfs, organizePdf, removePages, splitPdf } from './organize'
+import { mergePdfs, organizePdf, splitPdf } from './organize'
 import { PdfError } from './errors'
 import { makePdf } from '@/test/fixtures'
 
@@ -25,21 +25,6 @@ describe('splitPdf', () => {
   it('returns one document per range', async () => {
     const parts = await splitPdf(await tagged(5), [{ start: 0, end: 1 }, { start: 4, end: 4 }])
     expect(await Promise.all(parts.map(widths))).toEqual([[100, 101], [104]])
-  })
-})
-
-describe('extractPages', () => {
-  it('keeps the requested order', async () => {
-    expect(await widths(await extractPages(await tagged(3), [2, 0]))).toEqual([102, 100])
-  })
-})
-
-describe('removePages', () => {
-  it('drops the given pages', async () => {
-    expect(await widths(await removePages(await tagged(4), [1, 3]))).toEqual([100, 102])
-  })
-  it('refuses to remove every page', async () => {
-    await expect(removePages(await tagged(2), [0, 1])).rejects.toMatchObject({ code: 'empty' })
   })
 })
 
